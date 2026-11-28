@@ -1,6 +1,6 @@
 """Build transparent logo files from the original udoso logo (JPG on white).
-Shape and colour are kept: alpha is taken from the original pixels, and the
-colour is the logo's own sampled purple. Usage: python3 scripts/make-logos.py <source.jpg>"""
+Shape is kept exactly: alpha is taken from the original pixels, and the
+fill is the approved brand purple #6900AD. Usage: python3 scripts/make-logos.py <source.jpg>"""
 import sys
 from PIL import Image
 src = Image.open(sys.argv[1]).convert("RGB")
@@ -20,8 +20,8 @@ def build(colour, path):
     im.putalpha(alpha)
     bbox = alpha.getbbox()
     im.crop(bbox).save(path, optimize=True)
-build(purple, "public/images/udoso-logo.png")
-build((255, 255, 255), "public/images/udoso-logo-white.png")
+# Exact approved brand purple #6900AD (the JPG source samples as #6800AD from compression).
+build((0x69, 0x00, 0xAD), "public/images/udoso-logo.png")
 # favicon from the logo's own "u" mark (left part of the logo, unchanged shape)
 full = Image.open("public/images/udoso-logo.png")
 mark = full.crop((0, 0, 312, full.height))

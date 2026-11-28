@@ -58,7 +58,7 @@ export default function ContactPage() {
                 </li>
               </ol>
             </div>
-            <div className="bg-brand-gradient-text-safe rounded-2xl p-6 text-white sm:p-8">
+            <div className="bg-dark-gradient rounded-2xl p-6 text-white/85 shadow-lift sm:p-8">
               <h2 className="text-xl font-bold text-white">Christmas Offer: 20% Off All Services</h2>
               <p className="mt-3 leading-relaxed">{offerDeadlineSentence()}</p>
               <div className="mt-4 text-[15px]">

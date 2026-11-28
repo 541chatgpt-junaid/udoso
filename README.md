@@ -27,4 +27,11 @@ Production check: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm star
 - `src/content/services.ts`: service page copy and FAQs
 - `src/content/home.ts`: homepage FAQs, UK cities and case studies (real ones only)
 - `scripts/make-logos.py`: builds the transparent and white logo files from the original logo
-- `scripts/generate-images.mjs`: regenerates the illustrations and the social share image
+- `scripts/fetch-photos.mjs`: downloads the page photos and converts them to WebP (run with `NODE_USE_ENV_PROXY=1` behind a proxy)
+- `scripts/generate-images.mjs`: regenerates the social share image
+
+## Photo credits and licence
+
+The hero and service photos are from [Unsplash](https://unsplash.com) and used under the
+[Unsplash License](https://unsplash.com/license) (free for commercial use, attribution not required).
+The photo IDs are listed in `scripts/fetch-photos.mjs`. They are generic stock photos: they do not show udoso clients or results.

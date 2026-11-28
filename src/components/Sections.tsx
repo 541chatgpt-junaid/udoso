@@ -1,33 +1,64 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatOfferEndDate, mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
-import { Icon } from "./Icon";
+import { Icon, type IconKey } from "./Icon";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+/** Gradient badge (#6900AD → #A855F7) with white bold text. */
+export function Eyebrow({ children, icon = true }: { children: ReactNode; icon?: boolean }) {
   return (
-    <p
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${
-        light ? "bg-white/10 text-[#eadcfb] ring-1 ring-white/20" : "bg-[#f3e8ff] text-brand"
-      }`}
-    >
+    <p className="badge">
+      {icon && <Icon name="sparkle" width={18} height={18} className="shrink-0" />}
       {children}
     </p>
   );
 }
 
-export function SectionIntro({ title, children, id }: { title: string; children?: ReactNode; id?: string }) {
+export function SectionIntro({
+  title,
+  children,
+  id,
+  center = false,
+}: {
+  title: string;
+  children?: ReactNode;
+  id?: string;
+  center?: boolean;
+}) {
   return (
-    <div className="max-w-3xl">
-      <h2 id={id} className="text-3xl font-extrabold leading-tight sm:text-4xl">
+    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      <h2 id={id} className="text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
         {title}
       </h2>
       {children && <div className="mt-4 space-y-3 text-lg leading-relaxed">{children}</div>}
     </div>
   );
+}
+
+/** Soft purple glow, light particles and sparks used on every dark gradient section. */
+export function HeroGlow({ sparks = true }: { sparks?: boolean }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="hero-glow -right-24 -top-32 h-[30rem] w-[30rem] opacity-60" />
+      <div className="hero-glow right-[18%] bottom-[-14rem] h-[24rem] w-[24rem] opacity-40" />
+      <div className="hero-particles" />
+      {sparks && (
+        <>
+          <span className="hero-spark right-[22%] top-[28%] hidden lg:block" />
+          <span className="hero-spark right-[17%] bottom-[16%] hidden h-3.5 w-3.5 opacity-80 lg:block" />
+          <span className="hero-spark right-[9%] top-[62%] hidden h-1.5 w-1.5 lg:block" />
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Gradient line icon at display size, as on the service cards. */
+export function FeatureIcon({ name, size = 52 }: { name: IconKey; size?: number }) {
+  return <Icon name={name} gradient width={size} height={size} strokeWidth={1.6} />;
 }
 
 type Crumb = { name: string; path: string };
@@ -45,8 +76,9 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-dark-gradient text-[#e9ddf8]">
-      <Container className="py-14 sm:py-20">
+    <section className="bg-dark-gradient relative overflow-hidden text-white/80">
+      <HeroGlow />
+      <Container className="relative py-14 sm:py-20">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm">
             {crumbs.map((c, i) => (
@@ -66,11 +98,11 @@ export function PageHero({
           </ol>
         </nav>
         {eyebrow && (
-          <div className="mt-6">
-            <Eyebrow light>{eyebrow}</Eyebrow>
+          <div className="mt-7">
+            <Eyebrow>{eyebrow}</Eyebrow>
           </div>
         )}
-        <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl">{title}</h1>
+        <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] text-white sm:text-[3.5rem]">{title}</h1>
         {children && <div className="mt-5 max-w-2xl space-y-3 text-lg leading-relaxed">{children}</div>}
       </Container>
     </section>
@@ -118,13 +150,10 @@ export function CtaBand({
   showOffer?: boolean;
 }) {
   return (
-    <section aria-labelledby="cta-title" className="bg-dark-gradient text-[#e9ddf8]">
+    <section aria-labelledby="cta-title" className="bg-white">
       <Container className="py-16 sm:py-20">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 sm:p-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#a855f7] opacity-25 blur-3xl"
-          />
+        <div className="bg-dark-gradient relative overflow-hidden rounded-2xl p-8 text-white/80 shadow-lift sm:p-12">
+          <HeroGlow sparks={false} />
           <h2 id="cta-title" className="relative max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
             {title}
           </h2>
@@ -134,9 +163,11 @@ export function CtaBand({
           </div>
           <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact/" className="btn btn-primary">
+              <Icon name={showOffer ? "gift" : "arrow"} width={22} height={22} />
               {showOffer ? "Claim 20% Off" : "Get a Quote"}
             </Link>
             <Link href="/services/" className="btn btn-outline-light">
+              <Icon name="arrow" width={22} height={22} />
               View Services
             </Link>
           </div>
@@ -154,13 +185,14 @@ export function CheckList({ items, light = false }: { items: string[]; light?: b
     <ul className="space-y-3">
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <span
-            className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-              light ? "bg-white/15 text-white" : "bg-[#f3e8ff] text-brand"
-            }`}
-          >
-            <Icon name="check" width={16} height={16} strokeWidth={2.4} />
-          </span>
+          <Icon
+            name="check"
+            width={22}
+            height={22}
+            strokeWidth={2.4}
+            gradient={!light}
+            className={`mt-0.5 shrink-0 ${light ? "text-white" : ""}`}
+          />
           <span>{item}</span>
         </li>
       ))}

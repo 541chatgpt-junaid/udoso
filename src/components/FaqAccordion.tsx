@@ -14,7 +14,7 @@ export function FaqAccordion({ faqs, defaultOpen = 0 }: { faqs: FAQ[]; defaultOp
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+    <div className="card divide-y divide-brand/10 overflow-hidden">
       {faqs.map((faq, i) => {
         const open = openIndex === i;
         const btnId = `${baseId}-q${i}`;
@@ -28,12 +28,13 @@ export function FaqAccordion({ faqs, defaultOpen = 0 }: { faqs: FAQ[]; defaultOp
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(open ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-semibold text-ink hover:bg-mist sm:px-6"
+                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-bold text-ink hover:bg-mist sm:px-6"
               >
                 <span>{faq.question}</span>
                 <Icon
                   name="plus"
-                  className={`h-5 w-5 shrink-0 text-brand transition-transform ${open ? "rotate-45" : ""}`}
+                  gradient
+                  className={`h-6 w-6 shrink-0 transition-transform ${open ? "rotate-45" : ""}`}
                 />
               </button>
             </h3>

@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { services } from "@/content/services";
+import { Icon } from "./Icon";
 
 type Fields = { name: string; email: string; phone: string; service: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -75,13 +76,14 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
   }
 
   const field =
-    "mt-2 block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-[#8a8399] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-400/40";
-  const border = (k: keyof Fields) => (errors[k] ? "border-[#b42318]" : "border-[#cfc4de]");
+    "mt-2 block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-ink/50 focus:border-brand focus:outline-none focus:ring-2 focus:ring-violet/40";
+  const border = (k: keyof Fields) => (errors[k] ? "border-magenta ring-1 ring-magenta" : "border-brand/25");
   const describedBy = (k: keyof Fields, hint?: string) =>
     [hint, errors[k] ? `${k}-error` : null].filter(Boolean).join(" ") || undefined;
   const ErrorText = ({ k }: { k: keyof Fields }) =>
     errors[k] ? (
-      <p id={`${k}-error`} className="mt-1.5 text-sm font-medium text-[#b42318]">
+      <p id={`${k}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-brand">
+        <Icon name="alert" width={18} height={18} className="mt-px shrink-0" />
         {errors[k]}
       </p>
     ) : null;
@@ -90,13 +92,14 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="card p-6 sm:p-8" aria-describedby="form-note">
-      <p id="form-note" className="text-sm text-muted">
+      <p id="form-note" className="text-sm text-ink/65">
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">with an asterisk</span> are required.
       </p>
 
       {errorCount > 0 && (
-        <div role="alert" className="mt-4 rounded-xl border border-[#f3c2bd] bg-[#fef3f2] p-4 text-sm text-[#912018]">
+        <div role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-magenta bg-mist p-4 text-sm font-semibold text-ink">
+          <Icon name="alert" width={18} height={18} className="mt-px shrink-0 text-brand" />
           Please fix {errorCount} {errorCount === 1 ? "error" : "errors"} below before sending.
         </div>
       )}
@@ -122,7 +125,7 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
         </div>
         <div>
           <label htmlFor="phone" className="font-semibold text-ink">
-            Phone <span className="font-normal text-muted">(optional)</span>
+            Phone <span className="font-normal text-ink/65">(optional)</span>
           </label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" value={values.phone}
             onChange={update("phone")} aria-invalid={!!errors.phone} aria-describedby={describedBy("phone")}
@@ -148,7 +151,7 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
           <label htmlFor="message" className="font-semibold text-ink">
             Message <span aria-hidden="true">*</span>
           </label>
-          <p id="message-hint" className="mt-1 text-sm text-muted">
+          <p id="message-hint" className="mt-1 text-sm text-ink/65">
             Tell us your business name, your city and what you want to achieve.
           </p>
           <textarea id="message" name="message" rows={6} required value={values.message} onChange={update("message")}
@@ -158,15 +161,16 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
         </div>
       </div>
 
-      <button type="submit" className="btn btn-primary mt-6 w-full sm:w-auto" disabled={status.kind === "sending"}>
+      <button type="submit" className="btn btn-primary mt-7 w-full sm:w-auto" disabled={status.kind === "sending"}>
+        <Icon name="arrow" width={22} height={22} />
         {status.kind === "sending" ? "Sending…" : "Send message"}
       </button>
 
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="mt-4 outline-none">
         {status.text && (
           <p
-            className={`rounded-xl p-4 text-sm font-medium ${
-              status.kind === "sent" ? "bg-[#ecfdf3] text-[#05603a]" : "bg-[#fef3f2] text-[#912018]"
+            className={`rounded-xl border bg-mist p-4 text-sm font-semibold text-ink ${
+              status.kind === "sent" ? "border-brand/25" : "border-magenta"
             }`}
           >
             {status.text}

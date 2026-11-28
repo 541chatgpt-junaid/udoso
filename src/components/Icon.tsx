@@ -4,7 +4,7 @@ const paths = {
   code: <><path d="m8 9-3 3 3 3" /><path d="m16 9 3 3-3 3" /><path d="m13.5 6-3 12" /></>,
   phone: <><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10.5 18h3" /></>,
   search: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></>,
-  target: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.8" fill="currentColor" /></>,
+  target: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /></>,
   megaphone: <><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1Z" /><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5" /><path d="m7.5 15 1.5 5" /></>,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
@@ -20,18 +20,41 @@ const paths = {
   menu: <><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>,
   close: <><path d="m6 6 12 12" /><path d="M18 6 6 18" /></>,
   chart: <><path d="M4 20V4" /><path d="M4 20h16" /><path d="m7 15 4-4 3 3 5-6" /></>,
+  alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.5h.01" /></>,
+  sparkle: <><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8Z" /><path d="M19 3v3M17.5 4.5h3" /></>,
 } as const;
 
 export type IconKey = keyof typeof paths;
 
-export function Icon({ name, ...props }: { name: IconKey } & SVGProps<SVGSVGElement>) {
+export const ICON_GRADIENT_ID = "udoso-icon-gradient";
+
+/** Shared gradient (#6900AD → #A855F7 → #D946EF) for line icons. Rendered once in the root layout. */
+export function IconGradientDefs() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+      <defs>
+        <linearGradient id={ICON_GRADIENT_ID} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#6900AD" />
+          <stop offset="0.5" stopColor="#A855F7" />
+          <stop offset="1" stopColor="#D946EF" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+export function Icon({
+  name,
+  gradient = false,
+  ...props
+}: { name: IconKey; gradient?: boolean } & SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
       width={24}
       height={24}
       fill="none"
-      stroke="currentColor"
+      stroke={gradient ? `url(#${ICON_GRADIENT_ID})` : "currentColor"}
       strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
