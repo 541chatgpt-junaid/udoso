@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, Container, CtaBand, PageHero } from "@/components/Sections";
+import { CheckList, Container, CtaBand, PageHero, FeatureIcon } from "@/components/Sections";
 import { services } from "@/content/services";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, pageMetadata } from "@/lib/seo";
 
@@ -61,9 +61,7 @@ export default function ServicesPage() {
                 className={`h-full w-full object-cover ${i % 2 ? "lg:order-2" : ""}`}
               />
               <div className="p-6 sm:p-10">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3e8ff] text-brand">
-                  <Icon name={s.icon} />
-                </span>
+                <FeatureIcon name={s.icon} size={44} />
                 <h2 className="mt-4 text-2xl font-extrabold sm:text-3xl">
                   <Link href={s.path} className="hover:text-brand">
                     {s.heading}

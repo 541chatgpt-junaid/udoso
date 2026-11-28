@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon, type IconKey } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { Container, CtaBand, PageHero, SectionIntro } from "@/components/Sections";
+import { Container, CtaBand, PageHero, SectionIntro, FeatureIcon } from "@/components/Sections";
 import { services } from "@/content/services";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
@@ -70,9 +70,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="card p-6">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3e8ff] text-brand">
-                  <Icon name={v.icon} />
-                </span>
+                <FeatureIcon name={v.icon} size={44} />
                 <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
                 <p className="mt-2 leading-relaxed">{v.text}</p>
               </div>
@@ -90,7 +88,7 @@ export default function AboutPage() {
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={s.path} className="card flex items-center gap-3 p-5 font-semibold text-ink hover:text-brand">
-                  <Icon name={s.icon} className="text-brand" />
+                  <Icon name={s.icon} gradient />
                   {s.heading}
                 </Link>
               </li>

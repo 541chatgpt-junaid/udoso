@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon, type IconKey } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, Container, CtaBand, Eyebrow, SectionIntro } from "@/components/Sections";
+import { CheckList, Container, CtaBand, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
 import { formatOfferEndDate } from "@/config/site";
 import { caseStudies, homeFaqs, ukCities } from "@/content/home";
 import { services } from "@/content/services";
@@ -96,16 +96,19 @@ export default function HomePage() {
     <>
       <JsonLd data={schema} />
 
-      {/* Hero */}
-      <section aria-labelledby="hero-title" className="bg-dark-gradient relative overflow-hidden text-[#e9ddf8]">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-[#a855f7] opacity-20 blur-3xl" />
-        <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24">
-          <div>
-            <Eyebrow light>Digital Marketing Agency UK</Eyebrow>
-            <h1 id="hero-title" className="mt-5 text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.5rem]">
-              Websites, Apps &amp; Ads That <span className="text-gradient">Grow UK Businesses</span>
+      {/* Hero — dark gradient with soft purple glow (reference Theme 1) */}
+      <section aria-labelledby="hero-title" className="bg-dark-gradient relative overflow-hidden text-white/80">
+        <HeroGlow />
+        <Container className="relative py-16 sm:py-20 lg:py-24">
+          <div className="max-w-5xl">
+            <Eyebrow>UK Digital Marketing Experts</Eyebrow>
+            <h1
+              id="hero-title"
+              className="mt-6 max-w-[62rem] text-[2.6rem] font-extrabold leading-[1.06] text-white sm:text-6xl lg:text-[4.1rem]"
+            >
+              Websites, Apps &amp; Ads That Grow UK Businesses
             </h1>
-            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed">
+            <div className="mt-6 max-w-2xl space-y-3 text-lg leading-relaxed sm:text-xl">
               <p>
                 udoso is a UK digital marketing agency for web development, mobile app development, SEO, Google Ads and Meta
                 Ads. We help UK businesses get more calls, more leads and more sales online.
@@ -115,33 +118,70 @@ export default function HomePage() {
                 right people to your business.
               </p>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact/" className="btn btn-primary">
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <Link href="/contact/" className="btn btn-primary btn-lg sm:min-w-[16rem]">
+                <Icon name="gift" width={24} height={24} />
                 Claim 20% Off
               </Link>
-              <Link href="#services" className="btn btn-outline-light">
+              <Link href="#services" className="btn btn-outline-light btn-lg sm:min-w-[15rem]">
+                <Icon name="arrow" width={22} height={22} />
                 View Services
               </Link>
             </div>
-            <ul className="mt-8 grid gap-3 text-[15px] sm:grid-cols-3 sm:gap-4">
-              {["Serving businesses across the UK", "Web, apps, SEO and ads in one place", "Clear process, clear reporting"].map((t) => (
-                <li key={t} className="flex items-start gap-2">
-                  <Icon name="check" width={20} height={20} strokeWidth={2.4} className="mt-0.5 shrink-0 text-[#d8b4fe]" />
-                  <span>{t}</span>
-                </li>
-              ))}
+            <ul className="mt-8 flex flex-col gap-2 font-heading text-[15px] font-semibold text-white/85 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+              {["Serving businesses across the UK", "Web, apps, SEO and ads in one place", "Clear process, clear reporting"].map(
+                (t, i) => (
+                  <li key={t} className="flex items-center gap-2">
+                    {i > 0 && (
+                      <span aria-hidden="true" className="hidden text-white/50 sm:inline">
+                        •
+                      </span>
+                    )}
+                    <Icon name="check" width={18} height={18} strokeWidth={2.6} className="shrink-0 text-violet" />
+                    {t}
+                  </li>
+                ),
+              )}
             </ul>
           </div>
-          <div className="relative">
-            <Image
-              src="/images/udoso-digital-marketing-agency-uk-hero.webp"
-              alt="udoso digital marketing dashboard for UK businesses"
-              width={1600}
-              height={1000}
-              priority
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className="h-auto w-full rounded-3xl shadow-2xl shadow-black/30 ring-1 ring-white/10"
-            />
+        </Container>
+      </section>
+
+      {/* Services — white, centred heading, five cards in one row on desktop */}
+      <section id="services" aria-labelledby="services-title" className="bg-white">
+        <Container className="py-16 sm:py-20">
+          <SectionIntro id="services-title" title="Our Services" center>
+            <p>
+              Choose one service or combine services for faster growth. Every service is built around one goal: more customers
+              for your business.
+            </p>
+          </SectionIntro>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {services.map((s) => (
+              <article key={s.slug} className="card flex flex-col p-5 text-center transition-shadow hover:shadow-lift xl:p-6">
+                <div className="mx-auto">
+                  <FeatureIcon name={s.icon} />
+                </div>
+                <h3 className="mt-4 text-lg font-bold leading-snug">
+                  <Link href={s.path} className="hover:text-brand">
+                    {s.heading}
+                  </Link>
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed">{s.summary}</p>
+                <div className="mt-5 border-t border-brand/10 pt-4 text-left text-[14.5px]">
+                  <p className="font-heading text-xs font-bold uppercase tracking-wider text-ink/65">Includes</p>
+                  <div className="mt-3">
+                    <CheckList items={s.includes} />
+                  </div>
+                </div>
+                <p className="mt-auto pt-6 text-[15px] [text-wrap:balance]">
+                  <Link href={s.path} className="link">
+                    {s.cta}
+                    <span aria-hidden="true"> →</span>
+                  </Link>
+                </p>
+              </article>
+            ))}
           </div>
         </Container>
       </section>
@@ -149,12 +189,10 @@ export default function HomePage() {
       {/* Christmas offer */}
       <section id="offer" aria-labelledby="offer-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
-          <div className="card grid gap-10 overflow-hidden p-0 lg:grid-cols-[1.3fr_1fr]">
+          <div className="card grid overflow-hidden p-0 lg:grid-cols-[1.35fr_1fr]">
             <div className="p-8 sm:p-12">
-              <Eyebrow>
-                <Icon name="gift" width={18} height={18} /> {offerEnd ? `Ends ${offerEnd}` : "Limited time offer"}
-              </Eyebrow>
-              <h2 id="offer-title" className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
+              <Eyebrow>{offerEnd ? `Ends ${offerEnd}` : "Limited time offer"}</Eyebrow>
+              <h2 id="offer-title" className="mt-5 text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
                 Christmas Offer: 20% Off All Services
               </h2>
               <div className="mt-4 space-y-3 text-lg leading-relaxed">
@@ -169,20 +207,24 @@ export default function HomePage() {
                 </p>
               </div>
               <Link href="/contact/" className="btn btn-primary mt-8">
+                <Icon name="gift" width={24} height={24} />
                 Claim 20% Off
               </Link>
             </div>
-            <div className="bg-brand-gradient-text-safe p-8 text-white sm:p-12">
-              <h3 className="text-xl font-bold text-white">Offer terms</h3>
-              <div className="mt-5">
-                <CheckList
-                  light
-                  items={[
-                    "20% off applies to udoso service fees only.",
-                    "Google and Meta ad spend is paid to the ad platforms and is not discounted.",
-                    "Final price depends on project scope and is confirmed in writing before work starts.",
-                  ]}
-                />
+            <div className="bg-dark-gradient relative overflow-hidden p-8 text-white/85 sm:p-12">
+              <HeroGlow sparks={false} />
+              <div className="relative">
+                <h3 className="text-xl font-bold text-white">Offer terms</h3>
+                <div className="mt-5">
+                  <CheckList
+                    light
+                    items={[
+                      "20% off applies to udoso service fees only.",
+                      "Google and Meta ad spend is paid to the ad platforms and is not discounted.",
+                      "Final price depends on project scope and is confirmed in writing before work starts.",
+                    ]}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -190,95 +232,57 @@ export default function HomePage() {
       </section>
 
       {/* What is udoso */}
-      <section aria-labelledby="what-title">
-        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          <h2 id="what-title" className="text-3xl font-extrabold leading-tight sm:text-4xl">
-            What Is udoso?
-          </h2>
-          <div className="space-y-4 text-lg leading-relaxed">
-            <p>
-              <strong className="font-semibold text-ink">udoso is a digital marketing agency that helps businesses across the UK grow online.</strong>{" "}
-              We build websites and mobile apps, improve Google rankings with SEO, and run Google Ads and Meta Ads to bring in
-              new customers.
-            </p>
-            <p>
-              We keep everything in one place. Your website, your Google presence and your ads all work together, so more
-              people find you and more people contact you.
-            </p>
-            <p>We use simple words and clear reports. You always know what we are doing, what it costs, and what result it brings.</p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Services */}
-      <section id="services" aria-labelledby="services-title" className="bg-mist">
-        <Container className="py-16 sm:py-20">
-          <SectionIntro id="services-title" title="Our Digital Marketing Services in the UK">
-            <p>
-              Choose one service or combine services for faster growth. Every service is built around one goal: more customers
-              for your business.
-            </p>
-          </SectionIntro>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <article key={s.slug} className="card flex flex-col overflow-hidden">
-                <Image
-                  src={s.image.src}
-                  alt={s.image.alt}
-                  width={s.image.width}
-                  height={s.image.height}
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                  className="h-auto w-full border-b border-line"
-                />
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3e8ff] text-brand">
-                    <Icon name={s.icon} />
-                  </span>
-                  <h3 className="mt-4 text-xl font-bold">
-                    <Link href={s.path} className="hover:text-brand">
-                      {s.heading}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 leading-relaxed">{s.summary}</p>
-                  <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted">Includes</p>
-                  <div className="mt-3 text-[15px]">
-                    <CheckList items={s.includes} />
-                  </div>
-                  <Link href={s.path} className="link mt-6 inline-flex items-center gap-1.5 self-start pt-1">
-                    {s.cta}
-                    <Icon name="arrow" width={18} height={18} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-            <div className="card flex flex-col justify-center bg-dark-gradient p-7 text-[#e9ddf8] md:col-span-2 lg:col-span-1">
-              <h3 className="text-xl font-bold text-white">Combine services for faster growth</h3>
-              <p className="mt-3 leading-relaxed">
-                Your website, SEO and ads work best together. Tell us your goal and we will plan the right mix.
+      <section aria-labelledby="what-title" className="bg-white">
+        <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 id="what-title" className="text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
+              What Is udoso?
+            </h2>
+            <div className="mt-5 space-y-4 text-lg leading-relaxed">
+              <p>
+                <strong className="font-semibold text-ink">
+                  udoso is a digital marketing agency that helps businesses across the UK grow online.
+                </strong>{" "}
+                We build websites and mobile apps, improve Google rankings with SEO, and run Google Ads and Meta Ads to bring in
+                new customers.
               </p>
-              <Link href="/contact/" className="btn btn-primary mt-6 self-start">
-                Get a Quote
-              </Link>
+              <p>
+                We keep everything in one place. Your website, your Google presence and your ads all work together, so more
+                people find you and more people contact you.
+              </p>
+              <p>We use simple words and clear reports. You always know what we are doing, what it costs, and what result it brings.</p>
             </div>
           </div>
+          <Image
+            src="/images/udoso-digital-marketing-agency-uk-hero.webp"
+            alt="udoso digital marketing dashboard for UK businesses"
+            width={1600}
+            height={1000}
+            loading="lazy"
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="card h-auto w-full p-0"
+          />
         </Container>
       </section>
 
       {/* Which service */}
-      <section aria-labelledby="which-title">
+      <section aria-labelledby="which-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
-          <SectionIntro id="which-title" title="Which Service Is Right for Your Business?" />
-          <div className="card mt-10 overflow-hidden">
+          <SectionIntro id="which-title" title="Which Service Is Right for Your Business?" center />
+          <div className="card mx-auto mt-10 max-w-4xl overflow-hidden">
             <table className="w-full text-left">
               <caption className="sr-only">Match your business goal to the best starting service</caption>
-              <thead className="bg-mist text-ink">
+              <thead className="bg-brand-gradient text-white">
                 <tr>
-                  <th scope="col" className="px-5 py-4 font-heading text-base font-bold sm:px-6">Your goal</th>
-                  <th scope="col" className="px-5 py-4 font-heading text-base font-bold sm:px-6">Best starting service</th>
+                  <th scope="col" className="px-5 py-4 font-heading text-[1.1875rem] font-bold sm:px-6">
+                    Your goal
+                  </th>
+                  <th scope="col" className="px-5 py-4 font-heading text-[1.1875rem] font-bold sm:px-6">
+                    Best starting service
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-brand/10">
                 {choose.map((row) => {
                   const s = serviceBySlug[row.slug];
                   return (
@@ -295,7 +299,7 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed">
+          <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed">
             Not sure where to start? Tell us your goal and your budget. We will recommend the simplest service that fits your
             business. <Link href="/contact/" className="link">Ask for a recommendation</Link>.
           </p>
@@ -303,17 +307,17 @@ export default function HomePage() {
       </section>
 
       {/* Why udoso */}
-      <section aria-labelledby="why-title" className="bg-mist">
+      <section aria-labelledby="why-title" className="bg-white">
         <Container className="py-16 sm:py-20">
-          <SectionIntro id="why-title" title="Why UK Businesses Choose udoso" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <SectionIntro id="why-title" title="Why UK Businesses Choose udoso" center />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r) => (
-              <div key={r.title} className="card p-6 sm:p-8">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3e8ff] text-brand">
-                  <Icon name={r.icon} />
-                </span>
-                <h3 className="mt-4 text-xl font-bold">{r.title}</h3>
-                <p className="mt-3 leading-relaxed">{r.text}</p>
+              <div key={r.title} className="card p-6 text-center">
+                <div className="mx-auto w-fit">
+                  <FeatureIcon name={r.icon} size={48} />
+                </div>
+                <h3 className="mt-4 text-lg font-bold">{r.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed">{r.text}</p>
               </div>
             ))}
           </div>
@@ -321,15 +325,15 @@ export default function HomePage() {
       </section>
 
       {/* Process */}
-      <section aria-labelledby="process-title">
+      <section aria-labelledby="process-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
-          <SectionIntro id="process-title" title="How We Work" />
-          <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <SectionIntro id="process-title" title="How We Work" center />
+          <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="card relative p-6">
+              <li key={step.title} className="card p-6">
                 <span
                   aria-hidden="true"
-                  className="bg-brand-gradient inline-flex h-11 w-11 items-center justify-center rounded-full font-heading text-lg font-extrabold text-white"
+                  className="bg-brand-gradient inline-flex h-12 w-12 items-center justify-center rounded-full font-heading text-xl font-extrabold text-white shadow-soft"
                 >
                   {i + 1}
                 </span>
@@ -337,7 +341,7 @@ export default function HomePage() {
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}
                 </h3>
-                <p className="mt-2 leading-relaxed">{step.text}</p>
+                <p className="mt-2 text-[15px] leading-relaxed">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -345,33 +349,35 @@ export default function HomePage() {
       </section>
 
       {/* Areas */}
-      <section aria-labelledby="areas-title" className="bg-mist">
-        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionIntro id="areas-title" title="Digital Marketing Services Across the UK">
-              <p>
-                We work with businesses across the UK, including London, Manchester, Birmingham, Leeds, Glasgow, Edinburgh,
-                Bristol, Liverpool, Sheffield, Cardiff, Belfast and Newcastle. All meetings and reports are handled online, so
-                distance is never a problem.
-              </p>
-              <p>
-                For local SEO, we optimise your service pages, Google Business Profile and location content. This helps nearby
-                customers find your business when they search on Google and Google Maps.{" "}
-                <Link href="/services/seo/" className="link">
-                  Learn about our SEO services UK
-                </Link>
-                .
-              </p>
-            </SectionIntro>
-          </div>
+      <section aria-labelledby="areas-title" className="bg-white">
+        <Container className="grid items-start gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <SectionIntro id="areas-title" title="Digital Marketing Services Across the UK">
+            <p>
+              We work with businesses across the UK, including London, Manchester, Birmingham, Leeds, Glasgow, Edinburgh,
+              Bristol, Liverpool, Sheffield, Cardiff, Belfast and Newcastle. All meetings and reports are handled online, so
+              distance is never a problem.
+            </p>
+            <p>
+              For local SEO, we optimise your service pages, Google Business Profile and location content. This helps nearby
+              customers find your business when they search on Google and Google Maps.{" "}
+              <Link href="/services/seo/" className="link">
+                Learn about our SEO services UK
+              </Link>
+              .
+            </p>
+          </SectionIntro>
           {/* Phase two: city location pages, only with unique, useful local content for each city. */}
-          <div className="card self-start p-6 sm:p-8">
+          <div className="card p-6 sm:p-8">
             <h3 className="flex items-center gap-2 text-lg font-bold">
-              <Icon name="pin" className="text-brand" /> Serving businesses online across the UK
+              <Icon name="pin" gradient width={26} height={26} /> Serving businesses online across the UK
             </h3>
             <ul className="mt-5 flex flex-wrap gap-2.5">
               {ukCities.map((c) => (
-                <li key={c} className="rounded-full border border-line bg-mist px-4 py-2 text-[15px] font-medium text-ink">
+                <li
+                  key={c}
+                  className="flex items-center gap-1.5 rounded-full border border-brand/15 bg-mist px-4 py-2 text-[15px] font-medium text-ink"
+                >
+                  <Icon name="pin" gradient width={16} height={16} />
                   {c}
                 </li>
               ))}
@@ -381,16 +387,16 @@ export default function HomePage() {
       </section>
 
       {/* Proof (E-E-A-T) */}
-      <section aria-labelledby="work-title">
+      <section aria-labelledby="work-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
-          <SectionIntro id="work-title" title="Real Work and Clear Results">
+          <SectionIntro id="work-title" title="Real Work and Clear Results" center>
             <p>
               Good marketing should be easy to check. We show real work, real numbers and real client feedback, so you can see
               exactly what we delivered.
             </p>
           </SectionIntro>
           {caseStudies.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
               {caseStudies.map((c) => (
                 <article key={c.client} className="card p-6 sm:p-8">
                   <h3 className="text-xl font-bold">{c.client}</h3>
@@ -405,34 +411,36 @@ export default function HomePage() {
           ) : (
             // TODO: add real, approved case studies in src/content/home.ts (client, problem, work done, result with date range).
             <div className="mt-10">
-              <h3 className="text-xl font-bold">What every udoso case study shows</h3>
-              <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <h3 className="text-center text-xl font-bold">What every udoso case study shows</h3>
+              <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   ["Client", "The real business name and city."],
                   ["Problem", "The problem before our work."],
                   ["Work done", "The website, SEO or ads work we completed."],
                   ["Result", "A real, measurable result with a date range."],
                 ].map(([t, d]) => (
-                  <div key={t} className="card p-5">
-                    <dt className="font-heading font-bold text-ink">{t}</dt>
+                  <div key={t} className="card p-6">
+                    <dt className="font-heading text-lg font-bold text-ink">{t}</dt>
                     <dd className="mt-1.5 leading-relaxed">{d}</dd>
                   </div>
                 ))}
               </dl>
             </div>
           )}
-          <Link href="/work/" className="link mt-8 inline-flex items-center gap-1.5">
-            See how we report our work
-            <Icon name="arrow" width={18} height={18} />
-          </Link>
+          <p className="mt-8 text-center">
+            <Link href="/work/" className="link inline-flex items-center gap-1.5">
+              See how we report our work
+              <Icon name="arrow" width={18} height={18} />
+            </Link>
+          </p>
         </Container>
       </section>
 
       {/* About */}
-      <section aria-labelledby="about-title" className="bg-mist">
+      <section aria-labelledby="about-title" className="bg-white">
         <Container className="py-16 sm:py-20">
-          <div className="card max-w-4xl p-8 sm:p-10">
-            <h2 id="about-title" className="text-3xl font-extrabold leading-tight sm:text-4xl">
+          <div className="card mx-auto max-w-4xl p-8 text-center sm:p-12">
+            <h2 id="about-title" className="text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
               About udoso
             </h2>
             <p className="mt-4 text-lg leading-relaxed">
@@ -441,16 +449,16 @@ export default function HomePage() {
             </p>
             {/* TODO: add founder name, role and real experience, a real photo, real qualifications
                 and links to real profiles. Do not publish founder details until they are complete. */}
-            <Link href="/about/" className="link mt-6 inline-flex items-center gap-1.5">
+            <Link href="/about/" className="btn btn-outline mt-7">
               More about udoso
-              <Icon name="arrow" width={18} height={18} />
+              <Icon name="arrow" width={22} height={22} />
             </Link>
           </div>
         </Container>
       </section>
 
       {/* Pricing */}
-      <section aria-labelledby="pricing-title">
+      <section aria-labelledby="pricing-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <SectionIntro id="pricing-title" title="Clear Pricing With No Hidden Costs">
@@ -471,6 +479,7 @@ export default function HomePage() {
                 />
               </div>
               <Link href="/contact/" className="btn btn-primary mt-7 w-full">
+                <Icon name="arrow" width={22} height={22} />
                 Get a Quote
               </Link>
             </div>
@@ -479,7 +488,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="faq-title" className="bg-mist">
+      <section aria-labelledby="faq-title" className="bg-white">
         <Container className="py-16 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
             <SectionIntro id="faq-title" title="Frequently Asked Questions">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { IconGradientDefs } from "@/components/Icon";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -36,9 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-GB" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="pb-16 md:pb-0">
+        <IconGradientDefs />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-brand focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-brand focus:shadow-soft"
         >
           Skip to main content
         </a>

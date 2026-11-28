@@ -31,43 +31,51 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-brand-gradient-text-safe px-4 py-2 text-center text-sm font-semibold text-white">
-        <Link href="/#offer" className="inline-flex items-center gap-2 hover:underline underline-offset-4">
-          <Icon name="gift" width={18} height={18} />
+      {/* Full-width Christmas top bar: primary gradient, white bold large text (19px+ for AA contrast). */}
+      <div className="bg-brand-gradient px-4 py-3 text-center font-heading text-[1.1875rem] font-bold leading-snug text-white sm:text-[1.625rem]">
+        <Link href="/#offer" className="inline-flex items-center justify-center gap-2.5 hover:underline underline-offset-4">
+          <Icon name="sparkle" width={28} height={28} className="shrink-0" />
           Christmas Offer — 20% OFF All Services
         </Link>
       </div>
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+
+      <header className="sticky top-0 z-40 border-b border-brand/10 bg-white shadow-soft">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-22 lg:px-8">
           <Link href="/" className="shrink-0" aria-label="udoso home">
-            <Logo className="h-8 w-auto lg:h-9" />
+            <Logo className="h-9 w-auto lg:h-11" priority />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors hover:bg-mist hover:text-brand ${
-                      isActive(item.href) ? "text-brand" : "text-ink"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="flex items-center gap-4 lg:gap-8">
+            <nav aria-label="Main" className="hidden lg:block">
+              <ul className="flex items-center">
+                {navItems.map((item, i) => (
+                  <li key={item.href} className="flex items-center">
+                    {i > 0 && (
+                      <span aria-hidden="true" className="px-1 text-ink/40">
+                        ·
+                      </span>
+                    )}
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={`rounded-full px-3 py-2 font-heading text-[1.0625rem] font-bold transition-colors hover:text-brand ${
+                        isActive(item.href) ? "text-brand" : "text-ink"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="flex items-center gap-2">
-            <Link href="/contact/" className="btn btn-primary hidden min-h-11 px-5 py-2.5 text-[15px] sm:inline-flex">
+            <Link href="/contact/" className="btn btn-primary btn-sm hidden sm:inline-flex">
+              <Icon name="arrow" width={20} height={20} />
               Get a Quote
             </Link>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand/15 text-ink lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
@@ -82,7 +90,7 @@ export function Header() {
           id="mobile-menu"
           aria-label="Mobile"
           hidden={!open}
-          className="border-t border-line bg-white px-4 pb-6 pt-2 lg:hidden"
+          className="border-t border-brand/10 bg-white px-4 pb-6 pt-2 lg:hidden"
         >
           <ul className="flex flex-col">
             {navItems.map((item) => (
@@ -90,7 +98,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`block rounded-xl px-3 py-3 text-base font-medium hover:bg-mist ${
+                  className={`block rounded-xl px-3 py-3 font-heading text-lg font-bold hover:bg-mist ${
                     isActive(item.href) ? "text-brand" : "text-ink"
                   }`}
                 >
@@ -100,6 +108,7 @@ export function Header() {
             ))}
           </ul>
           <Link href="/contact/" className="btn btn-primary mt-3 w-full">
+            <Icon name="arrow" width={20} height={20} />
             Get a Quote
           </Link>
         </nav>

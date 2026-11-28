@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, Container, CtaBand, PageHero, SectionIntro } from "@/components/Sections";
+import { CheckList, Container, CtaBand, PageHero, SectionIntro, FeatureIcon } from "@/components/Sections";
 import { getService, services } from "@/content/services";
 import { absoluteUrl, breadcrumbSchema, faqSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
@@ -60,9 +60,11 @@ export default async function ServicePage({ params }: Props) {
         ))}
         <div className="flex flex-col gap-3 pt-4 sm:flex-row">
           <Link href="/contact/" className="btn btn-primary">
+            <Icon name="arrow" width={22} height={22} />
             Get a Quote
           </Link>
           <Link href="/#offer" className="btn btn-outline-light">
+            <Icon name="gift" width={22} height={22} />
             Christmas Offer: 20% Off
           </Link>
         </div>
@@ -95,7 +97,7 @@ export default async function ServicePage({ params }: Props) {
               <li key={step.title} className="card p-6">
                 <span
                   aria-hidden="true"
-                  className="bg-brand-gradient inline-flex h-10 w-10 items-center justify-center rounded-full font-heading font-extrabold text-white"
+                  className="bg-brand-gradient inline-flex h-12 w-12 items-center justify-center rounded-full font-heading text-xl font-extrabold text-white shadow-soft"
                 >
                   {i + 1}
                 </span>
@@ -126,9 +128,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <article key={r.slug} className="card flex flex-col p-6">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3e8ff] text-brand">
-                  <Icon name={r.icon} />
-                </span>
+                <FeatureIcon name={r.icon} size={44} />
                 <h3 className="mt-4 text-lg font-bold">{r.heading}</h3>
                 <p className="mt-2 flex-1 leading-relaxed">{r.intro[0]}</p>
                 <Link href={r.path} className="link mt-5 inline-flex items-center gap-1.5 self-start">
