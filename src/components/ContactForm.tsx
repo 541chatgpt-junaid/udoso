@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { services } from "@/content/services";
 import { Icon } from "./Icon";
 
@@ -33,6 +33,13 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
   const [values, setValues] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  // Offer reference from "Claim 20% Off" links (/contact/?offer=christmas-20). Read on the client
+  // so the page stays statically rendered; it is sent with the message.
+  const [offer, setOffer] = useState("");
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("offer");
+    if (ref === "christmas-20") setOffer(ref);
+  }, []);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
@@ -64,7 +71,7 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(offer ? { ...values, offer } : values),
       });
       if (!res.ok) throw new Error(String(res.status));
       setValues(empty);
@@ -96,6 +103,13 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">with an asterisk</span> are required.
       </p>
+
+      {offer && (
+        <p className="mt-4 flex items-start gap-2 rounded-xl border border-brand/20 bg-mist p-4 text-sm font-semibold text-ink">
+          <Icon name="gift" width={18} height={18} className="mt-px shrink-0 text-brand" />
+          Christmas offer: 20% off udoso service fees will be applied to your quote. Ad spend is not discounted.
+        </p>
+      )}
 
       {errorCount > 0 && (
         <div role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-magenta bg-mist p-4 text-sm font-semibold text-ink">

@@ -1,16 +1,27 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { formatOfferEndDate, mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { formatOfferEndDate, mailHref, offerHref, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { Icon, type IconKey } from "./Icon";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
-/** Gradient badge (#6900AD → #A855F7) with white bold text. */
-export function Eyebrow({ children, icon = true }: { children: ReactNode; icon?: boolean }) {
+/**
+ * Badge (eyebrow). tone="dark" (default): solid #6900AD with white text, for dark sections.
+ * tone="light": #6900AD text on the light purple-grey, for white sections.
+ */
+export function Eyebrow({
+  children,
+  icon = true,
+  tone = "dark",
+}: {
+  children: ReactNode;
+  icon?: boolean;
+  tone?: "dark" | "light";
+}) {
   return (
-    <p className="badge">
+    <p className={tone === "light" ? "badge badge-light" : "badge"}>
       {icon && <Icon name="sparkle" width={18} height={18} className="shrink-0" />}
       {children}
     </p>
@@ -136,13 +147,13 @@ export function offerDeadlineSentence(): string {
   const date = formatOfferEndDate();
   return date
     ? `Claim your Christmas 20% discount before ${date}.`
-    : "Claim your Christmas 20% discount. Limited time offer.";
+    : "Claim your Christmas 20% discount. Limited-time offer.";
 }
 
-/** Final call-to-action band used on the homepage and inner pages. */
+/** Final call-to-action band: message on the left, compact Christmas offer panel on the right. */
 export function CtaBand({
   title = "Ready to Grow Your UK Business Online?",
-  text = "Tell us what you need: a website, an app, better Google rankings, or ads that bring leads. We will reply with a simple plan and a clear price.",
+  text = "Tell us what you need: a website, an app, better Google rankings, or ads that bring leads. We will reply with a simple plan and a written quote.",
   showOffer = true,
 }: {
   title?: string;
@@ -152,27 +163,51 @@ export function CtaBand({
   return (
     <section aria-labelledby="cta-title" className="bg-white">
       <Container className="py-16 sm:py-20">
-        <div className="bg-dark-gradient relative overflow-hidden rounded-2xl p-8 text-white/80 shadow-lift sm:p-12">
+        <div className="bg-dark-gradient relative overflow-hidden rounded-2xl p-7 text-white/80 shadow-lift sm:p-10 lg:p-12">
           <HeroGlow sparks={false} />
-          <h2 id="cta-title" className="relative max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
-            {title}
-          </h2>
-          <div className="relative mt-4 max-w-2xl space-y-3 text-lg leading-relaxed">
-            <p>{text}</p>
-            {showOffer && <p>{offerDeadlineSentence()} Start today and give your business a stronger start online.</p>}
-          </div>
-          <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact/" className="btn btn-primary">
-              <Icon name={showOffer ? "gift" : "arrow"} width={22} height={22} />
-              {showOffer ? "Claim 20% Off" : "Get a Quote"}
-            </Link>
-            <Link href="/services/" className="btn btn-outline-light">
-              <Icon name="arrow" width={22} height={22} />
-              View Services
-            </Link>
-          </div>
-          <div className="relative mt-8">
-            <ContactLinks light />
+          <div className={`relative grid items-center gap-8 ${showOffer ? "lg:grid-cols-[1.4fr_1fr] lg:gap-12" : ""}`}>
+            <div>
+              <h2 id="cta-title" className="max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                {title}
+              </h2>
+              <div className="mt-4 max-w-2xl space-y-3 text-lg leading-relaxed">
+                <p>{text}</p>
+                {showOffer && <p>{offerDeadlineSentence()} Start today and give your business a stronger start online.</p>}
+              </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href={showOffer ? offerHref : "/contact/"} className="btn btn-primary">
+                  <Icon name={showOffer ? "gift" : "arrow"} width={22} height={22} />
+                  {showOffer ? "Claim 20% Off" : "Get a Quote"}
+                </Link>
+                <Link href="/services/" className="btn btn-outline-light">
+                  <Icon name="arrow" width={22} height={22} />
+                  View Services
+                </Link>
+              </div>
+              <div className="mt-8">
+                <ContactLinks light />
+              </div>
+            </div>
+            {showOffer && (
+              <aside aria-labelledby="cta-offer-title" className="rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-7">
+                <p className="badge">
+                  <Icon name="gift" width={18} height={18} className="shrink-0" />
+                  Christmas offer
+                </p>
+                <h3 id="cta-offer-title" className="mt-4 text-2xl font-extrabold text-white">
+                  20% Off Service Fees
+                </h3>
+                <div className="mt-4 text-[15px]">
+                  <CheckList
+                    light
+                    items={["udoso service fees only", "Ad spend is not discounted", "Final price confirmed in writing"]}
+                  />
+                </div>
+                <Link href={offerHref} className="btn btn-primary btn-sm mt-6 w-full">
+                  Claim 20% Off
+                </Link>
+              </aside>
+            )}
           </div>
         </div>
       </Container>

@@ -11,7 +11,7 @@ export function MobileActionBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-brand/10 bg-white pb-[env(safe-area-inset-bottom)] shadow-soft md:hidden"
     >
       <div className="flex">
-        <Link href="/contact/" className={`${item} bg-brand-gradient text-white`}>
+        <Link href="/contact/" className={`${item} bg-brand text-white`}>
           <Icon name="clipboard" width={20} height={20} />
           Get a Quote
         </Link>
