@@ -1,4 +1,6 @@
-// Generates the site illustrations (WebP) and the social share image (JPG).
+// Generates the social share image (JPG). The page photos now come from
+// scripts/fetch-photos.mjs; the illustration templates below are kept as a fallback
+// (run with --illustrations to regenerate them instead of the photos).
 // Visuals are abstract UI drawings: no statistics, ratings, prices or claims.
 // Run: node scripts/generate-images.mjs   (needs Playwright + Chromium available)
 import { createRequire } from "node:module";
@@ -126,7 +128,9 @@ const images = {
 
 const browser = await chromium.launch();
 const pg = await browser.newPage();
+const withIllustrations = process.argv.includes("--illustrations");
 for (const [name, img] of Object.entries(images)) {
+  if (!img.jpg && !withIllustrations) continue;
   await pg.setViewportSize({ width: img.w, height: img.h });
   await pg.setContent(img.html, { waitUntil: "networkidle" });
   await pg.evaluate(() => document.fonts.ready);
