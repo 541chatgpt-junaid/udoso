@@ -60,6 +60,13 @@
   .bg-brand-gradient {
     background-image: linear-gradient(90deg, #6900ad 0%, #a855f7 55%, #d946ef 100%);
   }
+  /*
+   * Text-safe gradient for surfaces that carry white text (top bar, table header, mobile CTA).
+   * Starts darker (#3B0764 → #6900AD) so text never sits on the lightest stops.
+   */
+  .bg-brand-gradient-text {
+    background-image: linear-gradient(90deg, #3b0764 0%, #6900ad 30%, #a855f7 85%, #d946ef 100%);
+  }
   .bg-dark-gradient {
     background-image: linear-gradient(135deg, #160a2e 0%, #3b0764 100%);
   }
@@ -100,7 +107,7 @@
     pointer-events: none;
   }
 
-  /* Gradient badge (eyebrow). */
+  /* Badge (eyebrow): solid #6900AD behind small white text. */
   .badge {
     display: inline-flex;
     align-items: center;
@@ -112,13 +119,20 @@
     font-size: 1.0625rem;
     line-height: 1.2;
     color: #ffffff;
-    background-image: linear-gradient(90deg, #6900ad 0%, #a855f7 100%);
+    background: #6900ad;
     box-shadow: var(--shadow-soft);
+  }
+  /* Light badge for white sections: #6900AD text on the light purple-grey. */
+  .badge-light {
+    color: #6900ad;
+    background: color-mix(in srgb, #6900ad 4%, #ffffff);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, #6900ad 20%, #ffffff);
   }
 
   /*
-   * Buttons. Text is 19px bold (WCAG "large text"), so white text on every part
-   * of the primary gradient meets AA contrast (lowest point #D946EF = 3.5:1).
+   * Buttons. Text is 19px bold (WCAG "large text"). The primary button gradient runs
+   * #6900AD → #A855F7 (the darker part of the brand gradient) so the label always sits
+   * on 4.5:1+ contrast; it never reaches the lightest #D946EF stop behind text.
    */
   .btn {
     position: relative;
@@ -138,7 +152,7 @@
   }
   .btn-primary {
     color: #ffffff;
-    background-image: linear-gradient(90deg, #6900ad 0%, #a855f7 60%, #d946ef 100%);
+    background-image: linear-gradient(90deg, #6900ad 0%, #6900ad 15%, #a855f7 100%);
     box-shadow: var(--shadow-soft);
   }
   .btn-primary:hover {

@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="pb-16 md:pb-0">
+      <body className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
         <IconGradientDefs />
         <a
           href="#main"

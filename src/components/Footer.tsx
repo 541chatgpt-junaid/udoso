@@ -3,7 +3,8 @@ import { mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { services } from "@/content/services";
 import { Logo } from "./Logo";
 
-const linkCls = "hover:text-brand hover:underline underline-offset-4";
+// inline-block + py-2 gives each footer link a comfortable ~40px tap target.
+const linkCls = "inline-block py-2 hover:text-brand hover:underline underline-offset-4";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -12,7 +13,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Link href="/" aria-label="udoso home" className="inline-block">
-            <Logo className="h-9 w-auto" />
+            <Logo />
           </Link>
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
             udoso — Digital marketing agency for businesses across the UK.
@@ -20,8 +21,8 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer services">
-          <h2 className="text-base font-bold">Services</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px]">
+          <p className="font-heading text-base font-bold text-ink">Services</p>
+          <ul className="mt-2 space-y-0.5 text-[15px]">
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={s.path} className={linkCls}>
@@ -33,8 +34,8 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Footer company">
-          <h2 className="text-base font-bold">Company</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px]">
+          <p className="font-heading text-base font-bold text-ink">Company</p>
+          <ul className="mt-2 space-y-0.5 text-[15px]">
             {[
               { href: "/about/", label: "About" },
               { href: "/work/", label: "Work" },
@@ -52,8 +53,8 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-base font-bold">Contact</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px]">
+          <p className="font-heading text-base font-bold text-ink">Contact</p>
+          <ul className="mt-2 space-y-0.5 text-[15px]">
             {siteConfig.phone && (
               <li>
                 <a href={telHref} className={linkCls}>
@@ -80,7 +81,7 @@ export function Footer() {
                 Send us a message
               </Link>
             </li>
-            <li>{siteConfig.address || "Serving businesses across the UK"}</li>
+            <li className="py-2">{siteConfig.address || "Serving businesses across the UK"}</li>
           </ul>
         </div>
       </div>

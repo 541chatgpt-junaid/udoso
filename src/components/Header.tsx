@@ -32,17 +32,17 @@ export function Header() {
   return (
     <>
       {/* Full-width Christmas top bar: primary gradient, white bold large text (19px+ for AA contrast). */}
-      <div className="bg-brand-gradient px-4 py-3 text-center font-heading text-[1.1875rem] font-bold leading-snug text-white sm:text-[1.625rem]">
+      <div className="bg-brand-gradient-text px-4 py-3 text-center font-heading text-[1.1875rem] font-bold leading-snug text-white sm:text-[1.625rem]">
         <Link href="/#offer" className="inline-flex items-center justify-center gap-2.5 hover:underline underline-offset-4">
           <Icon name="sparkle" width={28} height={28} className="shrink-0" />
-          Christmas Offer — 20% OFF All Services
+          Christmas Offer — 20% Off Service Fees
         </Link>
       </div>
 
       <header className="sticky top-0 z-40 border-b border-brand/10 bg-white shadow-soft">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-22 lg:px-8">
-          <Link href="/" className="shrink-0" aria-label="udoso home">
-            <Logo className="h-9 w-auto lg:h-11" priority />
+          <Link href="/" className="inline-flex shrink-0 py-2" aria-label="udoso home">
+            <Logo priority />
           </Link>
 
           <div className="flex items-center gap-4 lg:gap-8">

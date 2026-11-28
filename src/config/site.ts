@@ -67,6 +67,9 @@ export const telHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+
 export const whatsappHref = siteConfig.whatsapp
   ? `https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`
   : "";
+/** Every "Claim 20% Off" link carries the offer reference to the contact form. */
+export const offerHref = "/contact/?offer=christmas-20";
+
 export const mailHref = siteConfig.email ? `mailto:${siteConfig.email}` : "";
 
 /** e.g. "31 December 2026", or "" when no real end date is set. */

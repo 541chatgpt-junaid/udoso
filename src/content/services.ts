@@ -21,6 +21,8 @@ export type Service = {
   cta: string;
   icon: IconName;
   summary: string;
+  /** Short homepage card copy. */
+  card: { title: string; text: string; points: string[]; cta: string };
   intro: string[];
   includes: string[];
   process: { title: string; text: string }[];
@@ -44,6 +46,12 @@ export const services: Service[] = [
     icon: "code",
     summary:
       "We build fast, mobile-friendly websites that turn visitors into calls and enquiries. Your website will load quickly, look professional on every device, and make it easy for customers to contact you.",
+    card: {
+      title: "Web Development",
+      text: "Fast, mobile-friendly websites that turn visitors into calls and enquiries.",
+      points: ["Business websites", "Mobile-friendly design", "Call and WhatsApp buttons"],
+      cta: "Explore Web Development",
+    },
     intro: [
       "We build fast, mobile-friendly websites that turn visitors into calls and enquiries.",
       "Your website will load quickly, look professional on every device, and make it easy for customers to contact you.",
@@ -99,6 +107,12 @@ export const services: Service[] = [
     icon: "phone",
     summary:
       "We design and build mobile apps for iOS and Android. Your app will be simple to use, fast to load, and built around the actions your customers need most.",
+    card: {
+      title: "Mobile App Development",
+      text: "Simple iOS and Android apps for booking, ordering and customer contact.",
+      points: ["iOS and Android apps", "Booking and ordering", "Launch support"],
+      cta: "Explore Mobile App Development",
+    },
     intro: [
       "We design and build mobile apps for iOS and Android.",
       "Your app will be simple to use, fast to load, and built around the actions your customers need most.",
@@ -153,6 +167,12 @@ export const services: Service[] = [
     icon: "search",
     summary:
       "SEO helps your business appear on Google when customers search for your services. We fix technical issues, improve your pages, and target the searches that bring real enquiries.",
+    card: {
+      title: "SEO",
+      text: "SEO that helps your business appear on Google for the right searches.",
+      points: ["Technical SEO fixes", "Keyword research", "Monthly reports"],
+      cta: "Explore SEO",
+    },
     intro: [
       "SEO helps your business appear on Google when customers search for your services.",
       "We fix technical issues, improve your pages, and target the searches that bring real enquiries.",
@@ -209,6 +229,12 @@ export const services: Service[] = [
     icon: "target",
     summary:
       "Google Ads puts your business in front of people who are ready to buy. We set up and manage campaigns that target the right searches, the right locations and the right budget.",
+    card: {
+      title: "Google Ads",
+      text: "Google Ads campaigns that reach people who are ready to buy.",
+      points: ["Campaign setup", "Location targeting", "Conversion tracking"],
+      cta: "Explore Google Ads",
+    },
     intro: [
       "Google Ads puts your business in front of people who are ready to buy.",
       "We set up and manage campaigns that target the right searches, the right locations and the right budget.",
@@ -265,6 +291,12 @@ export const services: Service[] = [
     icon: "megaphone",
     summary:
       "Meta Ads help you reach new customers on Facebook and Instagram. We create clear adverts, target the right audience, and test what brings the best leads for your budget.",
+    card: {
+      title: "Meta Ads",
+      text: "Facebook and Instagram ads that bring new leads for your budget.",
+      points: ["Audience targeting", "Ad creative testing", "Lead tracking"],
+      cta: "Explore Meta Ads",
+    },
     intro: [
       "Meta Ads help you reach new customers on Facebook and Instagram.",
       "We create clear adverts, target the right audience, and test what brings the best leads for your budget.",
