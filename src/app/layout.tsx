@@ -1,15 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+// Self-hosted (OFL-1.1) variable fonts, so builds never depend on fetching Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
+  weight: "400 600",
+  display: "swap",
+  variable: "--font-inter",
+});
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-variable.woff2",
+  weight: "600 800",
   display: "swap",
   variable: "--font-jakarta",
 });
