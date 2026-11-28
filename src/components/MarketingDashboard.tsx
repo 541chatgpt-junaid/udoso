@@ -38,11 +38,11 @@ export function MarketingDashboard({ className = "" }: { className?: string }) {
 
       <div className="space-y-4 p-4 sm:p-5">
         {/* KPI cards: labels only */}
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {kpis.map((k) => (
-            <div key={k.label} className="rounded-xl border border-white/10 bg-white/5 p-3">
+            <div key={k.label} className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-2.5 sm:p-3">
               <Icon name={k.icon} gradient width={22} height={22} strokeWidth={2} />
-              <p className="mt-2 font-heading text-[12px] font-bold leading-tight text-white sm:text-[13px]">{k.label}</p>
+              <p className="mt-2 font-heading text-[11px] font-bold leading-tight text-white min-[400px]:text-[12px] sm:text-[13px]">{k.label}</p>
               <svg viewBox="0 0 80 20" className="mt-2 h-4 w-full" aria-hidden="true">
                 <path
                   d="M2 17 C 14 15, 22 12, 32 12 S 52 7, 62 6 S 74 3, 78 2"

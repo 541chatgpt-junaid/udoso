@@ -154,7 +154,7 @@ export default function HomePage() {
       {/* 2. Christmas offer */}
       <section id="offer" aria-labelledby="offer-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
-          <div className="card grid overflow-hidden p-0 lg:grid-cols-[1.4fr_1fr]">
+          <div className="card grid overflow-hidden p-0 lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <div className="p-7 sm:p-10 lg:p-12">
               <Eyebrow tone="light">{offerEnd ? `Ends ${offerEnd}` : "Limited-time offer"}</Eyebrow>
               <h2 id="offer-title" className="mt-5 text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
@@ -176,7 +176,8 @@ export default function HomePage() {
                 Claim 20% Off
               </Link>
             </div>
-            <div className="bg-dark-gradient relative flex flex-col justify-center overflow-hidden p-7 text-white/85 sm:p-10">
+            {/* Sized to its content (no stretch, no min-height): ends right after the last term. */}
+            <div className="bg-dark-gradient relative self-center overflow-hidden p-7 text-white/85 sm:p-8 lg:my-10 lg:mr-10 lg:rounded-2xl">
               <HeroGlow sparks={false} />
               <div className="relative">
                 <h3 className="text-xl font-bold text-white">Offer terms</h3>
@@ -358,10 +359,12 @@ export default function HomePage() {
             <p>
               For local SEO, we optimise your service pages, Google Business Profile and location content. This helps nearby
               customers find your business when they search on Google and Google Maps.{" "}
-              <Link href="/services/seo/" className="link">
-                Explore SEO
-              </Link>
-              .
+              <span className="whitespace-nowrap">
+                <Link href="/services/seo/" className="link">
+                  Explore SEO
+                </Link>
+                .
+              </span>
             </p>
           </SectionIntro>
           {/* Phase two: city location pages, only with unique, useful local content for each city. */}

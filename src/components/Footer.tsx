@@ -3,8 +3,8 @@ import { mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { services } from "@/content/services";
 import { Logo } from "./Logo";
 
-// inline-block + py-2 gives each footer link a comfortable ~40px tap target.
-const linkCls = "inline-block py-2 hover:text-brand hover:underline underline-offset-4";
+// inline-block + py-2.5 gives each footer link a comfortable 44px tap target.
+const linkCls = "inline-block py-2.5 hover:text-brand hover:underline underline-offset-4";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="border-t border-brand/10 bg-mist">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
-          <Link href="/" aria-label="udoso home" className="inline-block">
+          <Link href="/" aria-label="udoso home" className="inline-block py-2">
             <Logo />
           </Link>
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
@@ -81,7 +81,7 @@ export function Footer() {
                 Send us a message
               </Link>
             </li>
-            <li className="py-2">{siteConfig.address || "Serving businesses across the UK"}</li>
+            <li className="py-2.5">{siteConfig.address || "Serving businesses across the UK"}</li>
           </ul>
         </div>
       </div>
