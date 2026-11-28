@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #6900ad;
+  --color-brand-600: #7e1fd0;
+  --color-brand-400: #a855f7;
+  --color-brand-pink: #d946ef;
+  --color-ink: #160a2e;
+  --color-ink-2: #3b0764;
+  --color-body: #3f3a4f;
+  --color-muted: #5d566e;
+  --color-mist: #f7f5fb;
+  --color-line: #ebe4f4;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid #a855f7;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+}
+
+@layer components {
+.bg-brand-gradient {
+  background-image: linear-gradient(90deg, #6900ad 0%, #a855f7 55%, #d946ef 100%);
+}
+/* Brand gradient darkened with the ink colour so small white text passes WCAG AA. */
+.bg-brand-gradient-text-safe {
+  background-image: linear-gradient(rgb(22 10 46 / 0.35), rgb(22 10 46 / 0.35)),
+    linear-gradient(90deg, #6900ad 0%, #a855f7 55%, #d946ef 100%);
+}
+.bg-dark-gradient {
+  background-image: linear-gradient(135deg, #160a2e 0%, #3b0764 100%);
+}
+.text-gradient {
+  background-image: linear-gradient(90deg, #c084fc, #e879f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons: white text sits on the darker purple part of the gradient. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.btn-primary {
+  color: #fff;
+  background-image: linear-gradient(135deg, #6900ad 0%, #7e1fd0 60%, #a855f7 100%);
+  box-shadow: 0 10px 24px -10px rgb(105 0 173 / 0.6);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -10px rgb(105 0 173 / 0.7);
+}
+.btn-outline {
+  color: #6900ad;
+  background: #fff;
+  border: 2px solid #d8c4f1;
+}
+.btn-outline:hover {
+  border-color: #6900ad;
+}
+.btn-outline-light {
+  color: #fff;
+  border: 2px solid rgb(255 255 255 / 0.55);
+}
+.btn-outline-light:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px -18px rgb(59 7 100 / 0.22);
+}
+
+.link {
+  color: #6900ad;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose-legal h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+.prose-legal p,
+.prose-legal li {
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
