@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+
+export function absoluteUrl(path = "/"): string {
+  return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+type PageMetaInput = {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+};
+
+/** Unique title, description, canonical, Open Graph and Twitter tags for a page. */
+export function pageMetadata({ title, description, path, ogTitle, ogDescription }: PageMetaInput): Metadata {
+  const url = absoluteUrl(path);
+  const image = {
+    url: absoluteUrl(siteConfig.ogImage),
+    width: 1200,
+    height: 630,
+    alt: "udoso — Websites, Apps and Ads That Grow UK Businesses",
+  };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      locale: "en_GB",
+      siteName: siteConfig.name,
+      url,
+      title: ogTitle ?? title,
+      description: ogDescription ?? description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle ?? title,
+      description: ogDescription ?? description,
+      images: [image.url],
+    },
+  };
+}
+
+export const orgId = () => absoluteUrl("/#organization");
+export const websiteId = () => absoluteUrl("/#website");
+
+/** Organization JSON-LD. Unknown contact fields are omitted, never invented. */
+export function organizationSchema() {
+  const org: Record<string, unknown> = {
+    "@type": "Organization",
+    "@id": orgId(),
+    name: siteConfig.name,
+    url: absoluteUrl("/"),
+    logo: absoluteUrl(siteConfig.logo),
+    description:
+      "udoso is a UK digital marketing agency for web development, mobile app development, SEO, Google Ads and Meta Ads.",
+    areaServed: { "@type": "Country", name: "United Kingdom", identifier: "GB" },
+    knowsAbout: ["Web development", "Mobile app development", "SEO", "Google Ads", "Meta Ads"],
+  };
+  if (siteConfig.email) org.email = siteConfig.email;
+  if (siteConfig.phone) org.telephone = siteConfig.phone;
+  if (siteConfig.address) org.address = siteConfig.address;
+  if (siteConfig.socialProfiles.length) org.sameAs = [...siteConfig.socialProfiles];
+  return org;
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function graph(...nodes: Record<string, unknown>[]) {
+  return { "@context": "https://schema.org", "@graph": nodes };
+}
+
+/** FAQPage JSON-LD built from the exact visible questions and answers. */
+export function faqSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
