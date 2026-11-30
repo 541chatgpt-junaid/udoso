@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
+  // Google Search Console ownership verification (HTML tag method).
+  verification: { google: "PlJJbT-vtOl8c7wHGFiffr6_t_7sSwKuBsTTxN2Oe0E" },
 };
 
 export const viewport: Viewport = {
