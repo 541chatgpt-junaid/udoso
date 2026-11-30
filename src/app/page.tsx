@@ -471,7 +471,7 @@ export default function HomePage() {
       </section>
 
       {/* 13. Final CTA (with compact Christmas offer panel) */}
-      <CtaBand />
+      <CtaBand panelButton={false} />
     </>
   );
 }

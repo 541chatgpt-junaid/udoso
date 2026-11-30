@@ -80,11 +80,14 @@ export function PageHero({
   eyebrow,
   crumbs,
   children,
+  aside,
 }: {
   title: string;
   eyebrow?: string;
   crumbs: Crumb[];
   children?: ReactNode;
+  /** Optional compact panel shown on the right of the hero (below the text on mobile). */
+  aside?: ReactNode;
 }) {
   return (
     <section className="bg-dark-gradient relative overflow-hidden text-white/80">
@@ -108,13 +111,18 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        {eyebrow && (
-          <div className="mt-7">
-            <Eyebrow>{eyebrow}</Eyebrow>
+        <div className={aside ? "grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14" : undefined}>
+          <div>
+            {eyebrow && (
+              <div className="mt-7">
+                <Eyebrow>{eyebrow}</Eyebrow>
+              </div>
+            )}
+            <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] text-white sm:text-[3.5rem]">{title}</h1>
+            {children && <div className="mt-5 max-w-2xl space-y-3 text-lg leading-relaxed">{children}</div>}
           </div>
-        )}
-        <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] text-white sm:text-[3.5rem]">{title}</h1>
-        {children && <div className="mt-5 max-w-2xl space-y-3 text-lg leading-relaxed">{children}</div>}
+          {aside}
+        </div>
       </Container>
     </section>
   );
@@ -157,10 +165,13 @@ export function CtaBand({
   title = "Ready to Grow Your UK Business Online?",
   text = "Tell us what you need: a website, an app, better Google rankings, or ads that bring leads. We will reply with a simple plan and a written quote.",
   showOffer = true,
+  panelButton = true,
 }: {
   title?: string;
   text?: string;
   showOffer?: boolean;
+  /** Show the "Claim 20% Off" button inside the offer panel. Off where it would repeat the main button. */
+  panelButton?: boolean;
 }) {
   return (
     <section aria-labelledby="cta-title" className="bg-white">
@@ -204,9 +215,11 @@ export function CtaBand({
                     items={["udoso service fees only", "Ad spend is not discounted", "Final price confirmed in writing"]}
                   />
                 </div>
-                <Link href={offerHref} className="btn btn-primary btn-sm mt-6 w-full">
-                  Claim 20% Off
-                </Link>
+                {panelButton && (
+                  <Link href={offerHref} className="btn btn-primary btn-sm mt-6 w-full">
+                    Claim 20% Off
+                  </Link>
+                )}
               </aside>
             )}
           </div>

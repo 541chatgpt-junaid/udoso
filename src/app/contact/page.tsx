@@ -32,6 +32,57 @@ function DetailCard({ icon, label, children }: { icon: IconKey; label: string; c
   );
 }
 
+/** Compact panel on the right of the hero: call/WhatsApp plus the three steps to get started. */
+const HERO_STEPS = ["Message us", "Scope and price confirmed in writing", "Then we start"];
+
+function HeroContactPanel() {
+  return (
+    <aside
+      aria-labelledby="hero-panel-title"
+      className="rounded-2xl border border-white/15 bg-white/5 p-6 text-white/85 backdrop-blur-sm sm:p-7"
+    >
+      <h2 id="hero-panel-title" className="text-xl font-extrabold text-white">
+        Talk to Us Directly
+      </h2>
+      {(telHref || whatsappHref) && (
+        <ul className="mt-4 space-y-3">
+          {telHref && (
+            <li>
+              <a href={telHref} className="flex min-h-11 items-center gap-3 font-semibold text-white hover:underline underline-offset-4">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10">
+                  <Icon name="call" width={20} height={20} />
+                </span>
+                {`Call ${phoneDisplay}`}
+              </a>
+            </li>
+          )}
+          {whatsappHref && (
+            <li>
+              <a href={whatsappHref} rel="noopener" className="flex min-h-11 items-center gap-3 font-semibold text-white hover:underline underline-offset-4">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10">
+                  <Icon name="whatsapp" width={20} height={20} />
+                </span>
+                {`WhatsApp ${phoneDisplay}`}
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+      <h3 className="mt-6 border-t border-white/15 pt-5 text-sm font-bold uppercase tracking-wide text-white/70">How it works</h3>
+      <ol className="mt-3 space-y-3">
+        {HERO_STEPS.map((step, i) => (
+          <li key={step} className="flex items-center gap-3 text-[15px]">
+            <span className="bg-brand-gradient inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-heading text-sm font-extrabold text-white">
+              {i + 1}
+            </span>
+            {step}
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
+
 export default function ContactPage() {
   const crumbs = [
     { name: "Home", path: "/" },
@@ -48,7 +99,7 @@ export default function ContactPage() {
           breadcrumbSchema(crumbs),
         )}
       />
-      <PageHero title="Contact udoso" eyebrow="Get a Quote" crumbs={crumbs}>
+      <PageHero title="Contact udoso" eyebrow="Get a Quote" crumbs={crumbs} aside={<HeroContactPanel />}>
         <p>
           Send us a message with your business name, your city and the service you need. We will reply with the next step and a
           clear quote.
