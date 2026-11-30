@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { FooterLink } from "./FooterLink";
 import { Logo } from "./Logo";
 
 // inline-block + py-2.5 gives each footer link a comfortable 44px tap target.
@@ -34,9 +35,9 @@ export function Footer() {
           <ul className="mt-2 space-y-0.5 text-[15px]">
             {footerServices.map((s) => (
               <li key={s.href}>
-                <Link href={s.href} className={linkCls}>
+                <FooterLink href={s.href} className={linkCls}>
                   {s.label}
-                </Link>
+                </FooterLink>
               </li>
             ))}
           </ul>
@@ -53,9 +54,9 @@ export function Footer() {
               { href: "/terms/", label: "Terms" },
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
+                <FooterLink href={l.href} className={linkCls}>
                   {l.label}
-                </Link>
+                </FooterLink>
               </li>
             ))}
           </ul>
