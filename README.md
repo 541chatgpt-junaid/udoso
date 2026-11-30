@@ -7,7 +7,7 @@ It is built with Next.js (App Router), TypeScript and Tailwind CSS.
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in NEXT_PUBLIC_SITE_URL
+cp .env.example .env.local   # optional: override NEXT_PUBLIC_SITE_URL
 npm run dev                  # http://localhost:3000
 ```
 
@@ -17,7 +17,7 @@ Production check: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm star
 
 | Name | Required | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Yes (production) | Live site URL, no trailing slash. Used for canonical URLs, the sitemap, Open Graph and schema. It is read at build time. |
+| `NEXT_PUBLIC_SITE_URL` | No | Optional override for the site URL (no trailing slash). Defaults to `https://www.udoso.co.uk`. Used for canonical URLs, the sitemap, robots, Open Graph and schema. Read at build time. |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | When ready | Contact form endpoint that accepts a JSON POST. While it is empty, the form validates but does not send. |
 
 ## Where things live

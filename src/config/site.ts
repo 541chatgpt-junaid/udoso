@@ -6,14 +6,15 @@
  * Empty values are hidden on the site (or link to /contact instead).
  */
 
+/** Live production domain. The root domain (udoso.co.uk) redirects to www. */
+const PRODUCTION_URL = "https://www.udoso.co.uk";
+
 function resolveSiteUrl(): string {
+  // Optional override (for example a staging domain). Defaults to the live domain, so canonical,
+  // Open Graph, sitemap, robots and schema URLs always use https://www.udoso.co.uk.
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (fromEnv) return fromEnv.replace(/\/+$/, "");
-  // Vercel sets this automatically for production deployments.
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercel) return `https://${vercel.replace(/\/+$/, "")}`;
-  // Local development fallback only. Set NEXT_PUBLIC_SITE_URL in production.
-  return "http://localhost:3000";
+  return PRODUCTION_URL;
 }
 
 type SiteConfig = {
