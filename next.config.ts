@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      // Content plan links "SEO Services" to /services/seo-services/; the SEO page lives at /services/seo/.
+      // /services/seo/ is the canonical SEO page. Keep this redirect for any old /services/seo-services/ links.
       { source: "/services/seo-services", destination: "/services/seo/", permanent: true },
     ];
   },
