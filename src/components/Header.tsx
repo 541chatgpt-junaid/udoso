@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { phoneDisplay, telHref, whatsappHref } from "@/config/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -69,6 +70,25 @@ export function Header() {
               </ul>
             </nav>
 
+            {telHref && (
+              <>
+                {/* Full call link on wide screens; compact icon between lg and xl so the nav is not crowded. */}
+                <a
+                  href={telHref}
+                  className="hidden items-center gap-2 whitespace-nowrap rounded-full px-2 py-2 font-heading text-[1.0625rem] font-bold text-ink hover:text-brand xl:inline-flex"
+                >
+                  <Icon name="call" width={20} height={20} gradient />
+                  {`Call ${phoneDisplay}`}
+                </a>
+                <a
+                  href={telHref}
+                  aria-label={`Call ${phoneDisplay}`}
+                  className="hidden h-11 w-11 items-center justify-center rounded-full border border-brand/15 hover:border-brand lg:inline-flex xl:hidden"
+                >
+                  <Icon name="call" width={20} height={20} gradient />
+                </a>
+              </>
+            )}
             <Link href="/contact/" className="btn btn-primary btn-sm hidden sm:inline-flex">
               <Icon name="arrow" width={20} height={20} />
               Get a Quote
@@ -107,6 +127,22 @@ export function Header() {
               </li>
             ))}
           </ul>
+          {telHref && whatsappHref && (
+            <ul className="mt-2 border-t border-brand/10 pt-2">
+              <li>
+                <a href={telHref} className="flex items-center gap-3 rounded-xl px-3 py-3 font-heading text-lg font-bold text-ink hover:bg-mist">
+                  <Icon name="call" width={22} height={22} gradient />
+                  {`Call ${phoneDisplay}`}
+                </a>
+              </li>
+              <li>
+                <a href={whatsappHref} rel="noopener" className="flex items-center gap-3 rounded-xl px-3 py-3 font-heading text-lg font-bold text-ink hover:bg-mist">
+                  <Icon name="whatsapp" width={22} height={22} gradient />
+                  {`WhatsApp ${phoneDisplay}`}
+                </a>
+              </li>
+            </ul>
+          )}
           <Link href="/contact/" className="btn btn-primary mt-3 w-full">
             <Icon name="arrow" width={20} height={20} />
             Get a Quote

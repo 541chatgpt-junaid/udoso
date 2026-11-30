@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { formatOfferEndDate, mailHref, offerHref, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { formatOfferEndDate, offerHref, phoneDisplay, telHref, whatsappHref } from "@/config/site";
 import { Icon, type IconKey } from "./Icon";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -121,25 +121,27 @@ export function PageHero({
 }
 
 /** Real contact actions only. Missing details are simply not shown. */
-export function ContactLinks({ light = false }: { light?: boolean }) {
-  const cls = light ? "text-white hover:underline underline-offset-4" : "link";
-  const items = [
-    telHref && { href: telHref, label: siteConfig.phone, icon: "call" as const },
-    mailHref && { href: mailHref, label: siteConfig.email, icon: "mail" as const },
-    whatsappHref && { href: whatsappHref, label: "WhatsApp", icon: "whatsapp" as const },
-  ].filter(Boolean) as { href: string; label: string; icon: "call" | "mail" | "whatsapp" }[];
-  if (!items.length) return null;
+/**
+ * Small line under final CTA buttons: "Or call / WhatsApp +44 7918 756420."
+ * "call" links to tel:, "WhatsApp" to wa.me; all values come from the site config.
+ */
+export function CallWhatsAppLine({ light = true, className = "" }: { light?: boolean; className?: string }) {
+  if (!telHref || !whatsappHref) return null;
+  const linkCls = light
+    ? "font-semibold text-white underline underline-offset-4 hover:decoration-2"
+    : "link";
   return (
-    <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      {items.map((i) => (
-        <li key={i.href}>
-          <a href={i.href} className={`inline-flex items-center gap-2 ${cls}`}>
-            <Icon name={i.icon} width={18} height={18} />
-            {i.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <p className={`text-[15px] ${light ? "text-white/85" : ""} ${className}`}>
+      Or{" "}
+      <a href={telHref} className={linkCls}>
+        call
+      </a>{" "}
+      /{" "}
+      <a href={whatsappHref} className={linkCls} rel="noopener">
+        WhatsApp
+      </a>{" "}
+      <span className="whitespace-nowrap">{`${phoneDisplay}.`}</span>
+    </p>
   );
 }
 
@@ -185,9 +187,7 @@ export function CtaBand({
                   View Services
                 </Link>
               </div>
-              <div className="mt-8">
-                <ContactLinks light />
-              </div>
+              <CallWhatsAppLine className="mt-5" />
             </div>
             {showOffer && (
               <aside aria-labelledby="cta-offer-title" className="rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-7">

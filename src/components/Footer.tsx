@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { mailHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { FooterLink } from "./FooterLink";
 import { Logo } from "./Logo";
 
@@ -64,10 +64,19 @@ export function Footer() {
         <div>
           <p className="font-heading text-base font-bold text-ink">Contact</p>
           <ul className="mt-2 space-y-0.5 text-[15px]">
-            {siteConfig.phone && (
-              <li>
+            {telHref && whatsappHref && (
+              <li className="py-1.5">
+                {/* "Call / WhatsApp: +44 7918 756420": Call + number -> tel:, WhatsApp -> wa.me */}
                 <a href={telHref} className={linkCls}>
-                  {siteConfig.phone}
+                  Call
+                </a>
+                {" / "}
+                <a href={whatsappHref} className={linkCls} rel="noopener">
+                  WhatsApp
+                </a>
+                {": "}
+                <a href={telHref} className={`${linkCls} whitespace-nowrap font-semibold text-ink`}>
+                  {phoneDisplay}
                 </a>
               </li>
             )}
@@ -75,13 +84,6 @@ export function Footer() {
               <li>
                 <a href={mailHref} className={linkCls}>
                   {siteConfig.email}
-                </a>
-              </li>
-            )}
-            {siteConfig.whatsapp && (
-              <li>
-                <a href={whatsappHref} className={linkCls} rel="noopener">
-                  WhatsApp
                 </a>
               </li>
             )}

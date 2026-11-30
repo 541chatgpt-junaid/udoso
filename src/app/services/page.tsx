@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon, type IconKey } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, Container, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
+import { CallWhatsAppLine, CheckList, Container, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
 import {
   combine,
   compare,
@@ -363,6 +363,7 @@ export default function ServicesPage() {
                   {finalCta.secondary.label}
                 </Link>
               </div>
+              <CallWhatsAppLine className="mt-5" />
             </div>
           </div>
         </Container>

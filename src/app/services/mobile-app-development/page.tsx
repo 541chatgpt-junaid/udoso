@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon, type IconKey } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, Container, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
+import { CallWhatsAppLine, CheckList, Container, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
 import {
   maAfter,
   maDirect,
@@ -445,6 +445,7 @@ export default function MobileAppDevelopmentPage() {
                     {maFinal.secondary.label}
                   </Link>
                 </div>
+                <CallWhatsAppLine className="mt-5" />
               </div>
               <aside aria-labelledby="ma-offer-title" className="rounded-2xl border border-white/15 bg-white/5 p-6">
                 <Icon name="gift" width={32} height={32} className="text-white" />

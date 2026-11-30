@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { phoneE164, siteConfig } from "@/config/site";
 
 export function absoluteUrl(path = "/"): string {
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
@@ -62,7 +62,11 @@ export function organizationSchema() {
     knowsAbout: ["Web development", "Mobile app development", "SEO", "Google Ads", "Meta Ads"],
   };
   if (siteConfig.email) org.email = siteConfig.email;
-  if (siteConfig.phone) org.telephone = siteConfig.phone;
+  if (siteConfig.phone) {
+    org.telephone = phoneE164;
+    // Same number for calls and WhatsApp. Only the telephone is published: no email, hours or address.
+    org.contactPoint = { "@type": "ContactPoint", telephone: phoneE164, contactType: "customer service", areaServed: "GB" };
+  }
   if (siteConfig.address) org.address = siteConfig.address;
   if (siteConfig.socialProfiles.length) org.sameAs = [...siteConfig.socialProfiles];
   return org;

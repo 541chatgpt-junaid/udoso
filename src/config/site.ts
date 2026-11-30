@@ -38,10 +38,10 @@ export const siteConfig: SiteConfig = {
 
   /** TODO: real business email, e.g. hello@yourdomain.co.uk */
   email: "",
-  /** TODO: real phone number in international format, e.g. +44 20 0000 0000 */
-  phone: "",
-  /** TODO: real WhatsApp number, digits only with country code, e.g. 447000000000 */
-  whatsapp: "",
+  /** Phone number, displayed exactly as written. Used for calls and WhatsApp. */
+  phone: "+44 7918 756420",
+  /** WhatsApp number: digits only with country code (same number as phone). */
+  whatsapp: "447918756420",
   /** TODO: real business address. Leave empty to show "Serving businesses across the UK". */
   address: "",
   /** TODO: real social profile URLs (LinkedIn, Instagram, Facebook, etc.) */
@@ -63,7 +63,11 @@ export const siteConfig: SiteConfig = {
   logo: "/images/udoso-logo.png",
 };
 
-export const telHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}` : "";
+/** Single source for the phone number shown on the site and its links (calls + WhatsApp). */
+export const phoneDisplay = siteConfig.phone; // "+44 7918 756420"
+/** E.164 form, e.g. "+447918756420" (used in tel: links and schema). */
+export const phoneE164 = siteConfig.phone.replace(/[^\d+]/g, "");
+export const telHref = phoneE164 ? `tel:${phoneE164}` : "";
 export const whatsappHref = siteConfig.whatsapp
   ? `https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`
   : "";
