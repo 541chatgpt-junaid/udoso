@@ -172,7 +172,8 @@ export function CtaBand({
               </h2>
               <div className="mt-4 max-w-2xl space-y-3 text-lg leading-relaxed">
                 <p>{text}</p>
-                {showOffer && <p>{offerDeadlineSentence()} Start today and give your business a stronger start online.</p>}
+                {/* One string, so the two sentences never render as "offer.Start" when text nodes are joined. */}
+                {showOffer && <p>{`${offerDeadlineSentence()} Start today and give your business a stronger start online.`}</p>}
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href={showOffer ? offerHref : "/contact/"} className="btn btn-primary">

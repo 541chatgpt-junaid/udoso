@@ -11,7 +11,7 @@ import { absoluteUrl, breadcrumbSchema, faqSchema, graph, orgId, organizationSch
 export const dynamicParams = false;
 
 // Pages with their own dedicated route are excluded here (a static route takes precedence).
-const DEDICATED_ROUTES = new Set(["web-development", "mobile-app-development", "seo"]);
+const DEDICATED_ROUTES = new Set(["web-development", "mobile-app-development", "seo", "google-ads"]);
 
 export function generateStaticParams() {
   return services.filter((s) => !DEDICATED_ROUTES.has(s.slug)).map((s) => ({ slug: s.slug }));
