@@ -22,7 +22,7 @@ function DemoPreview({ name, service }: { name: string; service: string }) {
   );
 }
 
-/** "Demo Websites We Built": honest demo cards, no results or client claims. */
+/** "Websites We Built": cards for the live websites we built, with no results or client claims. */
 export function DemoWebsites() {
   const demos = visibleDemos();
   if (demos.length === 0) return null;
@@ -30,8 +30,8 @@ export function DemoWebsites() {
   return (
     <section aria-labelledby="demos-title" className="bg-white">
       <Container className="py-16 sm:py-20">
-        <SectionIntro id="demos-title" title="Demo Websites We Built" center>
-          <p>Examples of website demos we built so businesses could see the design before paying.</p>
+        <SectionIntro id="demos-title" title="Websites We Built" center>
+          <p>Examples of websites we built so businesses could see the design before paying.</p>
         </SectionIntro>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {demos.map((d) => (
@@ -50,8 +50,7 @@ export function DemoWebsites() {
                 <DemoPreview name={d.name} service={d.service} />
               )}
               <div className="flex flex-1 flex-col p-6">
-                <p className="badge badge-light self-start text-sm">Demo Website</p>
-                <h3 className="mt-3 text-xl font-bold">{d.name}</h3>
+                <h3 className="text-xl font-bold">{d.name}</h3>
                 <p className="mt-1">{d.summary}</p>
                 <p className="mt-auto pt-5">
                   <a href={d.url} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
