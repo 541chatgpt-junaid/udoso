@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
-import { services } from "@/content/services";
 import { Logo } from "./Logo";
 
 // inline-block + py-2.5 gives each footer link a comfortable 44px tap target.
 const linkCls = "inline-block py-2.5 hover:text-brand hover:underline underline-offset-4";
+
+// Footer service list (all five services). SEO Services points to /services/seo-services/,
+// which permanently redirects to the SEO service page at /services/seo/ (see next.config.ts).
+const footerServices = [
+  { label: "Web Development", href: "/services/web-development/" },
+  { label: "Mobile App Development", href: "/services/mobile-app-development/" },
+  { label: "SEO Services", href: "/services/seo-services/" },
+  { label: "Google Ads", href: "/services/google-ads/" },
+  { label: "Meta Ads", href: "/services/meta-ads/" },
+];
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -23,10 +32,10 @@ export function Footer() {
         <nav aria-label="Footer services">
           <p className="font-heading text-base font-bold text-ink">Services</p>
           <ul className="mt-2 space-y-0.5 text-[15px]">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={s.path} className={linkCls}>
-                  {s.name}
+            {footerServices.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className={linkCls}>
+                  {s.label}
                 </Link>
               </li>
             ))}
