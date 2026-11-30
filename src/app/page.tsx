@@ -452,12 +452,19 @@ export default function HomePage() {
       {/* 12. FAQ */}
       <section aria-labelledby="faq-title" className="bg-white">
         <Container className="py-16 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-            <SectionIntro id="faq-title" title="Frequently Asked Questions">
-              <p>
-                Can’t find your answer? <Link href="/contact/" className="link">Send us a message</Link>.
-              </p>
-            </SectionIntro>
+          {/* Centred: heading and intro on top, questions in a centred column below (no empty side column). */}
+          <SectionIntro id="faq-title" title="Frequently Asked Questions" center>
+            <p>
+              Can’t find your answer?{" "}
+              <span className="whitespace-nowrap">
+                <Link href="/contact/" className="link">
+                  Send us a message
+                </Link>
+                .
+              </span>
+            </p>
+          </SectionIntro>
+          <div className="mx-auto mt-10 max-w-3xl">
             <FaqAccordion faqs={homeFaqs} />
           </div>
         </Container>
