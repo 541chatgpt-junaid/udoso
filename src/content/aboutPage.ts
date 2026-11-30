@@ -139,7 +139,7 @@ export const honesty = {
     "No copied dashboard numbers",
     "Your own website and advert data",
     "Demos labelled clearly",
-    "No guaranteed rankings, leads or sales",
+    "No guarantee of rankings, leads or sales",
   ],
 };
 
