@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { mailHref, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { mailHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { FooterLink } from "./FooterLink";
 import { Logo } from "./Logo";
 
 // inline-block + py-2.5 gives each footer link a comfortable 44px tap target.
 const linkCls = "inline-block py-2.5 hover:text-brand hover:underline underline-offset-4";
 
-// Footer service list (all five services). SEO Services points to /services/seo-services/,
-// which permanently redirects to the SEO service page at /services/seo/ (see next.config.ts).
+// Footer service list (all five services). SEO links point straight to the canonical /services/seo/.
 const footerServices = [
   { label: "Web Development", href: "/services/web-development/" },
   { label: "Mobile App Development", href: "/services/mobile-app-development/" },
-  { label: "SEO Services", href: "/services/seo-services/" },
+  { label: "SEO Services", href: "/services/seo/" },
   { label: "Google Ads", href: "/services/google-ads/" },
   { label: "Meta Ads", href: "/services/meta-ads/" },
 ];
@@ -34,9 +34,9 @@ export function Footer() {
           <ul className="mt-2 space-y-0.5 text-[15px]">
             {footerServices.map((s) => (
               <li key={s.href}>
-                <Link href={s.href} className={linkCls}>
+                <FooterLink href={s.href} className={linkCls}>
                   {s.label}
-                </Link>
+                </FooterLink>
               </li>
             ))}
           </ul>
@@ -53,9 +53,9 @@ export function Footer() {
               { href: "/terms/", label: "Terms" },
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
+                <FooterLink href={l.href} className={linkCls}>
                   {l.label}
-                </Link>
+                </FooterLink>
               </li>
             ))}
           </ul>
@@ -64,10 +64,19 @@ export function Footer() {
         <div>
           <p className="font-heading text-base font-bold text-ink">Contact</p>
           <ul className="mt-2 space-y-0.5 text-[15px]">
-            {siteConfig.phone && (
-              <li>
+            {telHref && whatsappHref && (
+              <li className="py-1.5">
+                {/* "Call / WhatsApp: +44 7918 756420": Call + number -> tel:, WhatsApp -> wa.me */}
                 <a href={telHref} className={linkCls}>
-                  {siteConfig.phone}
+                  Call
+                </a>
+                {" / "}
+                <a href={whatsappHref} className={linkCls} rel="noopener">
+                  WhatsApp
+                </a>
+                {": "}
+                <a href={telHref} className={`${linkCls} whitespace-nowrap font-semibold text-ink`}>
+                  {phoneDisplay}
                 </a>
               </li>
             )}
@@ -75,13 +84,6 @@ export function Footer() {
               <li>
                 <a href={mailHref} className={linkCls}>
                   {siteConfig.email}
-                </a>
-              </li>
-            )}
-            {siteConfig.whatsapp && (
-              <li>
-                <a href={whatsappHref} className={linkCls} rel="noopener">
-                  WhatsApp
                 </a>
               </li>
             )}
@@ -95,7 +97,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-brand/10">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-sm sm:px-6 lg:px-8">© {year} udoso. All rights reserved.</p>
+        {/* One string (not "© {year} udoso") so the text is a single node with its spaces intact. */}
+        <p className="mx-auto max-w-7xl px-4 py-6 text-sm sm:px-6 lg:px-8">{`© ${year} udoso. All rights reserved.`}</p>
       </div>
     </footer>
   );

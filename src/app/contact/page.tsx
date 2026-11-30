@@ -1,7 +1,8 @@
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, ContactLinks, Container, PageHero, offerDeadlineSentence } from "@/components/Sections";
-import { siteConfig } from "@/config/site";
+import { CheckList, Container, PageHero, offerDeadlineSentence } from "@/components/Sections";
+import { Icon } from "@/components/Icon";
+import { phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -16,7 +17,7 @@ export default function ContactPage() {
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact/" },
   ];
-  const hasDirect = Boolean(siteConfig.phone || siteConfig.email || siteConfig.whatsapp);
+  const hasDirect = Boolean(telHref && whatsappHref);
 
   return (
     <>
@@ -74,9 +75,27 @@ export default function ContactPage() {
             {hasDirect && (
               <div className="card p-6 sm:p-8">
                 <h2 className="text-xl font-bold">Other ways to reach us</h2>
-                <div className="mt-4">
-                  <ContactLinks />
-                </div>
+                <ul className="mt-4 space-y-3">
+                  <li className="flex items-start gap-3">
+                    <Icon name="call" width={22} height={22} gradient className="mt-0.5 shrink-0" />
+                    <span>
+                      Prefer to talk?{" "}
+                      <a href={telHref} className="link whitespace-nowrap">
+                        {`Call ${phoneDisplay}`}
+                      </a>
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Icon name="whatsapp" width={22} height={22} gradient className="mt-0.5 shrink-0" />
+                    <span>
+                      <a href={whatsappHref} className="link" rel="noopener">
+                        Message on WhatsApp
+                      </a>
+                      {": "}
+                      <span className="whitespace-nowrap">{phoneDisplay}</span>
+                    </span>
+                  </li>
+                </ul>
               </div>
             )}
           </aside>

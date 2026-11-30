@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { Container, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
+import { CallWhatsAppLine, Container, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
 import {
   aboutFaqs,
   aboutFinalCta,
@@ -362,6 +362,7 @@ export default function AboutPage() {
                     {aboutFinalCta.secondary.label}
                   </Link>
                 </div>
+                <CallWhatsAppLine className="mt-5" />
               </div>
               <aside aria-labelledby="final-offer-title" className="rounded-2xl border border-white/15 bg-white/5 p-6">
                 <Icon name="gift" width={32} height={32} className="text-white" />
