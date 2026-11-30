@@ -96,7 +96,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-brand/10">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-sm sm:px-6 lg:px-8">© {year} udoso. All rights reserved.</p>
+        {/* One string (not "© {year} udoso") so the text is a single node with its spaces intact. */}
+        <p className="mx-auto max-w-7xl px-4 py-6 text-sm sm:px-6 lg:px-8">{`© ${year} udoso. All rights reserved.`}</p>
       </div>
     </footer>
   );
