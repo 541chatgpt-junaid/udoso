@@ -1,8 +1,8 @@
 import { ContactForm } from "@/components/ContactForm";
+import { Icon, type IconKey } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, Container, PageHero, offerDeadlineSentence } from "@/components/Sections";
-import { Icon } from "@/components/Icon";
-import { phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { Container, HeroGlow, PageHero } from "@/components/Sections";
+import { mapsHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -12,12 +12,32 @@ export const metadata = pageMetadata({
   path: "/contact/",
 });
 
+/*
+ * Layout follows the approved reference: form card on the left; "Prefer to Talk?" card and
+ * contact detail cards on the right. Only real details are shown (phone/WhatsApp and address from
+ * the site config). No email card or opening hours until real details exist.
+ */
+
+function DetailCard({ icon, label, children }: { icon: IconKey; label: string; children: React.ReactNode }) {
+  return (
+    <div className="card flex items-start gap-4 p-5">
+      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist">
+        <Icon name={icon} width={22} height={22} gradient />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-ink/65">{label}</p>
+        <div className="mt-0.5 font-heading text-lg font-bold text-ink">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function ContactPage() {
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact/" },
   ];
-  const hasDirect = Boolean(telHref && whatsappHref);
+  const a = siteConfig.addressParts;
 
   return (
     <>
@@ -35,70 +55,91 @@ export default function ContactPage() {
         </p>
       </PageHero>
 
-      <section aria-labelledby="form-title">
-        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
-          <div>
-            <h2 id="form-title" className="mb-6 text-2xl font-extrabold sm:text-3xl">
-              Tell Us Your Goal
-            </h2>
-            <ContactForm endpoint={siteConfig.formEndpoint} />
-          </div>
-          <aside className="space-y-6" aria-label="What happens next">
-            <div className="card p-6 sm:p-8">
-              <h2 className="text-xl font-bold">What happens next</h2>
-              <ol className="mt-5 space-y-4">
-                <li>
-                  <h3 className="font-bold">1. We reply with simple questions</h3>
-                  <p className="mt-1 leading-relaxed">We reply with simple questions and a clear next step.</p>
-                </li>
-                <li>
-                  <h3 className="font-bold">2. You get a clear plan and price</h3>
-                  <p className="mt-1 leading-relaxed">
-                    You receive a simple plan with the service, timeline and final price in writing.
+      <section aria-label="Contact form and details" className="bg-mist">
+        <Container className="grid items-start gap-8 py-14 sm:py-16 lg:grid-cols-[1.45fr_1fr] lg:gap-10">
+          {/* Left: form */}
+          <ContactForm endpoint={siteConfig.formEndpoint} />
+
+          {/* Right: talk card + contact details + location */}
+          <div className="space-y-5">
+            {telHref && whatsappHref && (
+              <section
+                aria-labelledby="talk-title"
+                className="bg-dark-gradient relative overflow-hidden rounded-2xl p-6 text-white/85 shadow-lift sm:p-7"
+              >
+                <HeroGlow sparks={false} />
+                <div className="relative">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white">
+                    <Icon name="call" width={24} height={24} />
+                  </span>
+                  <h2 id="talk-title" className="mt-4 text-2xl font-extrabold text-white">
+                    Prefer to Talk?
+                  </h2>
+                  <p className="mt-2 leading-relaxed">Call or message us on WhatsApp to talk about your project.</p>
+                  <a href={telHref} className="btn btn-primary mt-5 w-full">
+                    <Icon name="call" width={22} height={22} />
+                    {`Call ${phoneDisplay}`}
+                  </a>
+                  <p className="mt-4 text-center text-[15px]">
+                    <a href={whatsappHref} rel="noopener" className="font-semibold text-white underline underline-offset-4 hover:decoration-2">
+                      Message on WhatsApp
+                    </a>
+                    {`: ${phoneDisplay}`}
                   </p>
-                </li>
-              </ol>
-            </div>
-            <div className="bg-dark-gradient rounded-2xl p-6 text-white/85 shadow-lift sm:p-8">
-              <h2 className="text-xl font-bold text-white">Christmas Offer: 20% Off All Services</h2>
-              <p className="mt-3 leading-relaxed">{offerDeadlineSentence()}</p>
-              <div className="mt-4 text-[15px]">
-                <CheckList
-                  light
-                  items={[
-                    "20% off applies to udoso service fees only.",
-                    "Google and Meta ad spend is paid to the ad platforms and is not discounted.",
-                  ]}
-                />
-              </div>
-            </div>
-            {hasDirect && (
-              <div className="card p-6 sm:p-8">
-                <h2 className="text-xl font-bold">Other ways to reach us</h2>
-                <ul className="mt-4 space-y-3">
-                  <li className="flex items-start gap-3">
-                    <Icon name="call" width={22} height={22} gradient className="mt-0.5 shrink-0" />
-                    <span>
-                      Prefer to talk?{" "}
-                      <a href={telHref} className="link whitespace-nowrap">
-                        {`Call ${phoneDisplay}`}
-                      </a>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Icon name="whatsapp" width={22} height={22} gradient className="mt-0.5 shrink-0" />
-                    <span>
-                      <a href={whatsappHref} className="link" rel="noopener">
-                        Message on WhatsApp
-                      </a>
-                      {": "}
-                      <span className="whitespace-nowrap">{phoneDisplay}</span>
-                    </span>
-                  </li>
-                </ul>
-              </div>
+                </div>
+              </section>
             )}
-          </aside>
+
+            {telHref && (
+              <DetailCard icon="call" label="Phone">
+                <a href={telHref} className="hover:text-brand hover:underline underline-offset-4">
+                  {phoneDisplay}
+                </a>
+              </DetailCard>
+            )}
+            {whatsappHref && (
+              <DetailCard icon="whatsapp" label="WhatsApp">
+                <a href={whatsappHref} rel="noopener" className="hover:text-brand hover:underline underline-offset-4">
+                  {phoneDisplay}
+                </a>
+              </DetailCard>
+            )}
+            {siteConfig.address && (
+              <DetailCard icon="pin" label="Address">
+                <address className="not-italic">{siteConfig.address}</address>
+              </DetailCard>
+            )}
+
+            {siteConfig.address && (
+              <section aria-labelledby="location-title" className="pt-2">
+                <h2 id="location-title" className="text-xl font-extrabold">
+                  Our Location
+                </h2>
+                <div className="card mt-3 p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="font-heading text-lg font-extrabold text-brand">{a.countryCode}</span>
+                    <div>
+                      <h3 className="text-lg font-bold">{a.locality}</h3>
+                      <p className="text-sm text-ink/65">{a.country}</p>
+                    </div>
+                  </div>
+                  <address className="mt-3 not-italic leading-relaxed">
+                    {`${a.street}, ${a.locality} ${a.postalCode}, ${a.country}`}
+                  </address>
+                  <p className="mt-1 text-sm font-semibold text-brand">GMT / BST</p>
+                  {mapsHref && (
+                    <p className="mt-3">
+                      <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="link">
+                        View on Google Maps
+                        <span aria-hidden="true">&nbsp;→</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </section>
+            )}
+          </div>
         </Container>
       </section>
     </>

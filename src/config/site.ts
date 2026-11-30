@@ -24,6 +24,8 @@ type SiteConfig = {
   phone: string;
   whatsapp: string;
   address: string;
+  /** Structured parts of the address (used for schema and the contact page). */
+  addressParts: { street: string; locality: string; postalCode: string; country: string; countryCode: string };
   socialProfiles: string[];
   offerEndDate: string;
   formEndpoint: string;
@@ -42,8 +44,15 @@ export const siteConfig: SiteConfig = {
   phone: "+44 7918 756420",
   /** WhatsApp number: digits only with country code (same number as phone). */
   whatsapp: "447918756420",
-  /** TODO: real business address. Leave empty to show "Serving businesses across the UK". */
-  address: "",
+  /** Business address (provided by udoso). */
+  address: "6 Club Street, Bradford BD7 2PB",
+  addressParts: {
+    street: "6 Club Street",
+    locality: "Bradford",
+    postalCode: "BD7 2PB",
+    country: "United Kingdom",
+    countryCode: "GB",
+  },
   /** TODO: real social profile URLs (LinkedIn, Instagram, Facebook, etc.) */
   socialProfiles: [],
 
@@ -73,6 +82,11 @@ export const whatsappHref = siteConfig.whatsapp
   : "";
 /** Every "Claim 20% Off" link carries the offer reference to the contact form. */
 export const offerHref = "/contact/?offer=christmas-20";
+
+/** Google Maps search link for the business address. */
+export const mapsHref = siteConfig.address
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`
+  : "";
 
 export const mailHref = siteConfig.email ? `mailto:${siteConfig.email}` : "";
 

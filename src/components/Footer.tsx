@@ -92,7 +92,8 @@ export function Footer() {
                 Send us a message
               </Link>
             </li>
-            <li className="py-2.5">{siteConfig.address || "Serving businesses across the UK"}</li>
+            {siteConfig.address && <li className="py-1.5">{siteConfig.address}</li>}
+            <li className="py-1.5">Serving businesses across the UK</li>
           </ul>
         </div>
       </div>

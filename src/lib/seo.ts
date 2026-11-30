@@ -64,10 +64,19 @@ export function organizationSchema() {
   if (siteConfig.email) org.email = siteConfig.email;
   if (siteConfig.phone) {
     org.telephone = phoneE164;
-    // Same number for calls and WhatsApp. Only the telephone is published: no email, hours or address.
+    // Same number for calls and WhatsApp. No email, opening hours or reviews are published.
     org.contactPoint = { "@type": "ContactPoint", telephone: phoneE164, contactType: "customer service", areaServed: "GB" };
   }
-  if (siteConfig.address) org.address = siteConfig.address;
+  if (siteConfig.address) {
+    const a = siteConfig.addressParts;
+    org.address = {
+      "@type": "PostalAddress",
+      streetAddress: a.street,
+      addressLocality: a.locality,
+      postalCode: a.postalCode,
+      addressCountry: a.countryCode,
+    };
+  }
   if (siteConfig.socialProfiles.length) org.sameAs = [...siteConfig.socialProfiles];
   return org;
 }

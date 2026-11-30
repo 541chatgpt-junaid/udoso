@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IconGradientDefs } from "@/components/Icon";
-import { MobileActionBar } from "@/components/MobileActionBar";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
+      <body>
         <IconGradientDefs />
         <a
           href="#main"
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <MobileActionBar />
+        <FloatingWhatsApp />
       </body>
     </html>
   );
