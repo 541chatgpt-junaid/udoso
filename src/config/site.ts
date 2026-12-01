@@ -79,7 +79,7 @@ export const siteConfig: SiteConfig = {
   // Container for www.udoso.co.uk. NEXT_PUBLIC_GTM_ID can override it (set it to "off" to disable).
   gtmId: resolveGtmId(),
 
-  ogImage: "/images/udoso-digital-marketing-agency-uk-og.jpg",
+  ogImage: "/images/udoso-logo-og.jpg",
   logo: "/images/udoso-logo.png",
 };
 

@@ -8,7 +8,7 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const mtMeta = {
-  title: "Meta Ads Services UK | Facebook & Instagram Ads | udoso",
+  title: "Meta Ads UK | Facebook & Instagram Ads | udoso",
   description:
     "udoso manages Meta Ads for UK businesses on Facebook and Instagram, with audience targeting, ad copy, destination checks and clear reporting.",
   ogTitle: "Meta Ads Services UK | udoso",
