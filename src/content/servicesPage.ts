@@ -8,7 +8,7 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const servicesMeta = {
-  title: "Digital Marketing Services UK | Web, Apps, SEO & Ads | udoso",
+  title: "Digital Marketing Services UK | Web, SEO & Ads | udoso",
   description:
     "Explore udoso digital marketing services for UK businesses: web development, mobile apps, SEO, Google Ads and Meta Ads. Compare services and get a clear quote.",
   ogTitle: "Digital Marketing Services UK | udoso",

@@ -20,7 +20,7 @@ export function pageMetadata({ title, description, path, ogTitle, ogDescription 
     url: absoluteUrl(siteConfig.ogImage),
     width: 1200,
     height: 630,
-    alt: "udoso — Websites, Apps and Ads That Grow UK Businesses",
+    alt: "udoso logo — Digital Marketing Agency UK",
   };
   return {
     title: { absolute: title },

@@ -13,7 +13,7 @@ import type { FAQ } from "./services";
 const SEO_ROUTE = "/services/seo/";
 
 export const wdMeta = {
-  title: "Web Development Services UK | Business Websites | udoso",
+  title: "Web Development Services UK | Business Sites | udoso",
   description:
     "udoso builds mobile-friendly business websites and landing pages for UK businesses, with clear service pages, contact buttons and basic on-page SEO setup.",
   ogTitle: "Web Development Services UK | udoso",
