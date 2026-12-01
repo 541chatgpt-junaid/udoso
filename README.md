@@ -18,6 +18,7 @@ Production check: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm star
 | Name | Required | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | No | Optional override for the site URL (no trailing slash). Defaults to `https://www.udoso.co.uk`. Used for canonical URLs, the sitemap, robots, Open Graph and schema. Read at build time. |
+| `NEXT_PUBLIC_GTM_ID` | No | Optional Google Tag Manager container ID override. Defaults to `GTM-N7L7FC8H`; set to `off` to disable GTM. |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | When ready | Contact form endpoint that accepts a JSON POST. While it is empty, the form validates but does not send. |
 
 ## Where things live

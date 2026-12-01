@@ -17,6 +17,12 @@ function resolveSiteUrl(): string {
   return PRODUCTION_URL;
 }
 
+function resolveGtmId(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  if (fromEnv) return /^GTM-[A-Z0-9]+$/.test(fromEnv) ? fromEnv : "";
+  return "GTM-N7L7FC8H";
+}
+
 type SiteConfig = {
   name: string;
   tagline: string;
@@ -30,6 +36,8 @@ type SiteConfig = {
   socialProfiles: string[];
   offerEndDate: string;
   formEndpoint: string;
+  /** Google Tag Manager container ID. */
+  gtmId: string;
   ogImage: string;
   logo: string;
 };
@@ -68,6 +76,8 @@ export const siteConfig: SiteConfig = {
    * TODO: set NEXT_PUBLIC_FORM_ENDPOINT. While empty, the form validates but does not send.
    */
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() ?? "",
+  // Container for www.udoso.co.uk. NEXT_PUBLIC_GTM_ID can override it (set it to "off" to disable).
+  gtmId: resolveGtmId(),
 
   ogImage: "/images/udoso-digital-marketing-agency-uk-og.jpg",
   logo: "/images/udoso-logo.png",

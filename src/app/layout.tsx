@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IconGradientDefs } from "@/components/Icon";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/GoogleTagManager";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -39,6 +40,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-GB" className={`${inter.variable} ${jakarta.variable}`}>
       <body>
+        <GoogleTagManagerNoScript />
+        <GoogleTagManagerScript />
         <IconGradientDefs />
         <a
           href="#main"
