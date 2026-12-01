@@ -48,8 +48,10 @@ export default function PrivacyPolicyPage() {
 
       <h2>Cookies</h2>
       <p>
-        This website does not use advertising or tracking cookies. If we add analytics or other cookies in the future, we will
-        update this policy and ask for your consent where the law requires it.
+        We use necessary storage to run this website and to remember your cookie choice. With your consent, we use Google Tag
+        Manager to load analytics and marketing tools (such as Google Analytics, Google Ads or Meta), which may set cookies.
+        These stay off until you choose &ldquo;Accept All&rdquo; or turn them on in Cookie Settings. You can change your choice
+        at any time using the Cookie Settings link in the footer.
       </p>
 
       <h2>Your rights</h2>
