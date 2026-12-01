@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { mailHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { CookieSettingsButton } from "./CookieSettingsButton";
 import { FooterLink } from "./FooterLink";
 import { Logo } from "./Logo";
 
@@ -58,6 +59,9 @@ export function Footer() {
                 </FooterLink>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className={`${linkCls} text-left`} />
+            </li>
           </ul>
         </nav>
 

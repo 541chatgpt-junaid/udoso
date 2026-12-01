@@ -21,6 +21,7 @@ const paths = {
   close: <><path d="m6 6 12 12" /><path d="M18 6 6 18" /></>,
   chart: <><path d="M4 20V4" /><path d="M4 20h16" /><path d="m7 15 4-4 3 3 5-6" /></>,
   alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.5h.01" /></>,
+  cookie: <><path d="M20.5 12.5a8.5 8.5 0 1 1-9-9 3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2 2Z" /><path d="M8.5 9.5h.01M15.5 15.5h.01M9.5 15h.01M12 12h.01" strokeWidth={2.6} strokeLinecap="round" /></>,
   sparkle: <><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8Z" /><path d="M19 3v3M17.5 4.5h3" /></>,
 } as const;
 
