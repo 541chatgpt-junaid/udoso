@@ -7,13 +7,14 @@ import { Logo } from "./Logo";
 // inline-block + py-2.5 gives each footer link a comfortable 44px tap target.
 const linkCls = "inline-block py-2.5 hover:text-brand hover:underline underline-offset-4";
 
-// Footer service list (all five services). SEO links point straight to the canonical /services/seo/.
+// Footer service list (all five services, plus the Bradford local page). SEO links point straight to the canonical /services/seo/.
 const footerServices = [
   { label: "Web Development", href: "/services/web-development/" },
   { label: "Mobile App Development", href: "/services/mobile-app-development/" },
   { label: "SEO Services", href: "/services/seo/" },
   { label: "Google Ads", href: "/services/google-ads/" },
   { label: "Meta Ads", href: "/services/meta-ads/" },
+  { label: "Web Design Bradford", href: "/web-design-bradford/" },
 ];
 
 export function Footer() {
