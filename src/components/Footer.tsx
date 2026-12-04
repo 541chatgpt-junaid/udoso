@@ -28,6 +28,22 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
             udoso — Digital marketing agency for businesses across the UK.
           </p>
+          {/* TechBehemoths verification badge (code supplied by TechBehemoths). */}
+          <a
+            href="https://techbehemoths.com/company/udoso"
+            target="_blank"
+            rel="noopener"
+            data-techbehemoths-verification=""
+            className="mt-5 inline-block"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+              alt="TechBehemoths Verification"
+              loading="lazy"
+              className="h-auto max-w-[180px]"
+            />
+          </a>
         </div>
 
         <nav aria-label="Footer services">
