@@ -77,9 +77,12 @@ function pageSchema(page: LocalPage, crumbs: { name: string; path: string }[]) {
       description: page.meta.description,
       url: absoluteUrl(page.path),
       provider: { "@id": providerId },
-      areaServed: page.place === "West Yorkshire"
-        ? { "@type": "AdministrativeArea", name: "West Yorkshire" }
-        : { "@type": "City", name: page.place },
+      areaServed:
+        page.place === "United Kingdom"
+          ? { "@type": "Country", name: "United Kingdom" }
+          : page.place === "West Yorkshire"
+            ? { "@type": "AdministrativeArea", name: "West Yorkshire" }
+            : { "@type": "City", name: page.place },
     },
     breadcrumbSchema(crumbs),
     faqSchema(page.faqs),
@@ -91,7 +94,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
   const hubPath = "/web-design-west-yorkshire/";
   const crumbs = [
     { name: "Home", path: "/" },
-    ...(page.path === hubPath ? [] : [{ name: "Areas We Cover", path: hubPath }]),
+    ...(page.path === hubPath ? [] : [page.parentCrumb ?? { name: "Areas We Cover", path: hubPath }]),
     { name: page.name, path: page.path },
   ];
 

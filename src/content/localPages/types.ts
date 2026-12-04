@@ -19,6 +19,8 @@ export type LocalPage = {
   /** True only for Bradford, where udoso's address is. Controls the local business schema. */
   basedHere: boolean;
   serviceType: string;
+  /** Breadcrumb parent. Defaults to the West Yorkshire hub ("Areas We Cover"). */
+  parentCrumb?: { name: string; path: string };
   meta: { title: string; description: string; ogTitle: string; ogDescription: string };
   hero: { eyebrow: string; h1: string; paragraphs: string[]; panelTitle: string; panel: string[] };
   intro: { heading: string; paragraphs: string[] };

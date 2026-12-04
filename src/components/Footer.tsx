@@ -8,13 +8,14 @@ import { localPages } from "@/content/localPages";
 // inline-block + py-2.5 gives each footer link a comfortable 44px tap target.
 const linkCls = "inline-block py-2.5 hover:text-brand hover:underline underline-offset-4";
 
-// Footer service list (all five services). Local pages are listed under "Areas". SEO links point straight to the canonical /services/seo/.
+// Footer service list (all five services, plus the trades niche page). Local pages are listed under "Areas". SEO links point straight to the canonical /services/seo/.
 const footerServices = [
   { label: "Web Development", href: "/services/web-development/" },
   { label: "Mobile App Development", href: "/services/mobile-app-development/" },
   { label: "SEO Services", href: "/services/seo/" },
   { label: "Google Ads", href: "/services/google-ads/" },
   { label: "Meta Ads", href: "/services/meta-ads/" },
+  { label: "Websites for Trades", href: "/websites-for-trades/" },
 ];
 
 export function Footer() {
@@ -79,6 +80,7 @@ export function Footer() {
             {[
               { href: "/about/", label: "About" },
               { href: "/work/", label: "Work" },
+              { href: "/blog/", label: "Blog" },
               { href: "/contact/", label: "Contact" },
               { href: "/privacy-policy/", label: "Privacy Policy" },
               { href: "/terms/", label: "Terms" },
