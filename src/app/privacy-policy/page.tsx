@@ -57,7 +57,8 @@ export default function PrivacyPolicyPage() {
       <h2>Your rights</h2>
       <p>
         You can ask to see, correct or delete the personal information we hold about you, or object to how we use it. To make a
-        request, please <Link href="/contact/" className="link">contact us</Link>.
+        request, please <Link href="/contact/" className="link">contact us</Link> or email{" "}
+        <a href="mailto:info@udoso.co.uk" className="link">info@udoso.co.uk</a>.
       </p>
       <p>
         If you are unhappy with how we handle your information, you can complain to the Information Commissioner’s Office (ICO)

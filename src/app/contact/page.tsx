@@ -2,7 +2,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon, type IconKey } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Container, HeroGlow, PageHero } from "@/components/Sections";
-import { mapsHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
+import { mailHref, mapsHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -152,6 +152,13 @@ export default function ContactPage() {
               <DetailCard icon="whatsapp" label="WhatsApp">
                 <a href={whatsappHref} rel="noopener" className="hover:text-brand hover:underline underline-offset-4">
                   {phoneDisplay}
+                </a>
+              </DetailCard>
+            )}
+            {mailHref && (
+              <DetailCard icon="mail" label="Email">
+                <a href={mailHref} className="hover:text-brand hover:underline underline-offset-4">
+                  {siteConfig.email}
                 </a>
               </DetailCard>
             )}

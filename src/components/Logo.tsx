@@ -6,13 +6,13 @@ import Image from "next/image";
  * udoso-logo-header.png is the same logo resized to 340 × 88 (2× the 170 × 44 display size).
  * It is served as a static file (unoptimized) so first paint never waits on the image optimizer,
  * `priority` adds a high-priority preload, and the fixed width/height reserve the space.
- * alt="" because every place it is used sits inside a link labelled "udoso home".
+ * The links that hold it are labelled "udoso home"; the image keeps a short alt for crawlers and image search.
  */
 export function Logo({ className = "", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <Image
       src="/images/udoso-logo-header.png"
-      alt=""
+      alt="udoso logo"
       width={170}
       height={44}
       unoptimized

@@ -1,0 +1,340 @@
+import { guaranteeFaq, ownershipFaq, relatedFromSeo, relatedFromWeb, seoHow, seoIncludesLocal, seoPricingLocal, webHow, webIncludes, webPricing } from "./shared";
+import type { LocalPage } from "./types";
+
+const bradfordAreas = [
+  "Bradford city centre",
+  "Shipley",
+  "Saltaire",
+  "Bingley",
+  "Keighley",
+  "Ilkley",
+  "Baildon",
+  "Thornton",
+  "Queensbury",
+  "Idle",
+  "Eccleshill",
+  "Wibsey",
+];
+
+/** Keyword cluster: web design bradford, web design agency/company bradford, website designer/developer bradford. */
+export const webDesignBradford: LocalPage = {
+  path: "/web-design-bradford/",
+  name: "Web Design Bradford",
+  place: "Bradford",
+  basedHere: true,
+  serviceType: "Website design and development",
+  meta: {
+    title: "Web Design Bradford | Websites & Local SEO | udoso",
+    description:
+      "Bradford web design for local businesses: mobile-friendly websites with call and WhatsApp buttons, local SEO basics and a written quote. Based in Bradford.",
+    ogTitle: "Web Design Bradford | udoso",
+    ogDescription: "Mobile-friendly websites for Bradford and West Yorkshire businesses, built to turn local searches into calls and enquiries.",
+  },
+  hero: {
+    eyebrow: "Bradford, West Yorkshire",
+    h1: "Web Design Bradford",
+    paragraphs: [
+      "udoso is a web design and digital marketing agency based in Bradford. We build mobile-friendly websites for local businesses that want more calls, WhatsApp messages and enquiries.",
+      "Every website is planned around the searches your customers use, with clear contact buttons and local SEO basics built in from day one. Your price is confirmed in writing before work starts.",
+    ],
+    panelTitle: "Included",
+    panel: ["Mobile-friendly design", "Call and WhatsApp buttons", "Local SEO setup", "Google Business Profile link-up", "You own your domain and website"],
+  },
+  intro: {
+    heading: "Websites Built for Bradford Customers",
+    paragraphs: [
+      "Most local customers find a business on their phone. They search, look at two or three websites, and call the one that looks clear and trustworthy. A website that loads slowly, hides the phone number or does not say which areas you cover loses that call.",
+      "We design each page so a visitor can see what you do, where you work and how to contact you within a few seconds. Pages are written in plain English, set up for Google and tested on mobile before launch.",
+    ],
+  },
+  who: {
+    heading: "Who We Build Websites For",
+    paragraphs: [
+      "We work with small and growing businesses across Bradford and the surrounding areas. Most are service businesses whose customers search before they call.",
+    ],
+    list: [
+      "Trades: builders, plumbers, electricians, roofers and locksmiths",
+      "Motor trade: garages, car recovery, tyre fitting, ECU remapping and car sales",
+      "Food: takeaways, restaurants and cafés",
+      "Beauty and health: salons, clinics and dental practices",
+      "Local services: cleaners, removals, tutors and consultants",
+      "Shops and online sellers that need a simple online store",
+    ],
+  },
+  includes: webIncludes("Bradford"),
+  local: {
+    heading: "Local SEO Built In",
+    paragraphs: [
+      "A good website is only half of the job. People in Bradford need to find it when they search for your service. We set up every new website with the technical and local basics that Google looks for: clear service pages, the areas you really serve, consistent business details and a sitemap submitted to Google Search Console.",
+      "If you want ongoing work to improve your Google visibility after launch, our Bradford SEO service covers keyword research, page improvements, your Google Business Profile and monthly reports.",
+    ],
+    link: { label: "Explore SEO in Bradford", href: "/seo-bradford/" },
+  },
+  areas: {
+    heading: "Areas We Cover Around Bradford",
+    text: "We are based in Bradford (BD7) and work with businesses across the district, including:",
+    list: bradfordAreas,
+  },
+  showDemos: true,
+  how: webHow,
+  pricing: webPricing("Bradford"),
+  faqTitle: "Bradford Web Design FAQs",
+  faqs: [
+    {
+      question: "Are you based in Bradford?",
+      answer:
+        "Yes. udoso is based at 6 Club Street, Bradford BD7 2PB. Most updates and meetings are handled by phone, WhatsApp or video call, which keeps projects quick for busy business owners.",
+    },
+    {
+      question: "How much does a website cost in Bradford?",
+      answer: "It depends on the number of pages and the features you need. Send us your requirements and we will confirm the price in writing before work starts.",
+      link: { href: "/contact/", label: "Get a Quote" },
+    },
+    {
+      question: "How long does it take to build a website?",
+      answer: "A simple business website takes less time than a website with booking or payment features. We confirm your timeline in writing before the project starts.",
+    },
+    {
+      question: "Will my website rank on Google?",
+      answer:
+        "Every website is built with SEO basics, but no one can guarantee Google rankings. Rankings depend on your competition, your content and ongoing work. Our SEO service can help after launch.",
+      link: { href: "/seo-bradford/", label: "SEO in Bradford" },
+    },
+    {
+      question: "Can you redesign my existing website?",
+      answer: "Yes. We can check your current website, keep what works and rebuild what does not. If a few fixes are enough, we will tell you.",
+    },
+    {
+      question: "Do you work with businesses outside Bradford?",
+      answer: "Yes. We work with businesses across West Yorkshire and the rest of the UK. All work and reports can be handled online.",
+      link: { href: "/web-design-west-yorkshire/", label: "Areas we cover" },
+    },
+    ownershipFaq,
+  ],
+  related: { heading: "Other Services for Bradford Businesses", items: relatedFromWeb },
+  cta: {
+    title: "Need a Website for Your Bradford Business?",
+    text: "Send your business name, services and the areas you cover. We will reply with a simple plan and a written quote.",
+  },
+};
+
+/** Keyword cluster: seo bradford, seo agency/company/services bradford, local seo bradford, bradford seo consultant. */
+export const seoBradford: LocalPage = {
+  path: "/seo-bradford/",
+  name: "SEO Bradford",
+  place: "Bradford",
+  basedHere: true,
+  serviceType: "Search engine optimisation",
+  meta: {
+    title: "SEO Bradford | Local SEO Agency in Bradford | udoso",
+    description:
+      "Local SEO in Bradford: technical fixes, keyword mapping, Google Business Profile and citations, with plain-English monthly reports. Bradford-based agency.",
+    ogTitle: "SEO Bradford | udoso",
+    ogDescription: "Bradford-based SEO for local businesses: technical fixes, Google Business Profile, local pages and honest monthly reporting.",
+  },
+  hero: {
+    eyebrow: "Bradford SEO Agency",
+    h1: "SEO Bradford",
+    paragraphs: [
+      "udoso is a Bradford-based SEO agency for local businesses. We help your website and Google Business Profile show up when people in Bradford search for what you do.",
+      "We start with an audit and a keyword map, fix what holds your website back, and report every month in plain English. No one can guarantee rankings, and we never promise them.",
+    ],
+    panelTitle: "Bradford SEO plan",
+    panel: ["Technical SEO audit", "Local keyword map", "Service and area pages", "Google Business Profile", "Monthly reports"],
+  },
+  intro: {
+    heading: "Why Local SEO Matters in Bradford",
+    paragraphs: [
+      "When someone in Bradford searches for a plumber, a garage or a takeaway, Google usually shows a map with three businesses first, then the normal results. The businesses in those spots get most of the calls.",
+      "Local SEO is the work that helps you earn those places: a website that clearly explains your services and areas, a complete Google Business Profile, consistent business details across the web and steady reviews from real customers.",
+    ],
+  },
+  who: {
+    heading: "Who Our Bradford SEO Is For",
+    paragraphs: [
+      "Our SEO service suits Bradford businesses that already have customers searching for their service and want a steady flow of enquiries without paying for every click.",
+    ],
+    list: [
+      "Trades and home services covering Bradford postcodes",
+      "Garages, MOT centres, recovery and tyre businesses",
+      "Clinics, dentists, salons and other appointment-based businesses",
+      "Restaurants, takeaways and cafés",
+      "Professional services such as accountants and solicitors",
+      "Local shops with an online store",
+    ],
+  },
+  includes: seoIncludesLocal("Bradford"),
+  local: {
+    heading: "Our Approach to Bradford SEO",
+    paragraphs: [
+      "Bradford is a big district. A customer in Keighley searches differently from one in the city centre, and Google treats them differently too. We look at where your real customers are and build pages only for the areas you actually serve, so each page has a clear job and a real reason to rank.",
+      "If your website itself is slow, hard to use or missing key pages, we will tell you first. Sometimes the best SEO step is fixing the website.",
+    ],
+    link: { label: "See our Bradford web design", href: "/web-design-bradford/" },
+  },
+  areas: {
+    heading: "Areas We Cover",
+    text: "We are based in Bradford (BD7) and help businesses rank across the district, including:",
+    list: bradfordAreas,
+  },
+  showDemos: false,
+  how: seoHow,
+  pricing: seoPricingLocal("Bradford"),
+  faqTitle: "Bradford SEO FAQs",
+  faqs: [
+    {
+      question: "How long does SEO take for a Bradford business?",
+      answer:
+        "It depends on your competition and your website's starting point. Technical fixes and Google Business Profile changes can be made quickly, but ranking changes build over months. We report progress every month.",
+    },
+    guaranteeFaq,
+    {
+      question: "What is local SEO?",
+      answer:
+        "Local SEO helps your business appear for searches with a place in them, or searches Google treats as local, such as \"plumber near me\". It covers your website, your Google Business Profile, directory listings and reviews.",
+    },
+    {
+      question: "Do you work on my Google Business Profile?",
+      answer:
+        "Yes, where you give us access and it is included in your plan. We improve categories, services, photos and posts, and help you ask happy customers for reviews.",
+    },
+    {
+      question: "Is link building included?",
+      answer: "Local citations are included where your plan says so. Wider link building is only included if your written plan confirms it, with the method explained first.",
+    },
+    {
+      question: "Are you based in Bradford?",
+      answer: "Yes. udoso is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across Bradford, West Yorkshire and the UK.",
+    },
+  ],
+  related: { heading: "Other Services for Bradford Businesses", items: relatedFromSeo },
+  cta: {
+    title: "Want More Bradford Customers From Google?",
+    text: "Send your website and the areas you serve. We will check the simplest SEO starting point and confirm the price in writing.",
+  },
+};
+
+/** Keyword cluster: digital marketing agency bradford, digital marketing bradford, (google ads / meta ads bradford). */
+export const digitalMarketingBradford: LocalPage = {
+  path: "/digital-marketing-agency-bradford/",
+  name: "Digital Marketing Bradford",
+  place: "Bradford",
+  basedHere: true,
+  serviceType: "Digital marketing",
+  meta: {
+    title: "Digital Marketing Agency Bradford | Web, SEO & Ads | udoso",
+    description:
+      "Bradford digital marketing agency for small businesses: websites, SEO, Google Ads and Meta Ads planned together, with written quotes and simple reports.",
+    ogTitle: "Digital Marketing Agency Bradford | udoso",
+    ogDescription: "Websites, SEO, Google Ads and Meta Ads for Bradford businesses, planned together and reported in plain English.",
+  },
+  hero: {
+    eyebrow: "Bradford, West Yorkshire",
+    h1: "Digital Marketing Agency in Bradford",
+    paragraphs: [
+      "udoso is a Bradford digital marketing agency for small and growing businesses. We bring your website, Google visibility and online adverts together into one simple plan.",
+      "You get one point of contact, a written plan and price, and reports that show calls, messages and enquiries rather than jargon.",
+    ],
+    panelTitle: "Services in Bradford",
+    panel: ["Web design and development", "SEO and local SEO", "Google Ads management", "Facebook and Instagram ads", "Mobile apps"],
+  },
+  intro: {
+    heading: "One Plan Instead of Five Suppliers",
+    paragraphs: [
+      "Many Bradford businesses pay one person for the website, another for ads and nobody for Google rankings. The pieces do not talk to each other, and it is hard to tell what actually brings in work.",
+      "We plan everything around one goal, usually more calls or enquiries, and choose the channels that fit your budget. A new business might start with a website and Google Ads; an established one might focus on SEO and reviews.",
+    ],
+  },
+  who: {
+    heading: "Which Service Fits Your Business?",
+    paragraphs: ["We will recommend the simplest starting point. As a rough guide:"],
+    list: [
+      "No website or an old one: start with web design",
+      "Customers already search for you: SEO and Google Business Profile",
+      "You need enquiries this month: Google Ads",
+      "Your offer is visual or seasonal: Meta Ads on Facebook and Instagram",
+      "Customers book or order often: a simple mobile app",
+    ],
+  },
+  includes: {
+    heading: "Our Bradford Digital Marketing Services",
+    intro: "Each service can be booked on its own or combined in one plan.",
+    items: [
+      { icon: "code", title: "Web design", text: "Mobile-friendly websites with call and WhatsApp buttons and SEO basics built in." },
+      { icon: "search", title: "SEO", text: "Technical fixes, local keyword mapping, service pages, Google Business Profile and citations." },
+      { icon: "target", title: "Google Ads", text: "Search campaigns targeted to Bradford postcodes, with call and form tracking set up properly." },
+      { icon: "megaphone", title: "Meta Ads", text: "Facebook and Instagram adverts aimed at local people, with lead forms or WhatsApp messages." },
+      { icon: "phone", title: "Mobile apps", text: "Simple iOS and Android apps for booking, ordering and loyalty." },
+      { icon: "chart", title: "Tracking and reports", text: "Google Analytics and conversion tracking, so you can see which channel brings each enquiry." },
+    ],
+  },
+  local: {
+    heading: "Marketing That Fits Bradford",
+    paragraphs: [
+      "Bradford is a city of independent businesses, family firms and strong local communities. Word of mouth still matters, so we focus on the things that turn a recommendation into a call: a clear website, good Google reviews and adverts that reach people in the right postcodes.",
+      "Google and Meta ad spend is paid directly by you to Google and Meta, separate from our fees, so you always see exactly what is spent.",
+    ],
+    link: { label: "Bradford web design", href: "/web-design-bradford/" },
+  },
+  areas: {
+    heading: "Areas We Cover",
+    text: "We are based in Bradford (BD7) and work with businesses across the district and West Yorkshire, including:",
+    list: bradfordAreas,
+  },
+  showDemos: true,
+  how: {
+    heading: "How It Works",
+    steps: [
+      { title: "Tell us your goal", text: "More calls, bookings or online sales: tell us what matters and your rough budget." },
+      { title: "Get a written plan", text: "We recommend the channels that fit and confirm scope and price in writing." },
+      { title: "We set it up", text: "Website, tracking, campaigns and profiles are built and checked before anything goes live." },
+      { title: "Measure and improve", text: "Simple monthly reports show calls, leads and next steps." },
+    ],
+  },
+  pricing: {
+    heading: "How Much Does Digital Marketing Cost in Bradford?",
+    paragraphs: [
+      "It depends on which services you need and how much work each one involves. Ads management fees are separate from your ad spend, which goes directly to Google or Meta.",
+      "Your quote lists every service, any monthly fee and what is included before work starts.",
+    ],
+    factors: ["Which services you need", "Website size and condition", "Competition in your market", "Ad budget and number of campaigns", "Reporting and tracking needs", "One-off or monthly support"],
+  },
+  faqTitle: "Bradford Digital Marketing FAQs",
+  faqs: [
+    {
+      question: "What does a digital marketing agency do?",
+      answer:
+        "A digital marketing agency helps businesses get customers online. That usually means building or improving the website, helping it show on Google, running adverts on Google, Facebook and Instagram, and tracking what brings in enquiries.",
+    },
+    {
+      question: "Should I choose SEO or Google Ads first?",
+      answer: "Choose Google Ads when you need enquiries soon and have an ad budget. Choose SEO for visibility that builds over time. Many businesses start with both and lean on SEO as it grows.",
+    },
+    {
+      question: "Is ad spend included in your fee?",
+      answer: "No. Ad spend is paid directly to Google or Meta and is separate from our management fee. Both are shown clearly in your quote.",
+    },
+    {
+      question: "Do I have to sign a long contract?",
+      answer: "Your quote explains the term, notice period and what happens if you stop. We set up accounts in your name so you keep them.",
+    },
+    {
+      question: "Are you based in Bradford?",
+      answer: "Yes. udoso is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across West Yorkshire and the UK.",
+    },
+    ownershipFaq,
+  ],
+  related: {
+    heading: "Explore Our Services",
+    items: [
+      { icon: "code", title: "Web Development", text: "Business websites and landing pages built for mobile.", href: "/services/web-development/", label: "Explore Web Development" },
+      { icon: "search", title: "SEO in Bradford", text: "Local SEO for Bradford businesses, reported monthly.", href: "/seo-bradford/", label: "Explore Bradford SEO" },
+      { icon: "target", title: "Google Ads", text: "Search adverts for people looking for your service now.", href: "/services/google-ads/", label: "Explore Google Ads" },
+      { icon: "megaphone", title: "Meta Ads", text: "Facebook and Instagram adverts for local enquiries.", href: "/services/meta-ads/", label: "Explore Meta Ads" },
+    ],
+  },
+  cta: {
+    title: "Grow Your Bradford Business Online",
+    text: "Tell us what you need and your rough budget. We will reply with a simple plan and a written quote.",
+  },
+};
