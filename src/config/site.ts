@@ -47,8 +47,8 @@ export const siteConfig: SiteConfig = {
   tagline: "Digital marketing agency for businesses across the UK.",
   url: resolveSiteUrl(),
 
-  /** TODO: real business email, e.g. hello@yourdomain.co.uk */
-  email: "",
+  /** Business email (Cloudflare domain mailbox). */
+  email: "info@udoso.co.uk",
   /** Phone number, displayed exactly as written. Used for calls and WhatsApp. */
   phone: "+44 7918 756420",
   /** WhatsApp number: digits only with country code (same number as phone). */
