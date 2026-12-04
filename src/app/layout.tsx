@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IconGradientDefs } from "@/components/Icon";
 import { CookieBanner } from "@/components/CookieBanner";
+import { ClickTracking } from "@/components/ClickTracking";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/GoogleTagManager";
 import { siteConfig } from "@/config/site";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <ClickTracking />
         <CookieBanner />
       </body>
     </html>
