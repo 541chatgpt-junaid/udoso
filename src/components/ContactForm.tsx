@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { track } from "@/lib/track";
 import { Icon } from "./Icon";
 
 /** Services visitors can tick (udoso services only, plus "Not sure yet"). */
@@ -73,7 +74,10 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
       formRef.current?.querySelector<HTMLElement>(sel)?.focus();
       return;
     }
+    const formParams = { form_name: "contact", services_count: services.length, offer: offer ? "christmas-20" : undefined };
+    track("form_submit_attempt", formParams);
     if (!endpoint) {
+      track("form_not_sent", { ...formParams, reason: "not_connected" });
       setStatus({
         kind: "not-connected",
         text: "Sorry, our online form cannot send messages yet. Your message has not been sent. Please call or message us on WhatsApp instead.",
@@ -90,10 +94,12 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(String(res.status));
+      track("generate_lead", { ...formParams, lead_source: "contact_form" });
       setValues(empty);
       setServices([]);
       setStatus({ kind: "sent", text: "Thank you. Your message has been sent. We will reply with the next step." });
     } catch {
+      track("form_not_sent", { ...formParams, reason: "error" });
       setStatus({ kind: "error", text: "Sorry, your message could not be sent. Please try again." });
     }
     statusRef.current?.focus();
