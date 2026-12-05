@@ -6,6 +6,7 @@ import { CallWhatsAppLine, CheckList, Container, Eyebrow, FeatureIcon, HeroGlow,
 import {
   mtAccount,
   mtCosts,
+  mtPackages,
   mtDirect,
   mtFaqs,
   mtFinal,
@@ -170,12 +171,31 @@ export default function MetaAdsPage() {
       url: absoluteUrl(mtMeta.path),
       provider: { "@id": orgId() },
       areaServed: { "@type": "Country", name: "United Kingdom" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: mtPackages.heading,
+        itemListElement: mtPackages.plans.map((plan) => ({
+          "@type": "Offer",
+          name: `${plan.name} Facebook ads management`,
+          description: `${plan.spendNote}. ${plan.features.join(", ")}.`,
+          price: plan.price,
+          priceCurrency: "GBP",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: plan.price,
+            priceCurrency: "GBP",
+            unitText: "MONTH",
+            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+          },
+          url: absoluteUrl(`${mtMeta.path}#${plan.id}`),
+        })),
+      },
     },
     breadcrumbSchema(crumbs),
     faqSchema(mtFaqs),
   );
 
-  // FAQs in two columns on desktop (all nine stay in one FAQPage schema).
+  // FAQs in two columns on desktop (all of them stay in one FAQPage schema).
   const half = Math.ceil(mtFaqs.length / 2);
 
   return (
@@ -296,6 +316,56 @@ export default function MetaAdsPage() {
             </p>
           </div>
           <ExampleAdvert alt={mtDestination.visualAlt} />
+        </Container>
+      </section>
+
+      {/* 5b. Packages (prices from mtPackages; ad spend always separate) */}
+      <section aria-labelledby="mt-packages-title" className="bg-white">
+        <Container className="py-14 sm:py-16">
+          <SectionIntro id="mt-packages-title" title={mtPackages.heading} center>
+            <p>{mtPackages.intro}</p>
+          </SectionIntro>
+          <div className="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-3">
+            {mtPackages.plans.map((plan) => (
+              <article
+                key={plan.id}
+                id={plan.id}
+                aria-labelledby={`mt-plan-${plan.id}`}
+                className={`card relative flex scroll-mt-28 flex-col p-6 sm:p-8 ${plan.popular ? "ring-2 ring-brand" : ""}`}
+              >
+                {plan.popular && (
+                  <span className="absolute -top-3 left-6 rounded-full bg-brand px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-white">
+                    Most popular
+                  </span>
+                )}
+                <h3 id={`mt-plan-${plan.id}`} className="text-2xl font-extrabold">
+                  {plan.name}
+                </h3>
+                <p className="mt-1 text-[15px]">{plan.bestFor}</p>
+                <p className="mt-5 font-heading text-ink">
+                  <span className="text-4xl font-extrabold">£{plan.price}</span>
+                  <span className="text-base font-semibold"> / month</span>
+                </p>
+                <p className="mt-1 text-sm font-semibold text-brand">{plan.spendNote}</p>
+                <div className="mt-5 border-t border-brand/10 pt-5">
+                  <CheckList items={plan.features} />
+                </div>
+                <p className="mt-auto pt-6">
+                  <Link href={mtPackages.cta.href} className={`btn w-full ${plan.popular ? "btn-primary" : "btn-outline"}`}>
+                    {mtPackages.cta.label}
+                  </Link>
+                </p>
+              </article>
+            ))}
+          </div>
+          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
+            {mtPackages.notes.map((n) => (
+              <li key={n} className="flex items-center gap-2">
+                <Icon name="check" width={16} height={16} strokeWidth={2.6} className="shrink-0 text-brand" />
+                {n}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

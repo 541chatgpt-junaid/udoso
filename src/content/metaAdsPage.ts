@@ -1,18 +1,19 @@
 /**
  * /services/meta-ads/ page copy. Source of truth: udoso-meta-ads-page-content.md (repository root).
- * Copy is used exactly as written there. Do not add prices, budgets, timelines, results, guaranteed
- * leads/sales/ROAS, cost-per-lead claims, team claims or contact details that are not in that file.
+ * Copy is used exactly as written there. Package prices (mtPackages) were set by udoso in Dec 2026 and
+ * live only in this file. Do not add other prices, timelines, results, guaranteed leads/sales/ROAS,
+ * cost-per-lead claims, team claims or contact details that udoso has not provided.
  */
 import { offerHref } from "@/config/site";
 import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const mtMeta = {
-  title: "Meta Ads UK | Facebook & Instagram Ads | udoso Digital Marketing",
+  title: "Meta Ads Services UK | Facebook Ads Management | udoso Digital Marketing",
   description:
-    "udoso Digital Marketing manages Meta Ads for UK businesses on Facebook and Instagram, with audience targeting, ad copy, destination checks and clear reporting.",
+    "Meta advertising services and Facebook ads management for UK businesses. Clear packages from £200 a month, Instagram included, ad spend paid to Meta separately.",
   ogTitle: "Meta Ads Services UK | udoso Digital Marketing",
-  ogDescription: "Facebook and Instagram ad setup and management for UK businesses. Ad spend is paid to Meta separately.",
+  ogDescription: "Facebook ads management packages for UK businesses from £200 a month. Ad spend is paid to Meta separately.",
   path: "/services/meta-ads/",
 };
 
@@ -39,7 +40,7 @@ export const mtHero = {
 export const mtDirect = {
   heading: "What Is udoso Digital Marketing Meta Ads Management?",
   paragraphs: [
-    "udoso Digital Marketing Meta Ads management is a service that plans, launches and improves Facebook and Instagram adverts for UK businesses. We set up campaigns, target agreed audiences, prepare ad copy and check where each advert sends people.",
+    "udoso Digital Marketing provides Meta advertising services, including Facebook ads management and Instagram ads, for UK businesses. Our Meta Ads management plans, launches and improves your adverts. We set up campaigns, target agreed audiences, prepare ad copy and check where each advert sends people.",
     "Ads can show while your budget is active and campaigns are running. Results depend on your offer, creative quality, audience, budget, destination and follow-up speed.",
   ],
 };
@@ -96,12 +97,79 @@ export const mtDestination = {
   visualAlt: "Example Facebook and Instagram advert layout without client results",
 };
 
+/**
+ * Management packages. Prices set by udoso (Dec 2026). The fee never includes Meta ad spend.
+ * Change prices here only; the FAQ and schema read from this list.
+ */
+export const mtPackages = {
+  heading: "Facebook Ads Management Packages",
+  intro:
+    "Simple monthly packages for Facebook and Instagram ads. Pick the one that matches your ad budget. Your ad spend is paid directly to Meta and is not part of these prices.",
+  plans: [
+    {
+      id: "starter",
+      name: "Starter",
+      price: 200,
+      spendNote: "For ad spend up to £1,000 a month",
+      bestFor: "Local businesses testing Meta Ads",
+      popular: false,
+      features: [
+        "1 campaign on Facebook and Instagram",
+        "Up to 3 ad variations",
+        "Local audience and location targeting",
+        "Meta Pixel check",
+        "Monthly report",
+      ],
+    },
+    {
+      id: "growth",
+      name: "Growth",
+      price: 400,
+      spendNote: "For ad spend up to £3,000 a month",
+      bestFor: "Businesses that want steady enquiries",
+      popular: true,
+      features: [
+        "Up to 3 campaigns",
+        "Up to 8 ad variations",
+        "Retargeting audiences",
+        "Lead form, WhatsApp or Messenger ads",
+        "2 static ad designs a month",
+        "Monthly report and call",
+      ],
+    },
+    {
+      id: "pro",
+      name: "Pro",
+      price: 800,
+      spendNote: "For ad spend up to £8,000 a month, then 12% of spend",
+      bestFor: "Larger budgets and several services",
+      popular: false,
+      features: [
+        "Unlimited campaigns",
+        "Ongoing creative testing",
+        "Conversions API setup",
+        "4 static ad designs a month",
+        "Weekly updates",
+        "Monthly report and 2 calls",
+      ],
+    },
+  ],
+  notes: [
+    "One-off setup fee of £149, free when you start with 3 months",
+    "Rolling monthly after the first 3 months",
+    "Ad spend is paid directly to Meta",
+    "Video ads are quoted separately",
+    "Any VAT is shown on your written quote",
+  ],
+  cta: { label: "Choose a Package", href: "/contact/" },
+};
+
 export const mtCosts = {
   heading: "Costs and Ad Spend",
   paragraphs: [
-    "You pay two separate costs. The udoso Digital Marketing management fee is confirmed in writing, and Meta ad spend is paid to Meta separately.",
-    "Your fee depends on services, locations, campaign size, creative needs, destination needs, tracking needs and reporting scope. Your ad budget depends on your market, audience, offer and goals.",
-    "No minimum budget is stated here. A sensible budget is agreed in your written plan before launch.",
+    "You pay two separate costs. The udoso Digital Marketing management fee comes from the packages above, and Meta ad spend is paid to Meta separately.",
+    "Your ad budget depends on your market, audience, offer and goals. We recommend a budget during your free check and confirm everything in writing before launch.",
+    "If your needs do not fit a package, such as several locations or video production, we send a custom quote.",
   ],
   listTitle: "What affects your quote:",
   factors: [
@@ -170,13 +238,18 @@ export const mtReporting = {
 
 export const mtFaqs: FAQ[] = [
   {
+    question: "Which Facebook ads package should I choose?",
+    answer:
+      "Choose by your monthly ad budget. Starter suits budgets up to £1,000, Growth up to £3,000 and Pro up to £8,000. If you are unsure, we recommend one during your free check.",
+  },
+  {
     question: "Can my adverts run on Facebook and Instagram?",
     answer: "Yes. Campaigns can run on Facebook, Instagram or both where suitable. Placements are agreed in your written plan.",
   },
   {
     question: "How much does Meta Ads management cost?",
     answer:
-      "The udoso Digital Marketing fee depends on services, locations, campaign size, creative needs, destination needs, tracking needs and reporting scope. Your fee is confirmed in writing before work starts.",
+      "Facebook ads management starts at £200 a month (Starter), with Growth at £400 and Pro at £800. A one-off £149 setup fee applies, free when you start with 3 months. Meta ad spend is paid to Meta separately.",
   },
   {
     question: "Is ad spend included in your fee?",
