@@ -6,7 +6,18 @@ import { JsonLd } from "@/components/JsonLd";
 import { Container, CtaBand, PageHero, SectionIntro } from "@/components/Sections";
 import { siteConfig } from "@/config/site";
 import { blogPosts, getPost, postPath } from "@/content/blog";
-import { absoluteUrl, breadcrumbSchema, faqSchema, graph, orgId, organizationSchema, pageMetadata, websiteId } from "@/lib/seo";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  leadershipSchema,
+  orgId,
+  organizationSchema,
+  pageMetadata,
+  personId,
+  websiteId,
+} from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -41,8 +52,11 @@ export default async function BlogPostPage({ params }: Params) {
     { name: post.metaTitle.replace(/ \(2026.*\)$/, ""), path },
   ];
 
+  const author = post.authorId ? siteConfig.leadership.find((p) => p.id === post.authorId) : undefined;
+
   const schema = graph(
     organizationSchema(),
+    ...(author ? leadershipSchema() : []),
     { "@type": "WebSite", "@id": websiteId(), name: "udoso Digital Marketing", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
     {
       "@type": "BlogPosting",
@@ -56,7 +70,7 @@ export default async function BlogPostPage({ params }: Params) {
       articleSection: post.category,
       inLanguage: "en-GB",
       image: absoluteUrl(siteConfig.ogImage),
-      author: { "@id": orgId() },
+      author: { "@id": author ? personId(author.id) : orgId() },
       publisher: { "@id": orgId() },
       citation: post.sources.map((s) => s.url),
     },
@@ -69,7 +83,18 @@ export default async function BlogPostPage({ params }: Params) {
       <JsonLd data={schema} />
       <PageHero title={post.title} eyebrow={post.category} crumbs={crumbs}>
         <p className="text-base text-white/80">
-          By the udoso Digital Marketing team · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
+          {author ? (
+            <>
+              By{" "}
+              <Link href={`/about/#${author.id}`} className="font-semibold text-white underline-offset-4 hover:underline">
+                {author.name}
+              </Link>
+              , {author.role} of {siteConfig.name}
+            </>
+          ) : (
+            <>By the {siteConfig.name} team</>
+          )}{" "}
+          · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
         </p>
       </PageHero>
 

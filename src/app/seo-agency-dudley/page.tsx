@@ -336,6 +336,12 @@ export default function SeoDudleyPage() {
               <div className="mt-3">
                 <CheckList items={dudleyPricing.factors} />
               </div>
+              <p className="mt-5">
+                <Link href={dudleyPricing.costGuide.href} className="link">
+                  {dudleyPricing.costGuide.label}
+                  <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </p>
             </div>
           </div>
         </Container>

@@ -180,6 +180,7 @@ export const dudleyPricing = {
     "SEO pricing depends on your website and your market, not on your postcode. A small trade website serving two or three towns needs less work than a large site covering many services across the West Midlands.",
     "We start with a free check, then confirm the scope and final price in writing before any work starts. The quote explains whether the work is a one-off setup, monthly SEO or both.",
   ],
+  costGuide: { label: "Read our guide: How much does SEO cost in the UK?", href: "/blog/how-much-does-seo-cost-uk/" },
   listTitle: "What affects your quote:",
   factors: [
     "Website size and technical condition",

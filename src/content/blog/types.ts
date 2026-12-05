@@ -25,6 +25,8 @@ export type BlogPost = {
   updated: string;
   readingMinutes: number;
   category: string;
+  /** Optional author: an id from siteConfig.leadership. Without it the byline is the udoso team. */
+  authorId?: string;
   /** Short answer shown first (good for featured snippets and AI answers). */
   summary: string;
   intro: string[];

@@ -331,6 +331,12 @@ export default function SeoPage() {
             <div className="mt-3">
               <CheckList items={seoPricing.factors} />
             </div>
+            <p className="mt-5">
+              <Link href={seoPricing.costGuide.href} className="link">
+                {seoPricing.costGuide.label}
+                <span aria-hidden="true">&nbsp;→</span>
+              </Link>
+            </p>
           </TextCard>
         </Container>
       </div>

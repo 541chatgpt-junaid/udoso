@@ -112,6 +112,7 @@ export const seoPricing = {
     "Your price depends on website size, technical issues, competition, content needs and local scope. A small service website needs less work than a large website with many locations or services.",
     "Your final price is confirmed in writing before work starts. The quote explains whether the work is one-off setup, monthly SEO or both.",
   ],
+  costGuide: { label: "Read our guide: How much does SEO cost in the UK?", href: "/blog/how-much-does-seo-cost-uk/" },
   listTitle: "What affects your quote:",
   factors: [
     "Website size and technical condition",
