@@ -12,7 +12,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "What does the Christmas 20% offer cover?",
     answer:
-      "The offer gives 20% off udoso service fees for web development, mobile app development, SEO, Google Ads and Meta Ads. Google and Meta ad spend is separate and is not discounted.",
+      "The offer gives 20% off udoso Digital Marketing service fees for web development, mobile app development, SEO, Google Ads and Meta Ads. Google and Meta ad spend is separate and is not discounted.",
     link: { href: offerHref, label: "Claim 20% Off" },
   },
   {
@@ -56,10 +56,10 @@ export const homeFaqs: FAQ[] = [
       "Yes. Your domain, website content and business accounts should stay under your control. We set everything up openly, so you always know what you own.",
   },
   {
-    question: "How do I start a project with udoso?",
+    question: "How do I start a project with udoso Digital Marketing?",
     answer:
       "Send us a message with your business name, your city and the service you need. We will reply with the next step and a written quote.",
-    link: { href: "/contact/", label: "Contact udoso" },
+    link: { href: "/contact/", label: "Contact udoso Digital Marketing" },
   },
 ];
 

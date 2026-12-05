@@ -6,9 +6,9 @@ import { mailHref, mapsHref, phoneDisplay, siteConfig, telHref, whatsappHref } f
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact udoso | Get a Quote for Web, SEO & Ads",
+  title: "Contact udoso Digital Marketing | Get a Quote for Web, SEO & Ads",
   description:
-    "Contact udoso for a clear quote on web development, mobile apps, SEO, Google Ads or Meta Ads. Tell us your business, your city and your goal.",
+    "Contact udoso Digital Marketing for a clear quote on web development, mobile apps, SEO, Google Ads or Meta Ads. Tell us your business, your city and your goal.",
   path: "/contact/",
 });
 
@@ -95,11 +95,11 @@ export default function ContactPage() {
       <JsonLd
         data={graph(
           organizationSchema(),
-          { "@type": "ContactPage", name: "Contact udoso", url: absoluteUrl("/contact/"), about: { "@id": orgId() } },
+          { "@type": "ContactPage", name: "Contact udoso Digital Marketing", url: absoluteUrl("/contact/"), about: { "@id": orgId() } },
           breadcrumbSchema(crumbs),
         )}
       />
-      <PageHero title="Contact udoso" eyebrow="Get a Quote" crumbs={crumbs} aside={<HeroContactPanel />}>
+      <PageHero title="Contact udoso Digital Marketing" eyebrow="Get a Quote" crumbs={crumbs} aside={<HeroContactPanel />}>
         <p>
           Send us a message with your business name, your city and the service you need. We will reply with the next step and a
           clear quote.

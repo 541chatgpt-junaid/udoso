@@ -108,9 +108,9 @@ export const websiteCostUk: BlogPost = {
       ],
     },
     {
-      heading: "How udoso prices websites",
+      heading: "How udoso Digital Marketing prices websites",
       paragraphs: [
-        "At udoso we do not publish fixed packages, because the right website depends on your business. We ask about your services, areas and goals, then send a written plan and price before any work starts. Your domain and accounts stay in your name, and running costs are listed in the quote, so there are no surprises.",
+        "At udoso Digital Marketing we do not publish fixed packages, because the right website depends on your business. We ask about your services, areas and goals, then send a written plan and price before any work starts. Your domain and accounts stay in your name, and running costs are listed in the quote, so there are no surprises.",
       ],
     },
   ],

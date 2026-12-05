@@ -85,9 +85,9 @@ export const services: Service[] = [
       },
     ],
     related: ["seo", "google-ads", "mobile-app-development"],
-    metaTitle: "Web Development Services UK | Fast Business Websites | udoso",
+    metaTitle: "Web Development Services UK | udoso Digital Marketing",
     metaDescription:
-      "udoso builds fast, mobile-friendly websites for UK businesses, with call, WhatsApp and contact buttons and basic on-page SEO. Get a clear quote.",
+      "udoso Digital Marketing builds fast, mobile-friendly websites for UK businesses, with call, WhatsApp and contact buttons and basic on-page SEO. Get a clear quote.",
     serviceType: "Web development",
     image: {
       src: "/images/web-development-services-uk.webp",
@@ -145,9 +145,9 @@ export const services: Service[] = [
       },
     ],
     related: ["web-development", "meta-ads"],
-    metaTitle: "Mobile App Development UK | iOS & Android Apps | udoso",
+    metaTitle: "Mobile App Development UK | udoso Digital Marketing",
     metaDescription:
-      "udoso designs and builds simple, fast iOS and Android apps for UK businesses, with booking, ordering and contact features and app store launch support.",
+      "udoso Digital Marketing designs and builds simple, fast iOS and Android apps for UK businesses, with booking, ordering and contact features and app store launch support.",
     serviceType: "Mobile app development",
     image: {
       src: "/images/mobile-app-development-uk.webp",
@@ -207,9 +207,9 @@ export const services: Service[] = [
       },
     ],
     related: ["web-development", "google-ads"],
-    metaTitle: "SEO Services UK | Technical & Local SEO | udoso",
+    metaTitle: "SEO Services UK | Technical & Local SEO | udoso Digital Marketing",
     metaDescription:
-      "udoso offers SEO services for UK businesses: technical SEO fixes, keyword research, service and location page optimisation, and clear monthly reports.",
+      "udoso Digital Marketing offers SEO services for UK businesses: technical SEO fixes, keyword research, service and location page optimisation, and clear monthly reports.",
     serviceType: "Search engine optimisation",
     image: {
       src: "/images/seo-services-uk-google-growth.webp",
@@ -269,9 +269,9 @@ export const services: Service[] = [
       },
     ],
     related: ["seo", "meta-ads", "web-development"],
-    metaTitle: "Google Ads Agency UK | Search Campaign Management | udoso",
+    metaTitle: "Google Ads Agency UK | udoso Digital Marketing",
     metaDescription:
-      "udoso sets up and manages Google Ads search campaigns for UK businesses, with location and budget targeting, ad testing and conversion tracking.",
+      "udoso Digital Marketing sets up and manages Google Ads search campaigns for UK businesses, with location and budget targeting, ad testing and conversion tracking.",
     serviceType: "Google Ads management",
     image: {
       src: "/images/google-ads-management-uk.webp",
@@ -330,9 +330,9 @@ export const services: Service[] = [
       },
     ],
     related: ["google-ads", "web-development"],
-    metaTitle: "Meta Ads Agency UK | Facebook & Instagram Ads | udoso",
+    metaTitle: "Meta Ads UK | Facebook & Instagram | udoso Digital Marketing",
     metaDescription:
-      "udoso runs Facebook and Instagram ad campaigns for UK businesses, with audience targeting, creative testing and clear lead tracking and reports.",
+      "udoso Digital Marketing runs Facebook and Instagram ad campaigns for UK businesses, with audience targeting, creative testing and clear lead tracking and reports.",
     serviceType: "Meta Ads management",
     image: {
       src: "/images/meta-ads-facebook-instagram-uk.webp",

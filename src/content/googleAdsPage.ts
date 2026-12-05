@@ -8,10 +8,10 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const gaMeta = {
-  title: "Google Ads Services UK | Search Campaigns | udoso",
+  title: "Google Ads Services UK | udoso Digital Marketing",
   description:
-    "udoso manages Google Ads Search campaigns for UK businesses, with keyword research, ad copy, landing page checks and clear reporting.",
-  ogTitle: "Google Ads Services UK | udoso",
+    "udoso Digital Marketing manages Google Ads Search campaigns for UK businesses, with keyword research, ad copy, landing page checks and clear reporting.",
+  ogTitle: "Google Ads Services UK | udoso Digital Marketing",
   ogDescription: "Google Search campaign setup and management for UK businesses. Ad spend is paid to Google separately.",
   path: "/services/google-ads/",
 };
@@ -20,13 +20,13 @@ export const gaHero = {
   eyebrow: "Google Ads for UK Businesses",
   h1: "Google Ads Services UK",
   paragraphs: [
-    "udoso manages Google Ads Search campaigns for businesses across the UK. We work online and target searches linked to your services and agreed locations.",
+    "udoso Digital Marketing manages Google Ads Search campaigns for businesses across the UK. We work online and target searches linked to your services and agreed locations.",
     "Google Ads does not guarantee enquiries, sales, return on ad spend or a fixed cost per lead. Ad spend is paid to Google separately and is not included in our fee.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
   secondary: { label: "View Services", href: "/services/" },
   panel: [
-    "udoso fee confirmed in writing",
+    "udoso Digital Marketing fee confirmed in writing",
     "Ad spend paid to Google separately",
     "Keyword research and ad copy",
     "Landing page checks before launch",
@@ -37,9 +37,9 @@ export const gaHero = {
 };
 
 export const gaDirect = {
-  heading: "What Is udoso Google Ads Management?",
+  heading: "What Is udoso Digital Marketing Google Ads Management?",
   paragraphs: [
-    "udoso Google Ads management is a service that plans, launches and improves Google Search campaigns for UK businesses. We research keywords, write ad copy, check landing pages and review campaign data.",
+    "udoso Digital Marketing Google Ads management is a service that plans, launches and improves Google Search campaigns for UK businesses. We research keywords, write ad copy, check landing pages and review campaign data.",
     "Ads can show while your budget is active and campaigns are running. Results depend on your market, competition, budget, website quality and the searches you target.",
   ],
 };
@@ -100,7 +100,7 @@ export const gaLanding = {
 export const gaCosts = {
   heading: "Costs and Ad Spend",
   paragraphs: [
-    "You pay two separate costs. The udoso management fee is confirmed in writing, and Google ad spend is paid to Google separately.",
+    "You pay two separate costs. The udoso Digital Marketing management fee is confirmed in writing, and Google ad spend is paid to Google separately.",
     "Your fee depends on services, locations, campaign size, landing page needs, tracking needs and reporting scope. Your ad budget depends on your market, competition, service area and goals.",
     "No minimum budget is stated here. A sensible budget is agreed in your written plan before launch.",
   ],
@@ -126,7 +126,7 @@ export const gaNeed = {
 export const gaAccount = {
   heading: "Account Access and Ownership",
   paragraphs: [
-    "Account ownership, billing control and access levels are confirmed in writing before launch. Your plan should state who owns the account, who pays Google and what access udoso needs.",
+    "Account ownership, billing control and access levels are confirmed in writing before launch. Your plan should state who owns the account, who pays Google and what access udoso Digital Marketing needs.",
     "Do not share account passwords in chat or email. Use account access invites or the secure process agreed in your plan.",
   ],
 };
@@ -173,12 +173,12 @@ export const gaFaqs: FAQ[] = [
   {
     question: "How much does Google Ads management cost?",
     answer:
-      "The udoso fee depends on services, locations, campaign size, landing page needs, tracking needs and reporting scope. Your fee is confirmed in writing before work starts.",
+      "The udoso Digital Marketing fee depends on services, locations, campaign size, landing page needs, tracking needs and reporting scope. Your fee is confirmed in writing before work starts.",
   },
   {
     question: "Is ad spend included in your fee?",
     answer:
-      "No. Google ad spend is paid to Google separately. The udoso fee covers the management scope confirmed in your written plan.",
+      "No. Google ad spend is paid to Google separately. The udoso Digital Marketing fee covers the management scope confirmed in your written plan.",
   },
   {
     question: "How much budget do I need?",
@@ -254,7 +254,7 @@ export const gaFinal = {
   secondary: { label: "View Services", href: "/services/" },
   offer: {
     title: "Christmas Offer — 20% Off Service Fees",
-    text: "The discount applies to udoso service fees only. Google ad spend is paid to Google separately and is not discounted.",
+    text: "The discount applies to udoso Digital Marketing service fees only. Google ad spend is paid to Google separately and is not discounted.",
     button: { label: "Claim 20% Off", href: offerHref },
   },
 };

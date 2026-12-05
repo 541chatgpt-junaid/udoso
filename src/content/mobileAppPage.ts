@@ -12,10 +12,10 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const maMeta = {
-  title: "Mobile App Development UK | iOS & Android Apps | udoso",
+  title: "Mobile App Development UK | udoso Digital Marketing",
   description:
-    "udoso designs and builds iOS and Android apps for UK businesses, with clear feature planning, testing and App Store and Google Play launch support.",
-  ogTitle: "Mobile App Development UK | udoso",
+    "udoso Digital Marketing designs and builds iOS and Android apps for UK businesses, with clear feature planning, testing and App Store and Google Play launch support.",
+  ogTitle: "Mobile App Development UK | udoso Digital Marketing",
   ogDescription: "iOS and Android app development for UK businesses, with clear scope, testing and launch support.",
   path: "/services/mobile-app-development/",
 };
@@ -24,7 +24,7 @@ export const maHero = {
   eyebrow: "Mobile App Development for UK Businesses",
   h1: "Mobile App Development Services UK",
   paragraphs: [
-    "udoso designs and builds mobile apps for businesses across the UK. We work online, with clear feature planning and a written quote before work starts.",
+    "udoso Digital Marketing designs and builds mobile apps for businesses across the UK. We work online, with clear feature planning and a written quote before work starts.",
     "Your app will focus on the actions customers need most, such as booking, ordering, account access or contacting your business.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
@@ -35,9 +35,9 @@ export const maHero = {
 };
 
 export const maDirect = {
-  heading: "What Is udoso Mobile App Development?",
+  heading: "What Is udoso Digital Marketing Mobile App Development?",
   paragraphs: [
-    "udoso mobile app development is a service for UK businesses that need an iOS app, an Android app or both. We plan the key features first, then design, build and test the app around your business process.",
+    "udoso Digital Marketing mobile app development is a service for UK businesses that need an iOS app, an Android app or both. We plan the key features first, then design, build and test the app around your business process.",
     "Features such as bookings, orders, customer accounts, payments and notifications are included only where they are agreed in your written plan. Store approval is decided by Apple and Google, not by udoso.",
   ],
   processAlt: "Mobile app steps from idea to launch",
@@ -181,7 +181,7 @@ export const maStores = {
   heading: "App Store and Google Play Launch",
   paragraphs: [
     "We help prepare your app listing and launch files for the App Store and Google Play. You need your own Apple and Google developer accounts for store submission.",
-    "Apple and Google decide app approval. Store fees and other third-party fees are separate from udoso service fees.",
+    "Apple and Google decide app approval. Store fees and other third-party fees are separate from udoso Digital Marketing service fees.",
   ],
 };
 
@@ -207,7 +207,7 @@ export const maFaqs: FAQ[] = [
   {
     question: "Do you build apps for iOS and Android?",
     answer:
-      "Yes. udoso can plan apps for iOS, Android or both. Your written plan confirms the platforms, screens and features before build starts.",
+      "Yes. udoso Digital Marketing can plan apps for iOS, Android or both. Your written plan confirms the platforms, screens and features before build starts.",
   },
   {
     question: "Can my app take bookings or orders?",
@@ -273,7 +273,7 @@ export const maFinal = {
   secondary: { label: "View Services", href: "/services/" },
   offer: {
     title: "Christmas Offer — 20% Off Service Fees",
-    text: "The discount applies to udoso service fees only. Google and Meta ad spend, store fees and other third-party fees are separate and are not discounted.",
+    text: "The discount applies to udoso Digital Marketing service fees only. Google and Meta ad spend, store fees and other third-party fees are separate and are not discounted.",
     button: { label: "Claim 20% Off", href: offerHref },
   },
 };

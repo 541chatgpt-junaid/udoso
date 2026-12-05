@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/Sections";
 
-export const metadata = { title: { absolute: "Page Not Found | udoso" }, robots: { index: false } };
+export const metadata = { title: { absolute: "Page Not Found | udoso Digital Marketing" }, robots: { index: false } };
 
 export default function NotFound() {
   return (

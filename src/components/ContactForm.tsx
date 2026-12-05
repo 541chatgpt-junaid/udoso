@@ -133,7 +133,7 @@ export function ContactForm({ endpoint }: { endpoint: string }) {
       {offer && (
         <p className="mt-4 flex items-start gap-2 rounded-xl border border-brand/20 bg-mist p-4 text-sm font-semibold text-ink">
           <Icon name="gift" width={18} height={18} className="mt-px shrink-0 text-brand" />
-          Christmas offer: 20% off udoso service fees will be applied to your quote. Ad spend is not discounted.
+          Christmas offer: 20% off udoso Digital Marketing service fees will be applied to your quote. Ad spend is not discounted.
         </p>
       )}
 

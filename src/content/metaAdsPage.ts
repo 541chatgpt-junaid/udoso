@@ -8,10 +8,10 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const mtMeta = {
-  title: "Meta Ads UK | Facebook & Instagram Ads | udoso",
+  title: "Meta Ads UK | Facebook & Instagram Ads | udoso Digital Marketing",
   description:
-    "udoso manages Meta Ads for UK businesses on Facebook and Instagram, with audience targeting, ad copy, destination checks and clear reporting.",
-  ogTitle: "Meta Ads Services UK | udoso",
+    "udoso Digital Marketing manages Meta Ads for UK businesses on Facebook and Instagram, with audience targeting, ad copy, destination checks and clear reporting.",
+  ogTitle: "Meta Ads Services UK | udoso Digital Marketing",
   ogDescription: "Facebook and Instagram ad setup and management for UK businesses. Ad spend is paid to Meta separately.",
   path: "/services/meta-ads/",
 };
@@ -20,13 +20,13 @@ export const mtHero = {
   eyebrow: "Meta Ads for UK Businesses",
   h1: "Meta Ads Services UK",
   paragraphs: [
-    "udoso manages Meta Ads for businesses across the UK on Facebook and Instagram. We work online and target agreed locations and audiences linked to your services.",
+    "udoso Digital Marketing manages Meta Ads for businesses across the UK on Facebook and Instagram. We work online and target agreed locations and audiences linked to your services.",
     "Meta Ads does not guarantee enquiries, sales, return on ad spend or a fixed cost per lead. Ad spend is paid to Meta separately and is not included in our fee.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
   secondary: { label: "View Services", href: "/services/" },
   panel: [
-    "udoso fee confirmed in writing",
+    "udoso Digital Marketing fee confirmed in writing",
     "Ad spend paid to Meta separately",
     "Facebook and Instagram placements",
     "Destination checks before launch",
@@ -37,9 +37,9 @@ export const mtHero = {
 };
 
 export const mtDirect = {
-  heading: "What Is udoso Meta Ads Management?",
+  heading: "What Is udoso Digital Marketing Meta Ads Management?",
   paragraphs: [
-    "udoso Meta Ads management is a service that plans, launches and improves Facebook and Instagram adverts for UK businesses. We set up campaigns, target agreed audiences, prepare ad copy and check where each advert sends people.",
+    "udoso Digital Marketing Meta Ads management is a service that plans, launches and improves Facebook and Instagram adverts for UK businesses. We set up campaigns, target agreed audiences, prepare ad copy and check where each advert sends people.",
     "Ads can show while your budget is active and campaigns are running. Results depend on your offer, creative quality, audience, budget, destination and follow-up speed.",
   ],
 };
@@ -99,7 +99,7 @@ export const mtDestination = {
 export const mtCosts = {
   heading: "Costs and Ad Spend",
   paragraphs: [
-    "You pay two separate costs. The udoso management fee is confirmed in writing, and Meta ad spend is paid to Meta separately.",
+    "You pay two separate costs. The udoso Digital Marketing management fee is confirmed in writing, and Meta ad spend is paid to Meta separately.",
     "Your fee depends on services, locations, campaign size, creative needs, destination needs, tracking needs and reporting scope. Your ad budget depends on your market, audience, offer and goals.",
     "No minimum budget is stated here. A sensible budget is agreed in your written plan before launch.",
   ],
@@ -125,7 +125,7 @@ export const mtNeed = {
 export const mtAccount = {
   heading: "Account Access and Ownership",
   paragraphs: [
-    "Account ownership, billing control and access levels are confirmed in writing before launch. Your plan should state whose ad account is used, who pays Meta and what access udoso needs.",
+    "Account ownership, billing control and access levels are confirmed in writing before launch. Your plan should state whose ad account is used, who pays Meta and what access udoso Digital Marketing needs.",
     "Do not share account passwords in chat or email. Use account access invites or the secure process agreed in your plan.",
   ],
 };
@@ -176,12 +176,12 @@ export const mtFaqs: FAQ[] = [
   {
     question: "How much does Meta Ads management cost?",
     answer:
-      "The udoso fee depends on services, locations, campaign size, creative needs, destination needs, tracking needs and reporting scope. Your fee is confirmed in writing before work starts.",
+      "The udoso Digital Marketing fee depends on services, locations, campaign size, creative needs, destination needs, tracking needs and reporting scope. Your fee is confirmed in writing before work starts.",
   },
   {
     question: "Is ad spend included in your fee?",
     answer:
-      "No. Meta ad spend is paid to Meta separately. The udoso fee covers the management scope confirmed in your written plan.",
+      "No. Meta ad spend is paid to Meta separately. The udoso Digital Marketing fee covers the management scope confirmed in your written plan.",
   },
   {
     question: "How much budget do I need?",
@@ -252,7 +252,7 @@ export const mtFinal = {
   secondary: { label: "View Services", href: "/services/" },
   offer: {
     title: "Christmas Offer — 20% Off Service Fees",
-    text: "The discount applies to udoso service fees only. Meta ad spend is paid to Meta separately and is not discounted.",
+    text: "The discount applies to udoso Digital Marketing service fees only. Meta ad spend is paid to Meta separately and is not discounted.",
     button: { label: "Claim 20% Off", href: offerHref },
   },
 };

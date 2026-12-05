@@ -97,7 +97,7 @@ export const googleAdsCostUk: BlogPost = {
       ],
     },
     {
-      heading: "How udoso manages Google Ads",
+      heading: "How udoso Digital Marketing manages Google Ads",
       paragraphs: [
         "We set up campaigns in your own Google Ads account, target the areas you serve and set up call and form tracking before anything goes live. Your ad spend is paid directly to Google, separate from our management fee, and both are confirmed in writing before we start. Monthly reports show clicks, calls and enquiries in plain English.",
       ],

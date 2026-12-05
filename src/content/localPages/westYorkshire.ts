@@ -3,7 +3,7 @@ import type { LocalPage } from "./types";
 
 const notInTownFaq = (place: string) => ({
   question: `Do you have an office in ${place}?`,
-  answer: `No. udoso is based in Bradford (6 Club Street, BD7 2PB), a short drive from ${place}. Most of our work, meetings and updates happen by phone, WhatsApp and video call, so being in ${place} makes no difference to how we work with you.`,
+  answer: `No. udoso Digital Marketing is based in Bradford (6 Club Street, BD7 2PB), a short drive from ${place}. Most of our work, meetings and updates happen by phone, WhatsApp and video call, so being in ${place} makes no difference to how we work with you.`,
 });
 
 /** Keyword cluster: web design leeds, web design agency/company leeds, web development company leeds, simple web design leeds. */
@@ -14,17 +14,17 @@ export const webDesignLeeds: LocalPage = {
   basedHere: false,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design Leeds | Small Business Websites | udoso",
+    title: "Web Design Leeds | Small Businesses | udoso Digital Marketing",
     description:
       "Web design for Leeds small businesses: fast, mobile-friendly websites with local SEO basics and a written quote, from a West Yorkshire agency in Bradford.",
-    ogTitle: "Web Design Leeds | udoso",
+    ogTitle: "Web Design Leeds | Small Businesses | udoso Digital Marketing",
     ogDescription: "Simple, fast, mobile-friendly websites for Leeds small businesses, built to win local enquiries.",
   },
   hero: {
     eyebrow: "Leeds, West Yorkshire",
     h1: "Web Design Leeds",
     paragraphs: [
-      "udoso builds simple, fast and mobile-friendly websites for small businesses in Leeds. We are a West Yorkshire agency based next door in Bradford, and we work with Leeds clients by phone, WhatsApp and video call.",
+      "udoso Digital Marketing builds simple, fast and mobile-friendly websites for small businesses in Leeds. We are a West Yorkshire agency based next door in Bradford, and we work with Leeds clients by phone, WhatsApp and video call.",
       "Every website is built to turn local searches into calls and enquiries, with SEO basics included and a price confirmed in writing before work starts.",
     ],
     panelTitle: "Included",
@@ -107,17 +107,17 @@ export const seoLeeds: LocalPage = {
   basedHere: false,
   serviceType: "Search engine optimisation",
   meta: {
-    title: "SEO Leeds | Local SEO for Small Businesses | udoso",
+    title: "SEO Leeds | Local SEO Services | udoso Digital Marketing",
     description:
       "Local SEO for Leeds small businesses: technical fixes, keyword mapping, Google Business Profile and citations, with honest monthly reports.",
-    ogTitle: "SEO Leeds | udoso",
+    ogTitle: "SEO Leeds | Local SEO Services | udoso Digital Marketing",
     ogDescription: "Local SEO for Leeds small businesses, from a West Yorkshire agency that reports in plain English.",
   },
   hero: {
     eyebrow: "Leeds SEO",
     h1: "SEO Leeds",
     paragraphs: [
-      "udoso provides local SEO for small businesses in Leeds. We help your website and Google Business Profile appear when people across Leeds search for your services.",
+      "udoso Digital Marketing provides local SEO for small businesses in Leeds. We help your website and Google Business Profile appear when people across Leeds search for your services.",
       "We are a West Yorkshire agency based in Bradford. Our plans start with an audit and a keyword map, and every month you get a clear report. We never promise rankings.",
     ],
     panelTitle: "Leeds SEO plan",
@@ -195,17 +195,17 @@ export const webDesignHuddersfield: LocalPage = {
   basedHere: false,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design Huddersfield | Local Business Websites | udoso",
+    title: "Web Design Huddersfield | udoso Digital Marketing",
     description:
       "Website design for Huddersfield and Kirklees businesses: mobile-friendly sites with call buttons, local SEO basics and a written quote.",
-    ogTitle: "Web Design Huddersfield | udoso",
+    ogTitle: "Web Design Huddersfield | udoso Digital Marketing",
     ogDescription: "Mobile-friendly websites for Huddersfield businesses, built to turn local searches into enquiries.",
   },
   hero: {
     eyebrow: "Huddersfield, West Yorkshire",
     h1: "Web Design Huddersfield",
     paragraphs: [
-      "udoso designs mobile-friendly websites for businesses in Huddersfield and across Kirklees. We are a West Yorkshire agency based in Bradford and work with Huddersfield clients by phone, WhatsApp and video call.",
+      "udoso Digital Marketing designs mobile-friendly websites for businesses in Huddersfield and across Kirklees. We are a West Yorkshire agency based in Bradford and work with Huddersfield clients by phone, WhatsApp and video call.",
       "Your website is planned around the services you sell and the towns you cover, with SEO basics built in and a price confirmed in writing first.",
     ],
     panelTitle: "Included",
@@ -288,17 +288,17 @@ export const webDesignHalifax: LocalPage = {
   basedHere: false,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design Halifax & Calderdale | udoso",
+    title: "Web Design Halifax & Calderdale | udoso Digital Marketing",
     description:
       "Web design and development for Halifax and Calderdale businesses: mobile-friendly websites, local SEO basics and a written quote.",
-    ogTitle: "Web Design Halifax | udoso",
+    ogTitle: "Web Design Halifax | udoso Digital Marketing",
     ogDescription: "Mobile-friendly websites for Halifax and Calderdale businesses, built to turn searches into enquiries.",
   },
   hero: {
     eyebrow: "Halifax, Calderdale",
     h1: "Web Design Halifax",
     paragraphs: [
-      "udoso designs and develops websites for businesses in Halifax and across Calderdale. We are a West Yorkshire agency based nearby in Bradford, and we work with Halifax clients by phone, WhatsApp and video call.",
+      "udoso Digital Marketing designs and develops websites for businesses in Halifax and across Calderdale. We are a West Yorkshire agency based nearby in Bradford, and we work with Halifax clients by phone, WhatsApp and video call.",
       "Each website is built to help local customers find you, trust you and contact you, with a price confirmed in writing before work starts.",
     ],
     panelTitle: "Included",
@@ -381,17 +381,17 @@ export const webDesignWestYorkshire: LocalPage = {
   basedHere: false,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design West Yorkshire | Bradford-Based Agency | udoso",
+    title: "Web Design West Yorkshire | udoso Digital Marketing",
     description:
       "Web design, SEO and digital marketing across West Yorkshire: Bradford, Leeds, Huddersfield, Halifax, Wakefield and Keighley. Bradford-based agency.",
-    ogTitle: "Web Design West Yorkshire | udoso",
+    ogTitle: "Web Design West Yorkshire | udoso Digital Marketing",
     ogDescription: "Websites, SEO and ads for West Yorkshire businesses, from a Bradford-based agency.",
   },
   hero: {
     eyebrow: "Areas We Cover",
     h1: "Web Design West Yorkshire",
     paragraphs: [
-      "udoso is a web design and digital marketing agency based in Bradford, working with businesses across West Yorkshire. We build mobile-friendly websites, improve Google visibility and run local adverts.",
+      "udoso Digital Marketing is a web design and digital marketing agency based in Bradford, working with businesses across West Yorkshire. We build mobile-friendly websites, improve Google visibility and run local adverts.",
       "Wherever you are in the county, we work the same way: a clear plan, a written price and simple reports. Meetings and updates happen by phone, WhatsApp or video call.",
     ],
     panelTitle: "Across West Yorkshire",
@@ -440,7 +440,7 @@ export const webDesignWestYorkshire: LocalPage = {
   faqs: [
     {
       question: "Where are you based?",
-      answer: "udoso is based at 6 Club Street, Bradford BD7 2PB. We work with businesses across West Yorkshire and the UK, mostly by phone, WhatsApp and video call.",
+      answer: "udoso Digital Marketing is based at 6 Club Street, Bradford BD7 2PB. We work with businesses across West Yorkshire and the UK, mostly by phone, WhatsApp and video call.",
     },
     {
       question: "Do you cover Wakefield and Keighley?",

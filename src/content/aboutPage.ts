@@ -10,26 +10,26 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const aboutMeta = {
-  title: "About udoso | Digital Marketing Agency UK",
+  title: "About udoso Digital Marketing | Digital Marketing Agency UK",
   description:
-    "Learn how udoso helps UK businesses with web development, mobile apps, SEO, Google Ads and Meta Ads through clear scope, written quotes and simple reporting.",
-  ogTitle: "About udoso | Digital Marketing Agency UK",
+    "Learn how udoso Digital Marketing helps UK businesses with web development, mobile apps, SEO, Google Ads and Meta Ads through clear scope, written quotes and simple reporting.",
+  ogTitle: "About udoso Digital Marketing | Digital Marketing Agency UK",
   ogDescription:
-    "udoso provides websites, mobile apps, SEO, Google Ads and Meta Ads for businesses across the UK, with clear scope and written quotes.",
+    "udoso Digital Marketing provides websites, mobile apps, SEO, Google Ads and Meta Ads for businesses across the UK, with clear scope and written quotes.",
 };
 
 export const aboutHero = {
-  eyebrow: "About udoso",
-  h1: "About udoso — Digital Marketing Agency for UK Businesses",
+  eyebrow: "About udoso Digital Marketing",
+  h1: "About udoso Digital Marketing — Agency for UK Businesses",
   paragraphs: [
-    "udoso is a digital marketing agency for businesses across the UK. We provide websites, mobile apps, SEO, Google Ads and Meta Ads with clear scope and simple reporting.",
+    "udoso Digital Marketing is a digital marketing agency for businesses across the UK. We provide websites, mobile apps, SEO, Google Ads and Meta Ads with clear scope and simple reporting.",
     "Our work is planned around one practical goal: make it easy for customers to understand your offer and contact your business.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
   secondary: { label: "View Services", href: "/services/" },
   /** At-a-glance panel (visual plan alt text: "udoso services, UK coverage and written quote summary"). */
   glance: {
-    alt: "udoso services, UK coverage and written quote summary",
+    alt: "udoso Digital Marketing services, UK coverage and written quote summary",
     items: [
       { icon: "layers" as IconKey, term: "Services", detail: "Web, Apps, SEO, Google Ads, Meta Ads" },
       { icon: "pin" as IconKey, term: "Coverage", detail: "Businesses across the UK" },
@@ -40,10 +40,10 @@ export const aboutHero = {
 };
 
 export const whatIs = {
-  heading: "What Is udoso?",
+  heading: "What Is udoso Digital Marketing?",
   paragraphs: [
-    "udoso provides web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK. Services can be used separately or combined in one plan.",
-    "udoso is best for businesses that need a clearer website, better Google visibility or adverts aimed at enquiries. Every project starts with a clear scope and a written quote.",
+    "udoso Digital Marketing provides web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK. Services can be used separately or combined in one plan.",
+    "udoso Digital Marketing is best for businesses that need a clearer website, better Google visibility or adverts aimed at enquiries. Every project starts with a clear scope and a written quote.",
   ],
 };
 
@@ -88,9 +88,9 @@ export const whatWeDo = {
 };
 
 export const process = {
-  heading: "How Working With udoso Works",
+  heading: "How Working With udoso Digital Marketing Works",
   /** Process visual (visual plan alt text). */
-  visualAlt: "Four-step udoso process from goal to reporting",
+  visualAlt: "Four-step udoso Digital Marketing process from goal to reporting",
   steps: [
     {
       number: "1.",
@@ -144,15 +144,15 @@ export const honesty = {
 };
 
 export const where = {
-  heading: "Where Does udoso Work?",
+  heading: "Where Does udoso Digital Marketing Work?",
   paragraphs: [
-    "udoso works online with businesses across the UK. Meetings, updates and reports are handled online, so your business location does not block the work.",
+    "udoso Digital Marketing works online with businesses across the UK. Meetings, updates and reports are handled online, so your business location does not block the work.",
     "We do not claim physical offices in cities where we do not have one. Location pages should only be published for real service coverage and useful local content.",
   ],
 };
 
 export const afterContact = {
-  heading: "What Happens After You Contact udoso?",
+  heading: "What Happens After You Contact udoso Digital Marketing?",
   paragraphs: [
     "Send your business name, service, location and goal. If you have a website or advert account, include the link so we can review the right pages.",
     "We reply with the simplest recommended service and a written quote. Work starts only after you approve the scope and price.",
@@ -162,8 +162,8 @@ export const afterContact = {
 export const aboutOffer = {
   heading: "Christmas Offer — 20% Off Service Fees",
   paragraphs: [
-    "This Christmas, get 20% off udoso service fees for web development, mobile app development, SEO, Google Ads management and Meta Ads management.",
-    "The discount applies to udoso service fees only. Google and Meta ad spend is separate and is not discounted. Your final price is confirmed in writing before work starts.",
+    "This Christmas, get 20% off udoso Digital Marketing service fees for web development, mobile app development, SEO, Google Ads management and Meta Ads management.",
+    "The discount applies to udoso Digital Marketing service fees only. Google and Meta ad spend is separate and is not discounted. Your final price is confirmed in writing before work starts.",
   ],
   button: { label: "Claim 20% Off", href: offerHref },
 };
@@ -171,33 +171,33 @@ export const aboutOffer = {
 /** FAQ questions in the same Title Case as the H2s (content file design fix 7). Answers are exact. */
 export const aboutFaqs: FAQ[] = [
   {
-    question: "What Is udoso?",
+    question: "What Is udoso Digital Marketing?",
     answer:
-      "udoso is a digital marketing agency for businesses across the UK. It provides web development, mobile app development, SEO, Google Ads and Meta Ads.",
+      "udoso Digital Marketing is a digital marketing agency for businesses across the UK. It provides web development, mobile app development, SEO, Google Ads and Meta Ads.",
   },
   {
-    question: "Where Does udoso Work?",
-    answer: "udoso works online with businesses across the UK. Meetings, updates and reports are handled online.",
+    question: "Where Does udoso Digital Marketing Work?",
+    answer: "udoso Digital Marketing works online with businesses across the UK. Meetings, updates and reports are handled online.",
   },
   {
-    question: "How Does Working With udoso Work?",
+    question: "How Does Working With udoso Digital Marketing Work?",
     answer:
       "You share your goal, we check your current setup, and you approve a written quote before work starts. After launch, progress is reported in simple language.",
   },
   {
-    question: "How Much Does udoso Charge?",
+    question: "How Much Does udoso Digital Marketing Charge?",
     answer:
       "Each project is priced after a short check of your needs. Your final price is confirmed in writing before work starts. For ads, ad spend is separate from the management fee.",
   },
   {
-    question: "Does udoso Guarantee Rankings, Leads or Sales?",
+    question: "Does udoso Digital Marketing Guarantee Rankings, Leads or Sales?",
     answer:
-      "No. No honest agency can guarantee Google rankings, leads or sales. udoso focuses on clear deliverables, correct setup and simple reporting.",
+      "No. No honest agency can guarantee Google rankings, leads or sales. udoso Digital Marketing focuses on clear deliverables, correct setup and simple reporting.",
   },
   {
     question: "Does the Christmas Offer Cover Ad Spend?",
     answer:
-      "No. The Christmas offer gives 20% off udoso service fees only. Google and Meta ad spend is separate and is not discounted.",
+      "No. The Christmas offer gives 20% off udoso Digital Marketing service fees only. Google and Meta ad spend is separate and is not discounted.",
   },
 ];
 
@@ -208,6 +208,6 @@ export const aboutFinalCta = {
   secondary: { label: "View Services", href: "/services/" },
   aside: {
     title: "20% Off Service Fees",
-    text: "udoso service fees only. Ad spend is separate and is not discounted.",
+    text: "udoso Digital Marketing service fees only. Ad spend is separate and is not discounted.",
   },
 };

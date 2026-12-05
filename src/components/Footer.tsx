@@ -24,11 +24,11 @@ export function Footer() {
     <footer className="border-t border-brand/10 bg-mist">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-5 lg:px-8">
         <div>
-          <Link href="/" aria-label="udoso home" className="inline-block py-2">
+          <Link href="/" aria-label="udoso Digital Marketing home" className="inline-block py-2">
             <Logo />
           </Link>
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
-            udoso — Digital marketing agency for businesses across the UK.
+            udoso Digital Marketing — an agency for businesses across the UK.
           </p>
           {/* TechBehemoths verification badge (code supplied by TechBehemoths). */}
           <a

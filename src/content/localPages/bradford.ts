@@ -24,17 +24,17 @@ export const webDesignBradford: LocalPage = {
   basedHere: true,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design Bradford | Websites & Local SEO | udoso",
+    title: "Web Design Bradford | Websites & SEO | udoso Digital Marketing",
     description:
       "Bradford web design for local businesses: mobile-friendly websites with call and WhatsApp buttons, local SEO basics and a written quote. Based in Bradford.",
-    ogTitle: "Web Design Bradford | udoso",
+    ogTitle: "Web Design Bradford | Websites & SEO | udoso Digital Marketing",
     ogDescription: "Mobile-friendly websites for Bradford and West Yorkshire businesses, built to turn local searches into calls and enquiries.",
   },
   hero: {
     eyebrow: "Bradford, West Yorkshire",
     h1: "Web Design Bradford",
     paragraphs: [
-      "udoso is a web design and digital marketing agency based in Bradford. We build mobile-friendly websites for local businesses that want more calls, WhatsApp messages and enquiries.",
+      "udoso Digital Marketing is a web design and digital marketing agency based in Bradford. We build mobile-friendly websites for local businesses that want more calls, WhatsApp messages and enquiries.",
       "Every website is planned around the searches your customers use, with clear contact buttons and local SEO basics built in from day one. Your price is confirmed in writing before work starts.",
     ],
     panelTitle: "Included",
@@ -83,7 +83,7 @@ export const webDesignBradford: LocalPage = {
     {
       question: "Are you based in Bradford?",
       answer:
-        "Yes. udoso is based at 6 Club Street, Bradford BD7 2PB. Most updates and meetings are handled by phone, WhatsApp or video call, which keeps projects quick for busy business owners.",
+        "Yes. udoso Digital Marketing is based at 6 Club Street, Bradford BD7 2PB. Most updates and meetings are handled by phone, WhatsApp or video call, which keeps projects quick for busy business owners.",
     },
     {
       question: "How much does a website cost in Bradford?",
@@ -126,17 +126,17 @@ export const seoBradford: LocalPage = {
   basedHere: true,
   serviceType: "Search engine optimisation",
   meta: {
-    title: "SEO Bradford | Local SEO Agency in Bradford | udoso",
+    title: "SEO Bradford | Local SEO Agency | udoso Digital Marketing",
     description:
       "Local SEO in Bradford: technical fixes, keyword mapping, Google Business Profile and citations, with plain-English monthly reports. Bradford-based agency.",
-    ogTitle: "SEO Bradford | udoso",
+    ogTitle: "SEO Bradford | Local SEO Agency | udoso Digital Marketing",
     ogDescription: "Bradford-based SEO for local businesses: technical fixes, Google Business Profile, local pages and honest monthly reporting.",
   },
   hero: {
     eyebrow: "Bradford SEO Agency",
     h1: "SEO Bradford",
     paragraphs: [
-      "udoso is a Bradford-based SEO agency for local businesses. We help your website and Google Business Profile show up when people in Bradford search for what you do.",
+      "udoso Digital Marketing is a Bradford-based SEO agency for local businesses. We help your website and Google Business Profile show up when people in Bradford search for what you do.",
       "We start with an audit and a keyword map, fix what holds your website back, and report every month in plain English. No one can guarantee rankings, and we never promise them.",
     ],
     panelTitle: "Bradford SEO plan",
@@ -204,7 +204,7 @@ export const seoBradford: LocalPage = {
     },
     {
       question: "Are you based in Bradford?",
-      answer: "Yes. udoso is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across Bradford, West Yorkshire and the UK.",
+      answer: "Yes. udoso Digital Marketing is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across Bradford, West Yorkshire and the UK.",
     },
   ],
   related: { heading: "Other Services for Bradford Businesses", items: relatedFromSeo },
@@ -222,17 +222,17 @@ export const digitalMarketingBradford: LocalPage = {
   basedHere: true,
   serviceType: "Digital marketing",
   meta: {
-    title: "Digital Marketing Agency Bradford | Web, SEO & Ads | udoso",
+    title: "Digital Marketing Agency Bradford | udoso Digital Marketing",
     description:
       "Bradford digital marketing agency for small businesses: websites, SEO, Google Ads and Meta Ads planned together, with written quotes and simple reports.",
-    ogTitle: "Digital Marketing Agency Bradford | udoso",
+    ogTitle: "Digital Marketing Agency Bradford | udoso Digital Marketing",
     ogDescription: "Websites, SEO, Google Ads and Meta Ads for Bradford businesses, planned together and reported in plain English.",
   },
   hero: {
     eyebrow: "Bradford, West Yorkshire",
     h1: "Digital Marketing Agency in Bradford",
     paragraphs: [
-      "udoso is a Bradford digital marketing agency for small and growing businesses. We bring your website, Google visibility and online adverts together into one simple plan.",
+      "udoso Digital Marketing is a Bradford digital marketing agency for small and growing businesses. We bring your website, Google visibility and online adverts together into one simple plan.",
       "You get one point of contact, a written plan and price, and reports that show calls, messages and enquiries rather than jargon.",
     ],
     panelTitle: "Services in Bradford",
@@ -320,7 +320,7 @@ export const digitalMarketingBradford: LocalPage = {
     },
     {
       question: "Are you based in Bradford?",
-      answer: "Yes. udoso is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across West Yorkshire and the UK.",
+      answer: "Yes. udoso Digital Marketing is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across West Yorkshire and the UK.",
     },
     ownershipFaq,
   ],

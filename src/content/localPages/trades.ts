@@ -14,17 +14,17 @@ export const websitesForTrades: LocalPage = {
   serviceType: "Website design for tradespeople",
   parentCrumb: { name: "Services", path: "/services/" },
   meta: {
-    title: "Websites for Tradesmen & Trades | Web Design UK | udoso",
+    title: "Websites for Tradesmen & Trades | udoso Digital Marketing",
     description:
       "Website design for tradesmen across the UK: plumbers, electricians, builders, garages and recovery. Quote forms, call buttons and local SEO, priced in writing.",
-    ogTitle: "Websites for Tradesmen | udoso",
+    ogTitle: "Websites for Tradesmen | udoso Digital Marketing",
     ogDescription: "Websites for UK trades that turn local searches into calls and quote requests.",
   },
   hero: {
     eyebrow: "For UK Tradespeople",
     h1: "Websites for Tradesmen",
     paragraphs: [
-      "udoso builds websites for tradesmen and trade businesses across the UK. Plumbers, electricians, builders, roofers, locksmiths, garages and recovery firms use them to win more local jobs.",
+      "udoso Digital Marketing builds websites for tradesmen and trade businesses across the UK. Plumbers, electricians, builders, roofers, locksmiths, garages and recovery firms use them to win more local jobs.",
       "Every site is built for one thing: getting a customer to call, WhatsApp or send a quote request. You get clear service and area pages, photos of your real work and local SEO basics, with the price confirmed in writing.",
     ],
     panelTitle: "Built for trades",
