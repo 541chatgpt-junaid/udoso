@@ -78,7 +78,7 @@ export function organizationSchema() {
       addressCountry: a.countryCode,
     };
   }
-  if (siteConfig.socialProfiles.length) org.sameAs = [...siteConfig.socialProfiles];
+  if (siteConfig.socialProfiles.length) org.sameAs = siteConfig.socialProfiles.map((p) => p.href);
   const founders = siteConfig.leadership.filter((p) => p.role === "Founder");
   if (founders.length) org.founder = founders.map((p) => ({ "@id": personId(p.id) }));
   if (siteConfig.leadership.length) org.employee = siteConfig.leadership.map((p) => ({ "@id": personId(p.id) }));

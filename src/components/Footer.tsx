@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { mailHref, phoneDisplay, siteConfig, telHref, whatsappHref } from "@/config/site";
 import { CookieSettingsButton } from "./CookieSettingsButton";
+import { Icon } from "./Icon";
 import { FooterLink } from "./FooterLink";
 import { Logo } from "./Logo";
 import { localPages } from "@/content/localPages";
@@ -30,6 +31,23 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
             udoso Digital Marketing — an agency for businesses across the UK.
           </p>
+          {siteConfig.socialProfiles.length > 0 && (
+            <ul aria-label="udoso Digital Marketing on social media" className="mt-4 flex gap-2.5">
+              {siteConfig.socialProfiles.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label={`udoso Digital Marketing on ${s.label} (opens in a new tab)`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand/15 bg-white text-brand transition-colors hover:bg-brand hover:text-white"
+                  >
+                    <Icon name={s.label.toLowerCase() as "facebook" | "linkedin" | "instagram"} width={20} height={20} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {/* TechBehemoths verification badge (code supplied by TechBehemoths). */}
           <a
             href="https://techbehemoths.com/company/udoso"

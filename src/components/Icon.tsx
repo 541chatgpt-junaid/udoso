@@ -22,6 +22,9 @@ const paths = {
   chart: <><path d="M4 20V4" /><path d="M4 20h16" /><path d="m7 15 4-4 3 3 5-6" /></>,
   alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.5h.01" /></>,
   cookie: <><path d="M20.5 12.5a8.5 8.5 0 1 1-9-9 3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2 2Z" /><path d="M8.5 9.5h.01M15.5 15.5h.01M9.5 15h.01M12 12h.01" strokeWidth={2.6} strokeLinecap="round" /></>,
+  facebook: <path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21" />,
+  linkedin: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 10.5V16" /><path d="M8 7.5h.01" strokeWidth={2.6} strokeLinecap="round" /><path d="M11.5 16v-5.5" /><path d="M11.5 13a2.5 2.5 0 0 1 5 0v3" /></>,
+  instagram: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17 7h.01" strokeWidth={2.6} strokeLinecap="round" /></>,
   sparkle: <><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8Z" /><path d="M19 3v3M17.5 4.5h3" /></>,
 } as const;
 

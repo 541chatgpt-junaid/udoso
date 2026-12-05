@@ -33,7 +33,8 @@ type SiteConfig = {
   address: string;
   /** Structured parts of the address (used for schema and the contact page). */
   addressParts: { street: string; locality: string; postalCode: string; country: string; countryCode: string };
-  socialProfiles: string[];
+  /** Official udoso profiles. Shown as footer icons and used as schema sameAs. */
+  socialProfiles: { label: "Facebook" | "LinkedIn" | "Instagram"; href: string }[];
   /** Real people who run udoso (provided by udoso). Used on About, author bylines and schema. */
   leadership: { name: string; role: string; id: string }[];
   offerEndDate: string;
@@ -64,8 +65,11 @@ export const siteConfig: SiteConfig = {
     country: "United Kingdom",
     countryCode: "GB",
   },
-  /** TODO: real social profile URLs (LinkedIn, Instagram, Facebook, etc.) */
-  socialProfiles: [],
+  socialProfiles: [
+    { label: "Facebook", href: "https://www.facebook.com/udosouk/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/udoso/" },
+    { label: "Instagram", href: "https://www.instagram.com/udosodigitalmarketing/" },
+  ],
 
   leadership: [
     { name: "Mohsin Ikhlaq", role: "Founder", id: "mohsin-ikhlaq" },
