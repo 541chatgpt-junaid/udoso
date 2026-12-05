@@ -71,6 +71,11 @@ export function Footer() {
                 </FooterLink>
               </li>
             ))}
+            <li>
+              <FooterLink href="/seo-agency-dudley/" className={linkCls}>
+                SEO Dudley
+              </FooterLink>
+            </li>
           </ul>
         </nav>
 

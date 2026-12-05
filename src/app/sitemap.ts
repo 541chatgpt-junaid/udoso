@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: websitesForTrades.path, priority: 0.8 },
     { path: "/blog/", priority: 0.6 },
     ...blogPosts.map((p) => ({ path: postPath(p.slug), priority: 0.7 })),
+    { path: "/seo-agency-dudley/", priority: 0.8 },
     { path: "/work/", priority: 0.6 },
     { path: "/about/", priority: 0.6 },
     { path: "/contact/", priority: 0.8 },

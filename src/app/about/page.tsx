@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon } from "@/components/Icon";
@@ -7,6 +8,7 @@ import {
   aboutFaqs,
   aboutFinalCta,
   aboutHero,
+  aboutLeadership,
   aboutMeta,
   aboutOffer,
   afterContact,
@@ -21,6 +23,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   graph,
+  leadershipSchema,
   orgId,
   organizationSchema,
   pageMetadata,
@@ -120,6 +123,7 @@ export default function AboutPage() {
       about: { "@id": orgId() },
       inLanguage: "en-GB",
     },
+    ...leadershipSchema(),
     breadcrumbSchema(crumbs),
     faqSchema(aboutFaqs),
   );
@@ -209,6 +213,32 @@ export default function AboutPage() {
             </div>
           </div>
           <ProcessVisual />
+        </Container>
+      </section>
+
+      {/* 2b. Leadership (real names and roles only) */}
+      <section aria-labelledby="leadership-title" className="bg-white">
+        <Container className="pb-14 sm:pb-16">
+          <SectionIntro id="leadership-title" title={aboutLeadership.heading} center>
+            <p>{aboutLeadership.intro}</p>
+          </SectionIntro>
+          <div className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+            {siteConfig.leadership.map((person) => (
+              <article key={person.id} id={person.id} className="card scroll-mt-28 p-6 sm:p-8">
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand font-heading text-xl font-bold text-white">
+                  {person.name
+                    .split(" ")
+                    .map((w) => w[0])
+                    .join("")}
+                </span>
+                <h3 className="mt-4 text-xl font-bold">{person.name}</h3>
+                <p className="font-heading font-semibold text-brand">
+                  {person.role}, {siteConfig.name}
+                </p>
+                <p className="mt-3 leading-relaxed">{aboutLeadership.people[person.id]}</p>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
 

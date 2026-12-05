@@ -3,7 +3,8 @@
  * Copy is used exactly as written there, with one change the file itself asks for
  * (design fix 7: "Use one heading case style across H2 and H3 headings"): process-step and
  * FAQ H3 headings use the same Title Case as the H2s.
- * Do not add team, founder, history, price, review, rating, result or contact claims.
+ * Do not add history, price, review, rating, result or contact claims. The leadership section
+ * uses only the names and roles udoso provided (site config `leadership`).
  */
 import { offerHref } from "@/config/site";
 import type { IconKey } from "@/components/Icon";
@@ -45,6 +46,17 @@ export const whatIs = {
     "udoso Digital Marketing provides web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK. Services can be used separately or combined in one plan.",
     "udoso Digital Marketing is best for businesses that need a clearer website, better Google visibility or adverts aimed at enquiries. Every project starts with a clear scope and a written quote.",
   ],
+};
+
+export const aboutLeadership = {
+  heading: "Who Runs udoso Digital Marketing?",
+  intro:
+    "udoso Digital Marketing is run by a small team that works directly with every client. You speak to the people doing the work, not a sales layer.",
+  people: {
+    "mohsin-ikhlaq": "Mohsin founded udoso Digital Marketing to give UK businesses honest, clearly scoped digital marketing without inflated promises.",
+    "junaid-mazhar":
+      "Junaid leads day-to-day client work at udoso Digital Marketing, including SEO, websites and advertising, and makes sure every project follows its written plan.",
+  } as Record<string, string>,
 };
 
 export const whatWeDo = {

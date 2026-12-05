@@ -95,6 +95,7 @@ export const seoLocal = {
     "Local SEO helps customers find your business for location-based searches. We improve service and location signals only for areas your business really serves.",
     "Google Business Profile improvements are included only where access and scope are agreed in your plan. We do not create thin location pages or claim offices you do not have.",
   ],
+  link: { label: "SEO for Dudley businesses", href: "/seo-agency-dudley/" },
 };
 
 export const seoNeed = {
