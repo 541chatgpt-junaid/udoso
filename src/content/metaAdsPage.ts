@@ -94,7 +94,7 @@ export const mtDestination = {
   ],
   link: { label: "Explore Web Development", href: "/services/web-development/" },
   /** Example advert visual alt text from the image plan. Layout only; no results or engagement numbers. */
-  visualAlt: "Example Facebook and Instagram advert layout without client results",
+  visualAlt: "Example Facebook advert with a WhatsApp button, and the six places a Meta advert can send people: website page, landing page, lead form, phone call, WhatsApp, and Messenger or Instagram messages",
 };
 
 /**

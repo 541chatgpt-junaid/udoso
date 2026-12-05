@@ -45,39 +45,77 @@ export const metadata = pageMetadata({
  * Coded panels with labels only: no figures, likes, results or team claims.
  */
 
-/** Example advert layout (Facebook/Instagram feed style), clearly marked as an example. */
+/**
+ * Example advert plus the places it can send people (matches the "Where Your Ads Send People" copy).
+ * Clearly marked as an example: made-up business, no likes, reach, clicks or results.
+ */
+const adDestinations: { icon: IconKey; label: string }[] = [
+  { icon: "layers", label: "Website page" },
+  { icon: "target", label: "Landing page" },
+  { icon: "clipboard", label: "Lead form" },
+  { icon: "call", label: "Phone call" },
+  { icon: "whatsapp", label: "WhatsApp" },
+  { icon: "chat", label: "Messenger / Instagram" },
+];
+
 function ExampleAdvert({ alt }: { alt: string }) {
   return (
     <div role="img" aria-label={alt} className="bg-dark-gradient relative overflow-hidden rounded-2xl p-6 shadow-lift sm:p-8">
       <HeroGlow sparks={false} />
-      <div aria-hidden="true" className="relative mx-auto max-w-sm">
+      <div aria-hidden="true" className="relative mx-auto max-w-md">
         <div className="flex items-center justify-between">
           <span className="font-heading text-sm font-bold uppercase tracking-wider text-white/85">Example advert</span>
           <span className="rounded-full bg-brand px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-white">
             Example
           </span>
         </div>
+
         <div className="mt-4 overflow-hidden rounded-2xl bg-white text-ink shadow-lift">
-          <div className="flex items-center gap-3 p-4">
-            <span className="h-9 w-9 rounded-full bg-brand-gradient" />
-            <span className="flex-1">
-              <span className="block h-2 w-28 rounded-full bg-ink/25" />
-              <span className="mt-1.5 block text-[11px] font-semibold text-ink/65">Sponsored</span>
+          <div className="flex items-center gap-3 px-4 pt-4">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-gradient font-heading text-sm font-bold text-white">
+              YB
+            </span>
+            <span className="flex-1 leading-tight">
+              <span className="block font-heading text-sm font-bold">Your Business</span>
+              <span className="block text-[11px] font-semibold text-ink/65">Sponsored</span>
             </span>
           </div>
-          <div className="px-4 pb-3">
-            <span className="block h-2 rounded-full bg-mist" />
-            <span className="mt-1.5 block h-2 w-4/5 rounded-full bg-mist" />
+          <p className="px-4 pt-3 text-[13px] leading-snug">
+            Need a local plumber this week? Message us for a free quote, with no call-out charge for quotes.
+          </p>
+          <div className="bg-brand-gradient mt-3 flex aspect-[2/1] items-center justify-center">
+            <Icon name="pin" width={40} height={40} className="text-white/90" />
           </div>
-          <div className="bg-brand-gradient aspect-[16/9]" />
-          <div className="flex items-center justify-between gap-3 p-4">
-            <span className="flex-1">
-              <span className="block h-2 w-3/4 rounded-full bg-ink/20" />
-              <span className="mt-1.5 block h-2 w-1/2 rounded-full bg-mist" />
+          <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="leading-tight">
+              <span className="block text-[11px] font-semibold uppercase text-ink/60">WhatsApp</span>
+              <span className="block font-heading text-[13px] font-bold">Free quote in your area</span>
             </span>
-            <span className="rounded-full bg-brand px-3 py-1.5 font-heading text-[11px] font-bold text-white">Send message</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1.5 font-heading text-[11px] font-bold text-white">
+              <Icon name="whatsapp" width={14} height={14} />
+              Send message
+            </span>
           </div>
         </div>
+
+        <p className="mt-6 flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-white/85">
+          <Icon name="arrow" width={18} height={18} className="rotate-90" />
+          Where the advert can send people
+        </p>
+        <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {adDestinations.map((d) => (
+            <li
+              key={d.label}
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-[13px] font-semibold text-white"
+            >
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand">
+                <Icon name={d.icon} width={15} height={15} />
+              </span>
+              {d.label}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-center text-[12px] text-white/70">One destination is agreed in your written plan before launch.</p>
       </div>
     </div>
   );
