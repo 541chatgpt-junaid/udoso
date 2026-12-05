@@ -20,7 +20,7 @@ export function pageMetadata({ title, description, path, ogTitle, ogDescription 
     url: absoluteUrl(siteConfig.ogImage),
     width: 1200,
     height: 630,
-    alt: "udoso logo — Digital Marketing Agency UK",
+    alt: "udoso Digital Marketing logo — Digital Marketing Agency UK",
   };
   return {
     title: { absolute: title },
@@ -54,10 +54,11 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": orgId(),
     name: siteConfig.name,
+    alternateName: ["udoso", "udoso Digital Marketing Agency"],
     url: absoluteUrl("/"),
     logo: absoluteUrl(siteConfig.logo),
     description:
-      "udoso is a UK digital marketing agency for web development, mobile app development, SEO, Google Ads and Meta Ads.",
+      "udoso Digital Marketing is a UK digital marketing agency for web development, mobile app development, SEO, Google Ads and Meta Ads.",
     areaServed: { "@type": "Country", name: "United Kingdom", identifier: "GB" },
     knowsAbout: ["Web development", "Mobile app development", "SEO", "Google Ads", "Meta Ads"],
   };

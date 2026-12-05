@@ -19,7 +19,7 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const base = pageMetadata({ title: `${post.metaTitle} | udoso`, description: post.description, path: postPath(post.slug), ogTitle: post.metaTitle });
+  const base = pageMetadata({ title: `${post.metaTitle} | udoso Digital Marketing`, description: post.description, path: postPath(post.slug), ogTitle: post.metaTitle });
   return {
     ...base,
     openGraph: { ...base.openGraph, type: "article", publishedTime: post.published, modifiedTime: post.updated },
@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   const schema = graph(
     organizationSchema(),
-    { "@type": "WebSite", "@id": websiteId(), name: "udoso", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
+    { "@type": "WebSite", "@id": websiteId(), name: "udoso Digital Marketing", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
     {
       "@type": "BlogPosting",
       "@id": absoluteUrl(`${path}#article`),
@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }: Params) {
       <JsonLd data={schema} />
       <PageHero title={post.title} eyebrow={post.category} crumbs={crumbs}>
         <p className="text-base text-white/80">
-          By the udoso team · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
+          By the udoso Digital Marketing team · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
         </p>
       </PageHero>
 

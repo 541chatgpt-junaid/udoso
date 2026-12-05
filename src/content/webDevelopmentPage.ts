@@ -13,10 +13,10 @@ import type { FAQ } from "./services";
 const SEO_ROUTE = "/services/seo/";
 
 export const wdMeta = {
-  title: "Web Development Services UK | Business Sites | udoso",
+  title: "Web Development Services UK | udoso Digital Marketing",
   description:
-    "udoso builds mobile-friendly business websites and landing pages for UK businesses, with clear service pages, contact buttons and basic on-page SEO setup.",
-  ogTitle: "Web Development Services UK | udoso",
+    "udoso Digital Marketing builds mobile-friendly business websites and landing pages for UK businesses, with clear service pages, contact buttons and basic on-page SEO setup.",
+  ogTitle: "Web Development Services UK | udoso Digital Marketing",
   ogDescription:
     "Business websites and landing pages for UK businesses, built with clear pages, easy contact options and basic on-page SEO setup.",
   path: "/services/web-development/",
@@ -26,7 +26,7 @@ export const wdHero = {
   eyebrow: "Web Development for UK Businesses",
   h1: "Web Development Services UK",
   paragraphs: [
-    "udoso builds mobile-friendly business websites and landing pages for businesses across the UK. We work online, with clear scope and a written quote before work starts.",
+    "udoso Digital Marketing builds mobile-friendly business websites and landing pages for businesses across the UK. We work online, with clear scope and a written quote before work starts.",
     "Your website will explain your services clearly and make it easy for visitors to call, message or send an enquiry.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
@@ -43,9 +43,9 @@ export const wdHero = {
 };
 
 export const wdDirect = {
-  heading: "What Is udoso Web Development?",
+  heading: "What Is udoso Digital Marketing Web Development?",
   paragraphs: [
-    "udoso web development is a service for UK businesses that need a new website, a redesign or a landing page. We plan the pages, design the layout and build the website around your services and contact goals.",
+    "udoso Digital Marketing web development is a service for UK businesses that need a new website, a redesign or a landing page. We plan the pages, design the layout and build the website around your services and contact goals.",
     "The service focuses on clear pages, mobile-friendly design and simple contact options. Ongoing SEO, Google Ads and Meta Ads are separate services unless your written quote includes them.",
   ],
   /** Process visual alt text from the image plan. */
@@ -297,7 +297,7 @@ export const wdFinal = {
   secondary: { label: "View Website Demos", href: "/work/" },
   offer: {
     title: "Christmas Offer — 20% Off Service Fees",
-    text: "The discount applies to udoso service fees only. Google and Meta ad spend is separate and is not discounted.",
+    text: "The discount applies to udoso Digital Marketing service fees only. Google and Meta ad spend is separate and is not discounted.",
     button: { label: "Claim 20% Off", href: offerHref },
   },
 };

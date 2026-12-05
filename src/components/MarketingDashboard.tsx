@@ -20,7 +20,7 @@ export function MarketingDashboard({ className = "" }: { className?: string }) {
   return (
     <figure
       role="img"
-      aria-label="Example udoso marketing dashboard with traffic, leads and keyword tracking"
+      aria-label="Example udoso Digital Marketing marketing dashboard with traffic, leads and keyword tracking"
       className={`relative m-0 overflow-hidden rounded-2xl border border-white/15 bg-ink/70 text-white shadow-lift backdrop-blur ${className}`}
     >
       {/* Top bar */}
@@ -30,7 +30,7 @@ export function MarketingDashboard({ className = "" }: { className?: string }) {
           <span className="h-2.5 w-2.5 rounded-full bg-violet" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
         </span>
-        <span className="font-heading text-sm font-bold text-white">udoso dashboard</span>
+        <span className="font-heading text-sm font-bold text-white">udoso Digital Marketing dashboard</span>
         <span className="ml-auto rounded-full bg-brand px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-white">
           Example dashboard
         </span>

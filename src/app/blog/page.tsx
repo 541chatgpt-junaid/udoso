@@ -5,7 +5,7 @@ import { blogPosts, postPath } from "@/content/blog";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata, websiteId } from "@/lib/seo";
 
 const meta = {
-  title: "Blog | Website, SEO & Ads Guides for UK Businesses | udoso",
+  title: "Blog | Website, SEO & Ads Guides | udoso Digital Marketing",
   description:
     "Plain-English guides for UK small businesses on website costs, SEO, Google Ads and Meta Ads, with sourced figures and practical checklists.",
   path: "/blog/",
@@ -23,11 +23,11 @@ export default function BlogIndex() {
   ];
   const schema = graph(
     organizationSchema(),
-    { "@type": "WebSite", "@id": websiteId(), name: "udoso", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
+    { "@type": "WebSite", "@id": websiteId(), name: "udoso Digital Marketing", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
     {
       "@type": "Blog",
       "@id": absoluteUrl(`${meta.path}#blog`),
-      name: "udoso Blog",
+      name: "udoso Digital Marketing Blog",
       description: meta.description,
       url: absoluteUrl(meta.path),
       publisher: { "@id": orgId() },
@@ -40,7 +40,7 @@ export default function BlogIndex() {
   return (
     <>
       <JsonLd data={schema} />
-      <PageHero title="Guides for UK Small Businesses" eyebrow="udoso Blog" crumbs={crumbs}>
+      <PageHero title="Guides for UK Small Businesses" eyebrow="udoso Digital Marketing Blog" crumbs={crumbs}>
         <p>Plain-English guides on websites, SEO, Google Ads and Meta Ads. Every market figure is sourced and linked, so you can check it yourself.</p>
       </PageHero>
       <section aria-label="Articles" className="bg-mist">

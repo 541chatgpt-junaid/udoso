@@ -3,7 +3,7 @@ import type { LocalPage } from "./types";
 /** Blocks shared by pages of the same service. Each page still has its own intro, local, areas and FAQs. */
 
 export const webIncludes = (place: string, extras?: LocalPage["includes"]["items"]): LocalPage["includes"] => ({
-  heading: "What a udoso Website Includes",
+  heading: "What a udoso Digital Marketing Website Includes",
   intro: `Every quote lists the exact pages and features before work starts. Most ${place} business websites include the items below.`,
   items: [
     { icon: "phone", title: "Mobile-first design", text: "Pages are designed for phones first, then tablets and desktops, so local customers can read and act quickly." },

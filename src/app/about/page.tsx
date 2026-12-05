@@ -109,7 +109,7 @@ export default function AboutPage() {
 
   const schema = graph(
     organizationSchema(),
-    { "@type": "WebSite", "@id": websiteId(), name: "udoso", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
+    { "@type": "WebSite", "@id": websiteId(), name: "udoso Digital Marketing", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
     {
       "@type": "AboutPage",
       "@id": absoluteUrl("/about/#webpage"),

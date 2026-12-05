@@ -43,7 +43,7 @@ type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  name: "udoso",
+  name: "udoso Digital Marketing",
   tagline: "Digital marketing agency for businesses across the UK.",
   url: resolveSiteUrl(),
 

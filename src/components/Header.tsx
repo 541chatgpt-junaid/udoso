@@ -43,7 +43,7 @@ export function Header() {
 
       <header className="sticky top-0 z-40 border-b border-brand/10 bg-white shadow-soft">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-22 lg:px-8">
-          <Link href="/" className="inline-flex shrink-0 py-2" aria-label="udoso home">
+          <Link href="/" className="inline-flex shrink-0 py-2" aria-label="udoso Digital Marketing home">
             <Logo priority />
           </Link>
 

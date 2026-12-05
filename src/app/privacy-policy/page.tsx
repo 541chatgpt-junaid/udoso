@@ -3,8 +3,8 @@ import { LegalPage } from "@/components/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Privacy Policy | udoso",
-  description: "How udoso collects, uses and protects personal information when you use our website or contact us.",
+  title: "Privacy Policy | udoso Digital Marketing",
+  description: "How udoso Digital Marketing collects, uses and protects personal information when you use our website or contact us.",
   path: "/privacy-policy/",
 });
 
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage title="Privacy Policy" path="/privacy-policy/" updated="28 November 2026">
       <p>
-        This policy explains how udoso collects and uses personal information when you visit our website or contact us. We
+        This policy explains how udoso Digital Marketing collects and uses personal information when you visit our website or contact us. We
         follow UK data protection law, including the UK GDPR and the Data Protection Act 2018.
       </p>
 

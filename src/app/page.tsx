@@ -10,15 +10,15 @@ import { homeFaqs, ukCities } from "@/content/home";
 import { services } from "@/content/services";
 import { absoluteUrl, faqSchema, graph, orgId, organizationSchema, pageMetadata, websiteId } from "@/lib/seo";
 
-const META_TITLE = "Digital Marketing Agency UK | Web, SEO & Ads | udoso";
+const META_TITLE = "Digital Marketing Agency UK | udoso Digital Marketing";
 const META_DESCRIPTION =
-  "udoso helps UK businesses grow with web development, mobile apps, SEO, Google Ads and Meta Ads. Get 20% off all services this Christmas.";
+  "udoso Digital Marketing helps UK businesses grow with web development, mobile apps, SEO, Google Ads and Meta Ads. Get 20% off all services this Christmas.";
 
 export const metadata = pageMetadata({
   title: META_TITLE,
   description: META_DESCRIPTION,
   path: "/",
-  ogTitle: "udoso — Websites, Apps & Ads That Grow UK Businesses",
+  ogTitle: "udoso Digital Marketing — Websites, Apps & Ads That Grow UK Businesses",
   ogDescription:
     "Web development, mobile apps, SEO, Google Ads and Meta Ads for businesses across the UK. Christmas offer: 20% off all services.",
 });
@@ -86,7 +86,7 @@ export default function HomePage() {
 
   const schema = graph(
     organizationSchema(),
-    { "@type": "WebSite", "@id": websiteId(), name: "udoso", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
+    { "@type": "WebSite", "@id": websiteId(), name: "udoso Digital Marketing", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
     {
       "@type": "WebPage",
       "@id": absoluteUrl("/#webpage"),
@@ -118,7 +118,7 @@ export default function HomePage() {
             </h1>
             <div className="mt-6 max-w-2xl space-y-3 text-lg leading-relaxed">
               <p>
-                udoso is a UK digital marketing agency for web development, mobile app development, SEO, Google Ads and Meta
+                udoso Digital Marketing is a UK digital marketing agency for web development, mobile app development, SEO, Google Ads and Meta
                 Ads. We help UK businesses get more calls, more leads and more sales online.
               </p>
               <p>
@@ -185,7 +185,7 @@ export default function HomePage() {
                   <CheckList
                     light
                     items={[
-                      "20% off applies to udoso service fees only.",
+                      "20% off applies to udoso Digital Marketing service fees only.",
                       "Google and Meta ad spend is separate and is not discounted.",
                       "Final price is confirmed in writing before work starts.",
                     ]}
@@ -202,12 +202,12 @@ export default function HomePage() {
         <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
             <h2 id="what-title" className="text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
-              What Is udoso?
+              What Is udoso Digital Marketing?
             </h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed">
               <p>
                 <strong className="font-semibold text-ink">
-                  udoso is a digital marketing agency that helps businesses across the UK grow online.
+                  udoso Digital Marketing is a digital marketing agency that helps businesses across the UK grow online.
                 </strong>{" "}
                 We build websites and mobile apps, improve Google rankings with SEO, and run Google Ads and Meta Ads to bring in
                 new customers.
@@ -223,7 +223,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">udoso at a glance</h3>
+            <h3 className="text-xl font-bold">udoso Digital Marketing at a glance</h3>
             <dl className="mt-5 space-y-4">
               {glance.map((g) => (
                 <div key={g.term} className="flex gap-3.5">
@@ -316,7 +316,7 @@ export default function HomePage() {
       {/* 6. Why udoso */}
       <section aria-labelledby="why-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
-          <SectionIntro id="why-title" title="Why UK Businesses Choose udoso" center />
+          <SectionIntro id="why-title" title="Why UK Businesses Choose udoso Digital Marketing" center />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r) => (
               <div key={r.title} className="card p-6">
@@ -395,11 +395,11 @@ export default function HomePage() {
         <Container className="py-16 sm:py-20">
           <div className="card mx-auto max-w-4xl p-7 text-center sm:p-10">
             <h2 id="about-title" className="text-3xl font-extrabold leading-tight sm:text-[2.5rem]">
-              About udoso
+              About udoso Digital Marketing
             </h2>
             <div className="mx-auto mt-4 max-w-3xl space-y-3 text-lg leading-relaxed">
               <p>
-                udoso helps UK businesses grow with websites, mobile apps, SEO, Google Ads and Meta Ads. We focus on simple
+                udoso Digital Marketing helps UK businesses grow with websites, mobile apps, SEO, Google Ads and Meta Ads. We focus on simple
                 design, honest advice and marketing that brings real enquiries.
               </p>
               <p>
@@ -412,7 +412,7 @@ export default function HomePage() {
             {/* TODO: add founder name, role and real experience, a real photo, real qualifications
                 and links to real profiles. Do not publish founder details until they are complete. */}
             <Link href="/about/" className="btn btn-outline mt-7">
-              More about udoso
+              More about udoso Digital Marketing
               <Icon name="arrow" width={22} height={22} />
             </Link>
           </div>

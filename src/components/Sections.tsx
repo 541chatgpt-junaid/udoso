@@ -212,7 +212,7 @@ export function CtaBand({
                 <div className="mt-4 text-[15px]">
                   <CheckList
                     light
-                    items={["udoso service fees only", "Ad spend is not discounted", "Final price confirmed in writing"]}
+                    items={["udoso Digital Marketing service fees only", "Ad spend is not discounted", "Final price confirmed in writing"]}
                   />
                 </div>
                 {panelButton && (

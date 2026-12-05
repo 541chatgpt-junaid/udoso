@@ -9,10 +9,10 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const seoMeta = {
-  title: "SEO Services UK | Technical & Local SEO | udoso",
+  title: "SEO Services UK | Technical & Local SEO | udoso Digital Marketing",
   description:
-    "udoso provides SEO services for UK businesses, including technical checks, keyword research, page improvements and monthly progress reports.",
-  ogTitle: "SEO Services UK | udoso",
+    "udoso Digital Marketing provides SEO services for UK businesses, including technical checks, keyword research, page improvements and monthly progress reports.",
+  ogTitle: "SEO Services UK | udoso Digital Marketing",
   ogDescription:
     "Technical SEO, keyword research, page improvements and monthly reporting for businesses across the UK.",
   path: "/services/seo/",
@@ -22,7 +22,7 @@ export const seoHero = {
   eyebrow: "SEO for UK Businesses",
   h1: "SEO Services UK",
   paragraphs: [
-    "udoso provides SEO services for businesses across the UK. We work online and improve your website so Google can understand your services more clearly.",
+    "udoso Digital Marketing provides SEO services for businesses across the UK. We work online and improve your website so Google can understand your services more clearly.",
     "SEO takes time, and no one can guarantee Google rankings, traffic, leads or sales. Our work focuses on technical fixes, useful pages and clear monthly reporting.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
@@ -39,9 +39,9 @@ export const seoHero = {
 };
 
 export const seoDirect = {
-  heading: "What Is udoso SEO?",
+  heading: "What Is udoso Digital Marketing SEO?",
   paragraphs: [
-    "udoso SEO is a service that helps UK businesses improve how their websites appear on Google. We check technical issues, research the searches customers use and improve key service pages.",
+    "udoso Digital Marketing SEO is a service that helps UK businesses improve how their websites appear on Google. We check technical issues, research the searches customers use and improve key service pages.",
     "The goal is stronger visibility for relevant searches over time. Results depend on your market, competition, website quality and the work completed.",
   ],
   processAlt: "SEO steps from audit to monthly reporting",
@@ -185,7 +185,7 @@ export const seoFaqs: FAQ[] = [
       "No. No honest agency can guarantee Google rankings, traffic, leads or sales. We improve technical setup, page quality and relevance, then report progress clearly.",
   },
   {
-    question: "What is included in udoso SEO?",
+    question: "What is included in udoso Digital Marketing SEO?",
     answer:
       "Standard scope includes technical checks, keyword research, on-page improvements, service page improvements and monthly reports. Your written plan confirms the exact scope.",
   },
@@ -248,7 +248,7 @@ export const seoFinal = {
   secondary: { label: "View Services", href: "/services/" },
   offer: {
     title: "Christmas Offer — 20% Off Service Fees",
-    text: "The discount applies to udoso service fees only. Google and Meta ad spend is separate and is not discounted.",
+    text: "The discount applies to udoso Digital Marketing service fees only. Google and Meta ad spend is separate and is not discounted.",
     button: { label: "Claim 20% Off", href: offerHref },
   },
 };

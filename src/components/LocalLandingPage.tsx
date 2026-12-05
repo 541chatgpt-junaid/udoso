@@ -26,7 +26,7 @@ export function localPageMetadata(page: LocalPage) {
 function pageSchema(page: LocalPage, crumbs: { name: string; path: string }[]) {
   const nodes: Record<string, unknown>[] = [
     organizationSchema(),
-    { "@type": "WebSite", "@id": websiteId(), name: "udoso", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
+    { "@type": "WebSite", "@id": websiteId(), name: "udoso Digital Marketing", url: absoluteUrl("/"), publisher: { "@id": orgId() }, inLanguage: "en-GB" },
     {
       "@type": "WebPage",
       "@id": absoluteUrl(`${page.path}#webpage`),
@@ -46,7 +46,7 @@ function pageSchema(page: LocalPage, crumbs: { name: string; path: string }[]) {
     const lb: Record<string, unknown> = {
       "@type": "ProfessionalService",
       "@id": providerId,
-      name: `udoso — ${page.name}`,
+      name: `udoso Digital Marketing — ${page.name}`,
       url: absoluteUrl(page.path),
       image: absoluteUrl(siteConfig.ogImage),
       parentOrganization: { "@id": orgId() },

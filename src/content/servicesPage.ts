@@ -8,10 +8,10 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const servicesMeta = {
-  title: "Digital Marketing Services UK | Web, SEO & Ads | udoso",
+  title: "Digital Marketing Services UK | udoso Digital Marketing",
   description:
     "Explore udoso digital marketing services for UK businesses: web development, mobile apps, SEO, Google Ads and Meta Ads. Compare services and get a clear quote.",
-  ogTitle: "Digital Marketing Services UK | udoso",
+  ogTitle: "Digital Marketing Services UK | udoso Digital Marketing",
   ogDescription: "Web development, mobile apps, SEO, Google Ads and Meta Ads for businesses across the UK.",
 };
 
@@ -19,7 +19,7 @@ export const hero = {
   eyebrow: "Digital Marketing Services",
   h1: "Digital Marketing Services UK",
   paragraphs: [
-    "udoso provides web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK.",
+    "udoso Digital Marketing provides web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK.",
     "Choose one service or combine services in one clear plan. Start with the service that matches your goal, budget and timeline.",
   ],
   primary: { label: "Get a Quote", href: "/contact/" },
@@ -28,9 +28,9 @@ export const hero = {
 
 export const directAnswers: { question: string; paragraphs: string[] }[] = [
   {
-    question: "What services does udoso offer?",
+    question: "What services does udoso Digital Marketing offer?",
     paragraphs: [
-      "udoso offers five services for UK businesses: web development, mobile app development, SEO, Google Ads and Meta Ads.",
+      "udoso Digital Marketing offers five services for UK businesses: web development, mobile app development, SEO, Google Ads and Meta Ads.",
       "Each service can work on its own. Services can also be combined when a business needs a website, search visibility and adverts in one plan.",
     ],
   },
@@ -233,7 +233,7 @@ export const howItWorks = {
 };
 
 export const why = {
-  heading: "Why UK Businesses Choose udoso",
+  heading: "Why UK Businesses Choose udoso Digital Marketing",
   items: [
     {
       icon: "clipboard" as IconKey,
@@ -253,7 +253,7 @@ export const why = {
     {
       icon: "pin" as IconKey,
       title: "Online UK-wide working",
-      text: "udoso works with businesses across the UK online. Meetings, updates and reports are handled online, so location does not block the work.",
+      text: "udoso Digital Marketing works with businesses across the UK online. Meetings, updates and reports are handled online, so location does not block the work.",
     },
   ],
 };
@@ -261,17 +261,17 @@ export const why = {
 export const offer = {
   heading: "Christmas Offer — 20% Off Service Fees",
   paragraphs: [
-    "This Christmas, get 20% off udoso service fees for web development, mobile app development, SEO, Google Ads management and Meta Ads management.",
-    "The discount applies to udoso service fees only. Google and Meta ad spend is separate and is not discounted. Your final price is confirmed in writing before work starts.",
+    "This Christmas, get 20% off udoso Digital Marketing service fees for web development, mobile app development, SEO, Google Ads management and Meta Ads management.",
+    "The discount applies to udoso Digital Marketing service fees only. Google and Meta ad spend is separate and is not discounted. Your final price is confirmed in writing before work starts.",
   ],
   button: { label: "Claim 20% Off", href: offerHref },
 };
 
 export const servicesFaqs: FAQ[] = [
   {
-    question: "What services does udoso offer?",
+    question: "What services does udoso Digital Marketing offer?",
     answer:
-      "udoso offers web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK. You can choose one service or combine services in one plan.",
+      "udoso Digital Marketing offers web development, mobile app development, SEO, Google Ads and Meta Ads for businesses across the UK. You can choose one service or combine services in one plan.",
   },
   {
     question: "Which service should I choose first?",
@@ -284,7 +284,7 @@ export const servicesFaqs: FAQ[] = [
       "Yes. Services can be combined when the goal needs it. For example, a new website can be launched with SEO setup first, then Google Ads or Meta Ads can be added later.",
   },
   {
-    question: "How much do udoso services cost?",
+    question: "How much do udoso Digital Marketing services cost?",
     answer:
       "Each project is priced after a short check of your needs. Your final price is confirmed in writing before work starts. For Google Ads and Meta Ads, ad spend is separate from the management fee.",
   },
@@ -295,7 +295,7 @@ export const servicesFaqs: FAQ[] = [
   },
   {
     question: "Do you work with businesses across the UK?",
-    answer: "Yes. udoso works online with businesses across the UK. Meetings, updates and reports are handled online.",
+    answer: "Yes. udoso Digital Marketing works online with businesses across the UK. Meetings, updates and reports are handled online.",
   },
   {
     question: "Should I choose SEO or Google Ads first?",
@@ -310,7 +310,7 @@ export const servicesFaqs: FAQ[] = [
   {
     question: "Does the Christmas offer cover ad spend?",
     answer:
-      "No. The Christmas offer gives 20% off udoso service fees only. Google and Meta ad spend is separate and is not discounted.",
+      "No. The Christmas offer gives 20% off udoso Digital Marketing service fees only. Google and Meta ad spend is separate and is not discounted.",
   },
   {
     question: "Do you guarantee rankings, leads or sales?",

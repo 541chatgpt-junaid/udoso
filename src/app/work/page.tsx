@@ -5,9 +5,9 @@ import { caseStudies } from "@/content/home";
 import { absoluteUrl, breadcrumbSchema, graph, orgId, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Our Work | Real Projects and Clear Results | udoso",
+  title: "Our Work | udoso Digital Marketing",
   description:
-    "See how udoso presents real client work: the business, the problem, the work done and a real, measurable result with a date range.",
+    "See how udoso Digital Marketing presents real client work: the business, the problem, the work done and a real, measurable result with a date range.",
   path: "/work/",
 });
 
@@ -24,7 +24,7 @@ export default function WorkPage() {
     <>
       <JsonLd
         data={graph(
-          { "@type": "CollectionPage", name: "udoso work", url: absoluteUrl("/work/"), about: { "@id": orgId() } },
+          { "@type": "CollectionPage", name: "udoso Digital Marketing work", url: absoluteUrl("/work/"), about: { "@id": orgId() } },
           breadcrumbSchema(crumbs),
         )}
       />
@@ -57,7 +57,7 @@ export default function WorkPage() {
 
       <section aria-labelledby="format-title" className={caseStudies.length ? "bg-mist" : ""}>
         <Container className="py-16 sm:py-20">
-          <SectionIntro id="format-title" title="What Every udoso Case Study Shows">
+          <SectionIntro id="format-title" title="What Every udoso Digital Marketing Case Study Shows">
             <p>We only publish projects that are real and can be checked, with the client’s approval.</p>
           </SectionIntro>
           <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -89,7 +89,7 @@ export default function WorkPage() {
               <CheckList items={["What was done", "What it cost", "What changed"]} />
             </div>
             <p className="mt-6">
-              Want to talk about your project? <Link href="/contact/" className="link">Contact udoso</Link>.
+              Want to talk about your project? <Link href="/contact/" className="link">Contact udoso Digital Marketing</Link>.
             </p>
           </div>
         </Container>

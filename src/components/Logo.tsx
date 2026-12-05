@@ -12,7 +12,7 @@ export function Logo({ className = "", priority = false }: { className?: string;
   return (
     <Image
       src="/images/udoso-logo-header.png"
-      alt="udoso logo"
+      alt="udoso Digital Marketing logo"
       width={170}
       height={44}
       unoptimized
