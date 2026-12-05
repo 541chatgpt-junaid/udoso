@@ -78,7 +78,24 @@ export function organizationSchema() {
     };
   }
   if (siteConfig.socialProfiles.length) org.sameAs = [...siteConfig.socialProfiles];
+  const founders = siteConfig.leadership.filter((p) => p.role === "Founder");
+  if (founders.length) org.founder = founders.map((p) => ({ "@id": personId(p.id) }));
+  if (siteConfig.leadership.length) org.employee = siteConfig.leadership.map((p) => ({ "@id": personId(p.id) }));
   return org;
+}
+
+export const personId = (id: string) => absoluteUrl(`/about/#${id}`);
+
+/** Person JSON-LD for each udoso leader (name and role only; nothing invented). */
+export function leadershipSchema() {
+  return siteConfig.leadership.map((p) => ({
+    "@type": "Person",
+    "@id": personId(p.id),
+    name: p.name,
+    jobTitle: p.role,
+    worksFor: { "@id": orgId() },
+    url: absoluteUrl(`/about/#${p.id}`),
+  }));
 }
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {

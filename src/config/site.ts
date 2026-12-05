@@ -34,6 +34,8 @@ type SiteConfig = {
   /** Structured parts of the address (used for schema and the contact page). */
   addressParts: { street: string; locality: string; postalCode: string; country: string; countryCode: string };
   socialProfiles: string[];
+  /** Real people who run udoso (provided by udoso). Used on About, author bylines and schema. */
+  leadership: { name: string; role: string; id: string }[];
   offerEndDate: string;
   formEndpoint: string;
   /** Google Tag Manager container ID. */
@@ -64,6 +66,11 @@ export const siteConfig: SiteConfig = {
   },
   /** TODO: real social profile URLs (LinkedIn, Instagram, Facebook, etc.) */
   socialProfiles: [],
+
+  leadership: [
+    { name: "Mohsin Ikhlaq", role: "Founder", id: "mohsin-ikhlaq" },
+    { name: "Junaid Mazhar", role: "CEO", id: "junaid-mazhar" },
+  ],
 
   /**
    * Christmas offer end date in ISO format, e.g. "2026-12-31".

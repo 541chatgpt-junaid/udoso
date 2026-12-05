@@ -311,6 +311,12 @@ export default function SeoPage() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
+              <p className="mt-5">
+                <Link href={seoLocal.link.href} className="link">
+                  {seoLocal.link.label}
+                  <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </p>
             </div>
           </div>
         </Container>
