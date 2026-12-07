@@ -207,7 +207,7 @@ export const services: Service[] = [
       },
     ],
     related: ["web-development", "google-ads"],
-    metaTitle: "SEO Services UK | Technical & Local SEO | udoso Digital Marketing",
+    metaTitle: "Technical & Local SEO Services UK | udoso Digital Marketing",
     metaDescription:
       "udoso Digital Marketing offers SEO services for UK businesses: technical SEO fixes, keyword research, service and location page optimisation, and clear monthly reports.",
     serviceType: "Search engine optimisation",

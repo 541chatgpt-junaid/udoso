@@ -6,7 +6,7 @@ import { mailHref, mapsHref, phoneDisplay, siteConfig, telHref, whatsappHref } f
 import { absoluteUrl, breadcrumbSchema, graph, orgId, organizationSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact udoso Digital Marketing | Get a Quote for Web, SEO & Ads",
+  title: "Contact udoso Digital Marketing | Get a Quote",
   description:
     "Contact udoso Digital Marketing for a clear quote on web development, mobile apps, SEO, Google Ads or Meta Ads. Tell us your business, your city and your goal.",
   path: "/contact/",

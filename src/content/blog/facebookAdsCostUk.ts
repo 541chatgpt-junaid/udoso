@@ -14,9 +14,9 @@ const [starter, growth, pro] = mtPackages.plans;
 export const facebookAdsCostUk: BlogPost = {
   slug: "facebook-ads-cost-uk",
   title: "How Much Does Facebook Advertising Cost in the UK? Ad Spend, Fees and Budgets Explained",
-  metaTitle: "How Much Do Facebook Ads Cost in the UK? (2026 Prices)",
+  metaTitle: "How Much Do Facebook Ads Cost in the UK? (2026)",
   description:
-    "What Facebook and Instagram ads really cost a UK business in 2026: average cost per click and per lead, monthly budgets, agency management fees and the 2% Meta location fee.",
+    "What Facebook and Instagram ads cost a UK business in 2026: cost per click and per lead, monthly budgets, agency fees and Meta's 2% UK location fee.",
   published: "2026-12-07",
   updated: "2026-12-07",
   readingMinutes: 9,

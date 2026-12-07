@@ -14,7 +14,7 @@ import type { FAQ } from "./services";
 export const maMeta = {
   title: "Mobile App Development UK | udoso Digital Marketing",
   description:
-    "udoso Digital Marketing designs and builds iOS and Android apps for UK businesses, with clear feature planning, testing and App Store and Google Play launch support.",
+    "iOS and Android apps for UK businesses, from feature planning and testing to App Store and Google Play launch. Clear scope and a written quote.",
   ogTitle: "Mobile App Development UK | udoso Digital Marketing",
   ogDescription: "iOS and Android app development for UK businesses, with clear scope, testing and launch support.",
   path: "/services/mobile-app-development/",

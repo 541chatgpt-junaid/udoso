@@ -15,7 +15,7 @@ const SEO_ROUTE = "/services/seo/";
 export const wdMeta = {
   title: "Web Development Services UK | udoso Digital Marketing",
   description:
-    "udoso Digital Marketing builds mobile-friendly business websites and landing pages for UK businesses, with clear service pages, contact buttons and basic on-page SEO setup.",
+    "Mobile-friendly websites and landing pages for UK businesses, with clear service pages, contact buttons and on-page SEO basics. Get a written quote.",
   ogTitle: "Web Development Services UK | udoso Digital Marketing",
   ogDescription:
     "Business websites and landing pages for UK businesses, built with clear pages, easy contact options and basic on-page SEO setup.",

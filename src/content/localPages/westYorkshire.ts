@@ -14,10 +14,10 @@ export const webDesignLeeds: LocalPage = {
   basedHere: false,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design Leeds | Small Businesses | udoso Digital Marketing",
+    title: "Web Design Leeds | udoso Digital Marketing",
     description:
       "Web design for Leeds small businesses: fast, mobile-friendly websites with local SEO basics and a written quote, from a West Yorkshire agency in Bradford.",
-    ogTitle: "Web Design Leeds | Small Businesses | udoso Digital Marketing",
+    ogTitle: "Web Design Leeds | udoso Digital Marketing",
     ogDescription: "Simple, fast, mobile-friendly websites for Leeds small businesses, built to win local enquiries.",
   },
   hero: {

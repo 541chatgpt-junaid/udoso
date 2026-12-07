@@ -9,7 +9,7 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const seoMeta = {
-  title: "SEO Services UK | Technical & Local SEO | udoso Digital Marketing",
+  title: "Technical & Local SEO Services UK | udoso Digital Marketing",
   description:
     "udoso Digital Marketing provides SEO services for UK businesses, including technical checks, keyword research, page improvements and monthly progress reports.",
   ogTitle: "SEO Services UK | udoso Digital Marketing",

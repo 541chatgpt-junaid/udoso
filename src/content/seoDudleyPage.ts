@@ -13,9 +13,9 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const dudleyMeta = {
-  title: "SEO Agency Dudley | SEO Company & Local SEO Services | udoso Digital Marketing",
+  title: "SEO Agency & SEO Company Dudley | udoso Digital Marketing",
   description:
-    "SEO services for Dudley businesses: technical fixes, keyword research, local SEO for Dudley, Stourbridge, Halesowen and Brierley Hill, and honest monthly reports.",
+    "SEO for Dudley businesses: technical fixes, keyword research and local SEO for Dudley, Stourbridge, Halesowen and Brierley Hill, with honest monthly reports.",
   ogTitle: "SEO Agency for Dudley Businesses | udoso Digital Marketing",
   ogDescription:
     "Technical SEO, local SEO and clear monthly reporting for businesses across the Dudley borough. No ranking guarantees, no fake results.",

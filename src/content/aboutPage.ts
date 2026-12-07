@@ -13,7 +13,7 @@ import type { FAQ } from "./services";
 export const aboutMeta = {
   title: "About udoso Digital Marketing | Digital Marketing Agency UK",
   description:
-    "Learn how udoso Digital Marketing helps UK businesses with web development, mobile apps, SEO, Google Ads and Meta Ads through clear scope, written quotes and simple reporting.",
+    "How udoso Digital Marketing helps UK businesses with websites, apps, SEO, Google Ads and Meta Ads, with clear scope, written quotes and simple reports.",
   ogTitle: "About udoso Digital Marketing | Digital Marketing Agency UK",
   ogDescription:
     "udoso Digital Marketing provides websites, mobile apps, SEO, Google Ads and Meta Ads for businesses across the UK, with clear scope and written quotes.",

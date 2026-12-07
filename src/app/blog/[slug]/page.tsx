@@ -33,7 +33,7 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const base = pageMetadata({ title: `${post.metaTitle} | udoso Digital Marketing`, description: post.description, path: postPath(post.slug), ogTitle: post.metaTitle });
+  const base = pageMetadata({ title: `${post.metaTitle} | udoso`, description: post.description, path: postPath(post.slug), ogTitle: post.metaTitle });
   return {
     ...base,
     openGraph: { ...base.openGraph, type: "article", publishedTime: post.published, modifiedTime: post.updated },

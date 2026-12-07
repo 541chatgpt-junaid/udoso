@@ -9,7 +9,7 @@ import type { IconKey } from "@/components/Icon";
 import type { FAQ } from "./services";
 
 export const mtMeta = {
-  title: "Meta Ads Services UK | Facebook Ads Management | udoso Digital Marketing",
+  title: "Meta Ads Services & Facebook Ads | udoso Digital Marketing",
   description:
     "Meta advertising services and Facebook ads management for UK businesses. Clear packages from £200 a month, Instagram included, ad spend paid to Meta separately.",
   ogTitle: "Meta Ads Services UK | udoso Digital Marketing",

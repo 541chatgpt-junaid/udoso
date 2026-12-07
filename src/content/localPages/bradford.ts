@@ -24,10 +24,10 @@ export const webDesignBradford: LocalPage = {
   basedHere: true,
   serviceType: "Website design and development",
   meta: {
-    title: "Web Design Bradford | Websites & SEO | udoso Digital Marketing",
+    title: "Web Design Bradford & Local SEO | udoso Digital Marketing",
     description:
       "Bradford web design for local businesses: mobile-friendly websites with call and WhatsApp buttons, local SEO basics and a written quote. Based in Bradford.",
-    ogTitle: "Web Design Bradford | Websites & SEO | udoso Digital Marketing",
+    ogTitle: "Web Design Bradford & Local SEO | udoso Digital Marketing",
     ogDescription: "Mobile-friendly websites for Bradford and West Yorkshire businesses, built to turn local searches into calls and enquiries.",
   },
   hero: {
