@@ -171,6 +171,7 @@ export const mtCosts = {
     "Your ad budget depends on your market, audience, offer and goals. We recommend a budget during your free check and confirm everything in writing before launch.",
     "If your needs do not fit a package, such as several locations or video production, we send a custom quote.",
   ],
+  costGuide: { label: "Read our guide: How much do Facebook ads cost in the UK?", href: "/blog/facebook-ads-cost-uk/" },
   listTitle: "What affects your quote:",
   factors: [
     "Number of services and locations",

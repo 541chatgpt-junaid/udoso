@@ -419,6 +419,12 @@ export default function MetaAdsPage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
+            <p className="mt-5 text-lg">
+              <Link href={mtCosts.costGuide.href} className="link">
+                {mtCosts.costGuide.label}
+                <span aria-hidden="true">&nbsp;→</span>
+              </Link>
+            </p>
           </div>
           <div className="card p-6 sm:p-8">
             <p className="font-heading text-lg font-bold text-ink">{mtCosts.listTitle}</p>

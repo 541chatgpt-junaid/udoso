@@ -104,6 +104,7 @@ export const gaCosts = {
     "Your fee depends on services, locations, campaign size, landing page needs, tracking needs and reporting scope. Your ad budget depends on your market, competition, service area and goals.",
     "No minimum budget is stated here. A sensible budget is agreed in your written plan before launch.",
   ],
+  costGuide: { label: "Read our guide: How much does Google Ads cost in the UK?", href: "/blog/google-ads-cost-uk/" },
   listTitle: "What affects your quote:",
   factors: [
     "Number of services and locations",

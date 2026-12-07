@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Container, CtaBand, PageHero, SectionIntro } from "@/components/Sections";
-import { siteConfig } from "@/config/site";
+import { siteConfig, whatsappHref } from "@/config/site";
 import { blogPosts, getPost, postPath } from "@/content/blog";
+import type { BlogCta } from "@/content/blog/types";
 import {
   absoluteUrl,
   breadcrumbSchema,
@@ -41,6 +44,62 @@ const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/** Text with [label](href) links. Internal links use next/link; external links open in a new tab. */
+function Rich({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const [, label, href] = m;
+    parts.push(
+      href.startsWith("/") ? (
+        <Link key={m.index} href={href} className="link">
+          {label}
+        </Link>
+      ) : (
+        <a key={m.index} href={href} target="_blank" rel="noopener noreferrer" className="link">
+          {label}
+        </a>
+      ),
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+function CtaBox({ cta, id }: { cta: BlogCta; id: string }) {
+  const secondary = cta.secondary === "whatsapp" ? (whatsappHref ? { label: "Ask on WhatsApp", href: whatsappHref } : undefined) : cta.secondary;
+  const titleId = `${id}-cta`;
+  return (
+    <aside aria-labelledby={titleId} className="bg-dark-gradient relative mt-8 overflow-hidden rounded-2xl p-6 text-white/85 shadow-lift sm:p-8">
+      <p id={titleId} className="font-heading text-2xl font-extrabold leading-tight text-white">
+        {cta.title}
+      </p>
+      <p className="mt-3 text-lg leading-relaxed">{cta.text}</p>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <Link href={cta.primary.href} className="btn btn-primary" data-cta={`${id}-primary`}>
+          <Icon name="arrow" width={22} height={22} />
+          {cta.primary.label}
+        </Link>
+        {secondary &&
+          (secondary.href.startsWith("/") ? (
+            <Link href={secondary.href} className="btn btn-outline-light" data-cta={`${id}-secondary`}>
+              {secondary.label}
+            </Link>
+          ) : (
+            <a href={secondary.href} className="btn btn-outline-light" target="_blank" rel="noopener" data-cta={`${id}-secondary`}>
+              <Icon name="whatsapp" width={22} height={22} />
+              {secondary.label}
+            </a>
+          ))}
+      </div>
+    </aside>
+  );
+}
 
 export default async function BlogPostPage({ params }: Params) {
   const post = getPost((await params).slug);
@@ -96,6 +155,14 @@ export default async function BlogPostPage({ params }: Params) {
           )}{" "}
           · Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
         </p>
+        {post.heroCta && (
+          <div className="mt-6">
+            <Link href={post.heroCta.href} className="btn btn-primary" data-cta="blog-hero">
+              <Icon name="arrow" width={22} height={22} />
+              {post.heroCta.label}
+            </Link>
+          </div>
+        )}
       </PageHero>
 
       <article className="bg-white">
@@ -108,7 +175,9 @@ export default async function BlogPostPage({ params }: Params) {
 
             <div className="mt-8 space-y-4 text-lg leading-relaxed">
               {post.intro.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p}>
+                  <Rich text={p} />
+                </p>
               ))}
             </div>
 
@@ -140,7 +209,9 @@ export default async function BlogPostPage({ params }: Params) {
                 {s.paragraphs && (
                   <div className="mt-4 space-y-4 text-lg leading-relaxed">
                     {s.paragraphs.map((p) => (
-                      <p key={p}>{p}</p>
+                      <p key={p}>
+                        <Rich text={p} />
+                      </p>
                     ))}
                   </div>
                 )}
@@ -180,17 +251,22 @@ export default async function BlogPostPage({ params }: Params) {
                 {s.list && (
                   <ul className="mt-5 list-disc space-y-2 pl-6 text-lg leading-relaxed marker:text-brand">
                     {s.list.map((li) => (
-                      <li key={li}>{li}</li>
+                      <li key={li}>
+                        <Rich text={li} />
+                      </li>
                     ))}
                   </ul>
                 )}
                 {s.after && (
                   <div className="mt-5 space-y-4 text-lg leading-relaxed">
                     {s.after.map((p) => (
-                      <p key={p}>{p}</p>
+                      <p key={p}>
+                        <Rich text={p} />
+                      </p>
                     ))}
                   </div>
                 )}
+                {s.cta && <CtaBox cta={s.cta} id={slugify(s.heading)} />}
               </section>
             ))}
 
@@ -212,14 +288,17 @@ export default async function BlogPostPage({ params }: Params) {
 
             <nav aria-labelledby="related-title" className="mt-10">
               <h2 id="related-title" className="text-xl font-extrabold">
-                Related
+                Related services and guides
               </h2>
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {post.related.map((r) => (
                   <li key={r.href}>
-                    <Link href={r.href} className="link">
-                      {r.label}
-                      <span aria-hidden="true">&nbsp;→</span>
+                    <Link href={r.href} className="card group flex h-full flex-col p-5 hover:border-brand/40">
+                      <span className="font-heading font-bold text-ink group-hover:text-brand">
+                        {r.label}
+                        <span aria-hidden="true">&nbsp;→</span>
+                      </span>
+                      {r.text && <span className="mt-1.5 text-[15px] leading-relaxed text-ink/75">{r.text}</span>}
                     </Link>
                   </li>
                 ))}

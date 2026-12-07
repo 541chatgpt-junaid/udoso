@@ -273,6 +273,12 @@ export default function GoogleAdsPage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
+            <p className="mt-5 text-lg">
+              <Link href={gaCosts.costGuide.href} className="link">
+                {gaCosts.costGuide.label}
+                <span aria-hidden="true">&nbsp;→</span>
+              </Link>
+            </p>
           </div>
           <div className="card p-6 sm:p-8">
             <p className="font-heading text-lg font-bold text-ink">{gaCosts.listTitle}</p>

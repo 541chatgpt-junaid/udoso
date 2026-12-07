@@ -92,7 +92,7 @@ export const googleAdsCostUk: BlogPost = {
     {
       heading: "Is Google Ads worth it for a small business?",
       paragraphs: [
-        "Google Ads works best when people already search for what you sell and a new customer is worth noticeably more than the cost of winning them. It is less suited to products nobody searches for yet, where Facebook and Instagram ads can reach people before they search.",
+        "Google Ads works best when people already search for what you sell and a new customer is worth noticeably more than the cost of winning them. It is less suited to products nobody searches for yet, where Facebook and Instagram ads can reach people before they search. Our guide on [how much Facebook ads cost in the UK](/blog/facebook-ads-cost-uk/) compares the two.",
         "Many local businesses use Google Ads for enquiries now while SEO builds over time. Once your website ranks well, you can often reduce ad spend on the searches you win organically.",
       ],
     },
@@ -142,6 +142,7 @@ export const googleAdsCostUk: BlogPost = {
     { label: "Digital Marketing Agency Bradford", href: "/digital-marketing-agency-bradford/" },
     { label: "Websites for Tradesmen", href: "/websites-for-trades/" },
     { label: "How much does a website cost in the UK?", href: "/blog/how-much-does-a-website-cost-uk/" },
+    { label: "How much do Facebook ads cost in the UK?", href: "/blog/facebook-ads-cost-uk/" },
   ],
   cta: {
     title: "Want a Google Ads Plan for Your Business?",

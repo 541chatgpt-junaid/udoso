@@ -159,6 +159,7 @@ export const seoCostUk: BlogPost = {
     { label: "SEO agency for Dudley businesses", href: "/seo-agency-dudley/" },
     { label: "How much does Google Ads cost in the UK?", href: "/blog/google-ads-cost-uk/" },
     { label: "How much does a website cost in the UK?", href: "/blog/how-much-does-a-website-cost-uk/" },
+    { label: "How much do Facebook ads cost in the UK?", href: "/blog/facebook-ads-cost-uk/" },
   ],
   cta: {
     title: "Want to Know What SEO Would Cost for Your Business?",
