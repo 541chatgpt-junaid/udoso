@@ -29,7 +29,11 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
   // Google Search Console ownership verification (HTML tag method).
-  verification: { google: "PlJJbT-vtOl8c7wHGFiffr6_t_7sSwKuBsTTxN2Oe0E" },
+  // Pinterest domain verification renders as <meta name="p:domain_verify" ...>.
+  verification: {
+    google: "PlJJbT-vtOl8c7wHGFiffr6_t_7sSwKuBsTTxN2Oe0E",
+    other: { "p:domain_verify": "61b268b5f6922e0cf57a14ade175bcaa" },
+  },
 };
 
 export const viewport: Viewport = {
