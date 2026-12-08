@@ -339,6 +339,12 @@ export default function MobileAppDevelopmentPage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
+            <p className="mt-4">
+              <Link href={maPricing.costGuide.href} className="link">
+                {maPricing.costGuide.label}
+                <span aria-hidden="true">&nbsp;→</span>
+              </Link>
+            </p>
             <p className="mt-5 font-heading font-bold text-ink">{maPricing.listTitle}</p>
             <div className="mt-3">
               <CheckList items={maPricing.factors} />

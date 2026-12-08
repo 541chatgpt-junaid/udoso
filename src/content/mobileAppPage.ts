@@ -124,6 +124,10 @@ export const maPricing = {
     "Your price depends on platforms, screens, features, accounts, payments, backend needs and testing scope. A simple app with a few screens needs less work than an app with accounts, orders and admin tools.",
     "Your final price is confirmed in writing before work starts. The quote explains what is included, what is not included and which third-party fees are separate.",
   ],
+  costGuide: {
+    label: "Read our guide: How much does it cost to build an app in the UK?",
+    href: "/blog/how-much-does-it-cost-to-build-an-app-uk/",
+  },
   listTitle: "What affects your quote:",
   factors: [
     "iOS, Android or both platforms",
