@@ -1,4 +1,5 @@
 import { guaranteeFaq, ownershipFaq, relatedFromSeo, relatedFromWeb, seoHow, seoIncludesLocal, seoPricingLocal, webHow, webIncludes, webPricing } from "./shared";
+import { mtPackages } from "../metaAdsPage";
 import type { LocalPage } from "./types";
 
 const bradfordAreas = [
@@ -468,5 +469,146 @@ export const googleAdsBradford: LocalPage = {
   cta: {
     title: "Want Your Business at the Top of Google in Bradford?",
     text: "Send your services, the areas you cover and your website. We will check the simplest starting point and confirm our fee in writing.",
+  },
+};
+
+/** Package prices for the Meta Ads Bradford page, read from mtPackages so they never disagree with /services/meta-ads/. */
+const metaPlan = (id: string) => {
+  const plan = mtPackages.plans.find((p) => p.id === id);
+  if (!plan) throw new Error(`Unknown Meta Ads plan: ${id}`);
+  return plan;
+};
+const mtStarter = metaPlan("starter");
+const mtGrowth = metaPlan("growth");
+const mtPro = metaPlan("pro");
+
+/**
+ * Keyword cluster: meta ads bradford, facebook ads bradford, facebook advertising bradford,
+ * instagram ads bradford, social media advertising bradford. Prices come from mtPackages only;
+ * no other prices, results, cost-per-lead or guaranteed enquiries.
+ */
+export const metaAdsBradford: LocalPage = {
+  path: "/facebook-ads-bradford/",
+  name: "Facebook Ads Bradford",
+  place: "Bradford",
+  basedHere: true,
+  serviceType: "Facebook and Instagram advertising",
+  meta: {
+    title: "Facebook & Meta Ads Bradford | udoso Digital Marketing",
+    description: `Facebook and Instagram ads for Bradford businesses, aimed at local people. Management from £${mtStarter.price} a month, ad spend paid to Meta separately.`,
+    ogTitle: "Facebook & Meta Ads Bradford | udoso Digital Marketing",
+    ogDescription: "Bradford-based Facebook and Instagram ads management with clear monthly packages. Ad spend is paid to Meta separately.",
+  },
+  hero: {
+    eyebrow: "Meta Ads in Bradford",
+    h1: "Facebook and Instagram Ads in Bradford",
+    paragraphs: [
+      "udoso Digital Marketing is a Bradford-based agency that runs Facebook and Instagram adverts for local businesses. We put your offer in front of people in the Bradford areas you serve, then send them to a call, WhatsApp message, lead form or your website.",
+      `Management is a simple monthly package from £${mtStarter.price} a month. Ad spend is paid directly to Meta and is not included in our fee.`,
+    ],
+    panelTitle: "Bradford Meta Ads plan",
+    panel: ["Facebook and Instagram placements", "Bradford area and audience targeting", "Lead form, WhatsApp or Messenger ads", "Meta Pixel check", "Monthly report"],
+  },
+  intro: {
+    heading: "Reach Bradford Customers Before They Search",
+    paragraphs: [
+      "Google Ads reaches people who are already searching. Facebook and Instagram reach people while they scroll, before they have started looking. That makes Meta Ads a good fit for offers people did not know they wanted yet: a seasonal deal, a new menu, an opening, a treatment or an event.",
+      "Bradford has strong local communities, and a lot of word of mouth now happens on Facebook and Instagram. A clear advert with a local feel, shown to people in the right part of the district, can start the same kind of conversation as a recommendation. Meta Ads does not guarantee enquiries, sales or a fixed cost per lead, and we will always say so plainly.",
+    ],
+  },
+  who: {
+    heading: "Who Meta Ads Suits in Bradford",
+    paragraphs: ["Facebook and Instagram adverts work best for Bradford businesses with a visual or time-limited offer, such as:"],
+    list: [
+      "Restaurants, takeaways, cafés and dessert shops",
+      "Salons, barbers, beauty and aesthetics clinics",
+      "Gyms, fitness classes and personal trainers",
+      "Clothing, gift and wedding businesses",
+      "Home improvement: kitchens, bathrooms, driveways",
+      "Events, openings and seasonal offers",
+    ],
+  },
+  includes: {
+    heading: "What Our Bradford Meta Ads Service Includes",
+    intro: "Every package confirms the exact scope before work starts. Most Bradford campaigns cover the items below.",
+    items: [
+      { icon: "pin", title: "Local targeting", text: "Adverts shown to people in the Bradford towns and postcodes you agree, from the city centre to Shipley, Bingley, Keighley or Ilkley." },
+      { icon: "megaphone", title: "Campaign setup", text: "Campaigns on Facebook, Instagram or both, with objectives, placements and budget settings agreed in your plan." },
+      { icon: "chat", title: "Ad copy and variations", text: "Clear ad text written for local people, with several variations so we can see which works best." },
+      { icon: "call", title: "Lead forms, WhatsApp and Messenger", text: "On the Growth and Pro packages, adverts can open a lead form, WhatsApp or Messenger chat, so people can contact you in one tap." },
+      { icon: "chart", title: "Pixel check and reports", text: "We check your Meta Pixel and report from your own ad account: spend, reach, clicks and tracked enquiries where available." },
+      { icon: "target", title: "Retargeting", text: "On the Growth and Pro packages, we can show adverts again to people who visited your website or engaged with your page." },
+    ],
+  },
+  local: {
+    heading: "How We Run Meta Ads for Bradford",
+    paragraphs: [
+      "We start with your offer and the areas you serve, then build a simple audience around those places. Different towns can get their own adverts, so someone in Keighley sees an offer that mentions Keighley.",
+      "Before launch we check where each advert sends people, because a slow page or an unanswered WhatsApp loses enquiries. After launch, reports come from your own Meta ad account, not copied screenshots or invented numbers.",
+    ],
+    link: { label: "How much Facebook ads cost in the UK", href: "/blog/facebook-ads-cost-uk/" },
+  },
+  areas: {
+    heading: "Areas We Target",
+    text: "We are based in Bradford (BD7) and run Facebook and Instagram adverts for businesses across the district and West Yorkshire, including:",
+    list: bradfordAreas,
+  },
+  showDemos: false,
+  how: {
+    heading: "How It Works",
+    steps: [
+      { title: "Tell us your offer", text: "Send your service or offer, the Bradford areas you cover and your rough monthly ad budget." },
+      { title: "Choose a package", text: "We recommend the package that fits your ad budget and confirm the scope in writing." },
+      { title: "Launch the adverts", text: "We set up campaigns, audiences and ad copy, check the destination and launch after your approval." },
+      { title: "Report and improve", text: "Monthly reports show spend, reach, clicks and tracked enquiries where available, with next steps." },
+    ],
+  },
+  pricing: {
+    heading: "How Much Do Facebook Ads Cost in Bradford?",
+    paragraphs: [
+      `You pay two separate costs: our management package and your ad spend, which goes directly to Meta. Our packages are Starter at £${mtStarter.price} a month (${mtStarter.spendNote.toLowerCase()}), Growth at £${mtGrowth.price} a month (${mtGrowth.spendNote.toLowerCase()}) and Pro at £${mtPro.price} a month (${mtPro.spendNote.toLowerCase()}).`,
+      "The full list of what each package includes, the setup fee and the terms are on our Meta Ads service page, and confirmed in your written quote before work starts.",
+    ],
+    factors: ["Your monthly ad budget", "Number of campaigns and offers", "Number of Bradford areas targeted", "Who provides images or video", "Lead form, WhatsApp or website destination", "Tracking and reporting needs"],
+  },
+  faqTitle: "Bradford Facebook Ads FAQs",
+  faqs: [
+    {
+      question: "How much does Facebook ads management cost in Bradford?",
+      answer: `Our packages are £${mtStarter.price}, £${mtGrowth.price} or £${mtPro.price} a month, chosen by your monthly ad budget. Meta ad spend is paid to Meta separately and is not part of our fee.`,
+    },
+    {
+      question: "Can my adverts show only to people in certain parts of Bradford?",
+      answer: "Yes. Meta lets us target by town, postcode area or distance from a location. We agree the target areas with you and check the settings before launch.",
+    },
+    {
+      question: "Do my ads run on Instagram as well as Facebook?",
+      answer: "Yes. Campaigns can run on Facebook, Instagram or both where suitable. Placements are agreed in your written plan.",
+    },
+    {
+      question: "Can people contact me on WhatsApp from the advert?",
+      answer: "Yes, on the Growth and Pro packages. Adverts can open a WhatsApp or Messenger chat or a lead form, as well as sending people to your website.",
+    },
+    {
+      question: "Should I choose Facebook ads or Google Ads?",
+      answer: "Choose Facebook and Instagram ads when your offer is visual, seasonal or new to people. Choose Google Ads when people already search for your service. Many Bradford businesses use both.",
+    },
+    {
+      question: "Are you based in Bradford?",
+      answer: "Yes. udoso Digital Marketing is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across West Yorkshire and the UK.",
+    },
+  ],
+  related: {
+    heading: "Other Services for Bradford Businesses",
+    items: [
+      { icon: "megaphone", title: "Meta Ads Services UK", text: "All packages, what each includes and how we work.", href: "/services/meta-ads/", label: "View Meta Ads Packages" },
+      { icon: "target", title: "Google Ads Bradford", text: "Search adverts for Bradford people looking for your service now.", href: "/google-ads-bradford/", label: "Explore Bradford Google Ads" },
+      { icon: "search", title: "SEO in Bradford", text: "Local SEO that builds visibility without paying per click.", href: "/seo-bradford/", label: "Explore Bradford SEO" },
+      { icon: "code", title: "Web Design Bradford", text: "Landing pages and websites built to turn clicks into calls.", href: "/web-design-bradford/", label: "Explore Bradford Web Design" },
+    ],
+  },
+  cta: {
+    title: "Want More Bradford Customers From Facebook and Instagram?",
+    text: "Send your offer, the areas you cover and your rough ad budget. We will check your page for free and recommend the right package in writing.",
   },
 };

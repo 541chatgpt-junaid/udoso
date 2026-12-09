@@ -1,4 +1,4 @@
-import { digitalMarketingBradford, googleAdsBradford, seoBradford, webDesignBradford } from "./bradford";
+import { digitalMarketingBradford, googleAdsBradford, metaAdsBradford, seoBradford, webDesignBradford } from "./bradford";
 import type { LocalPage } from "./types";
 import { digitalMarketingLeeds, seoLeeds, webDesignHalifax, webDesignHuddersfield, webDesignLeeds, webDesignWestYorkshire } from "./westYorkshire";
 
@@ -12,6 +12,7 @@ export const localPages: LocalPage[] = [
   seoBradford,
   digitalMarketingBradford,
   googleAdsBradford,
+  metaAdsBradford,
   webDesignLeeds,
   seoLeeds,
   digitalMarketingLeeds,
