@@ -338,3 +338,135 @@ export const digitalMarketingBradford: LocalPage = {
     text: "Tell us what you need and your rough budget. We will reply with a simple plan and a written quote.",
   },
 };
+
+/**
+ * Keyword cluster: google ads bradford, google ads agency bradford, google ads management bradford,
+ * ppc bradford, ppc agency bradford, ppc management bradford. Follows the Google Ads page rules:
+ * no prices, budgets, results, cost-per-lead or guaranteed enquiries.
+ */
+export const googleAdsBradford: LocalPage = {
+  path: "/google-ads-bradford/",
+  name: "Google Ads Bradford",
+  place: "Bradford",
+  basedHere: true,
+  serviceType: "Google Ads management",
+  meta: {
+    title: "Google Ads & PPC Agency Bradford | udoso Digital Marketing",
+    description:
+      "Google Ads management for Bradford businesses: keyword research, BD postcode targeting, ad copy, landing page checks and honest reports. Bradford-based.",
+    ogTitle: "Google Ads & PPC Agency Bradford | udoso Digital Marketing",
+    ogDescription: "Bradford-based Google Ads management: campaigns aimed at the BD postcodes you serve, with ad spend paid to Google separately.",
+  },
+  hero: {
+    eyebrow: "Google Ads in Bradford",
+    h1: "Google Ads Management in Bradford",
+    paragraphs: [
+      "udoso Digital Marketing is a Bradford-based Google Ads and PPC agency. We set up and manage Google Search campaigns that show your business to people in Bradford who are searching for your service right now.",
+      "Campaigns are aimed at the BD postcodes and towns you really serve, and our fee is confirmed in writing before launch. Ad spend is paid to Google separately and is not included in our fee.",
+    ],
+    panelTitle: "Bradford Google Ads plan",
+    panel: ["Keyword research for Bradford searches", "BD postcode and town targeting", "Ad copy written for you", "Landing page checks", "Call and form tracking plan"],
+  },
+  intro: {
+    heading: "Be Seen When Bradford Customers Search",
+    paragraphs: [
+      "SEO takes months to build. Google Ads can put your business at the top of the results while your budget is active and campaigns are running, which makes it a good fit when you need enquiries soon, are launching a new service or want to fill quiet weeks.",
+      "The catch is that a badly set-up campaign spends money on the wrong searches. We focus on searches that show real intent, such as \"emergency plumber Bradford\" or \"MOT near me\", and block the ones that waste budget. Google Ads does not guarantee enquiries, sales or a fixed cost per lead, and we will always say so plainly.",
+    ],
+  },
+  who: {
+    heading: "Who Google Ads Suits in Bradford",
+    paragraphs: ["Google Ads works best for Bradford businesses whose customers search before they call, such as:"],
+    list: [
+      "Trades and emergency call-outs: plumbers, electricians, locksmiths, roofers",
+      "Garages, MOT centres, tyre fitters and vehicle recovery",
+      "Clinics, dentists, salons and beauty businesses",
+      "Removals, cleaning and home services",
+      "Takeaways and restaurants with online ordering",
+      "Professional services: solicitors, accountants, driving instructors",
+    ],
+  },
+  includes: {
+    heading: "What Our Bradford Google Ads Service Includes",
+    intro: "Every quote confirms the exact scope before work starts. Standard management covers the items below.",
+    items: [
+      { icon: "search", title: "Keyword research", text: "We find the searches Bradford customers use for your services, including town and \"near me\" searches, and add negative keywords to cut wasted clicks." },
+      { icon: "pin", title: "Location targeting", text: "Ads are aimed at the BD postcodes and towns you agree, from Bradford city centre to Shipley, Bingley or Keighley, so you do not pay for clicks outside your area." },
+      { icon: "chat", title: "Ad copy", text: "Clear headlines and descriptions for each service, with your call button and location shown where Google allows." },
+      { icon: "layers", title: "Landing page checks", text: "We check the page matches the ad, loads well on phones and makes calling easy. Page fixes are included only where your written plan confirms them." },
+      { icon: "chart", title: "Tracking and reporting", text: "We agree which actions count as conversions, such as calls or forms, and report from your own Google Ads account." },
+      { icon: "target", title: "Ongoing management", text: "We review search terms, ads and budget settings and move spend towards the searches that bring in enquiries." },
+    ],
+  },
+  local: {
+    heading: "How We Run Google Ads for Bradford",
+    paragraphs: [
+      "The Bradford district is wide, and a customer in Ilkley rarely wants a tradesperson from Wibsey. We set targeting around the areas you can really reach, and can run separate ads for different towns so each one mentions the right place.",
+      "Before launch we check your landing page, set up tracking and agree budget settings with you. After launch, reports show spend, clicks and tracked enquiries from your own account, not copied screenshots or invented numbers.",
+    ],
+    link: { label: "How much Google Ads costs in the UK", href: "/blog/google-ads-cost-uk/" },
+  },
+  areas: {
+    heading: "Areas We Target",
+    text: "We are based in Bradford (BD7) and run campaigns for businesses across the district and West Yorkshire, including:",
+    list: bradfordAreas,
+  },
+  showDemos: false,
+  how: {
+    heading: "How It Works",
+    steps: [
+      { title: "Tell us your goal", text: "Send your services, the Bradford areas you cover, your website and main goal. A short message is enough." },
+      { title: "Research and plan", text: "We research keywords, check your landing page and agree tracking, budget settings and our fee in writing." },
+      { title: "Launch and manage", text: "Campaigns go live after the agreed checks and approvals. We review search terms, ads and budget as part of management." },
+      { title: "Report and improve", text: "Reports explain spend, clicks, tracked conversions where available and next steps. We do not promise enquiries or sales." },
+    ],
+  },
+  pricing: {
+    heading: "How Much Does Google Ads Cost in Bradford?",
+    paragraphs: [
+      "You pay two separate costs. Our management fee is confirmed in writing, and your ad spend is paid directly to Google. You set the ad budget and can change it with us at any time.",
+      "Our fee depends on the number of services and areas, how competitive your searches are and how much tracking and landing page work is needed.",
+    ],
+    factors: ["Number of services and Bradford areas", "Competition for your target searches", "Landing page condition", "Tracking setup or checks needed", "Reporting scope", "Setup work versus monthly management"],
+  },
+  faqTitle: "Bradford Google Ads FAQs",
+  faqs: [
+    {
+      question: "Is ad spend included in your fee?",
+      answer: "No. Google ad spend is paid to Google separately. Our fee covers the management scope confirmed in your written plan.",
+    },
+    {
+      question: "Can my ads show only in certain parts of Bradford?",
+      answer: "Yes. Google Ads lets us target by town, postcode area or distance from your business. We agree the target areas with you and check the settings before launch.",
+    },
+    {
+      question: "How quickly can Google Ads bring enquiries?",
+      answer: "Ads can show soon after a campaign is approved and running. Whether they bring enquiries depends on your market, competition, budget, landing page and the searches targeted, so we never promise a number.",
+    },
+    {
+      question: "Should I choose Google Ads or SEO?",
+      answer: "Google Ads brings visibility while you pay for clicks. SEO builds visibility over time without paying per click. Many Bradford businesses use ads for enquiries now and SEO for the long term.",
+    },
+    {
+      question: "Who owns the Google Ads account?",
+      answer: "Account ownership, billing control and access are confirmed in writing before launch. We prefer the account to be in your name, so you keep it and its data if you stop working with us.",
+    },
+    {
+      question: "Are you based in Bradford?",
+      answer: "Yes. udoso Digital Marketing is based at 6 Club Street, Bradford BD7 2PB, and works with businesses across West Yorkshire and the UK.",
+    },
+  ],
+  related: {
+    heading: "Other Services for Bradford Businesses",
+    items: [
+      { icon: "target", title: "Google Ads Services UK", text: "How our Google Ads management works and what it includes.", href: "/services/google-ads/", label: "Explore Google Ads" },
+      { icon: "search", title: "SEO in Bradford", text: "Local SEO that builds visibility without paying per click.", href: "/seo-bradford/", label: "Explore Bradford SEO" },
+      { icon: "code", title: "Web Design Bradford", text: "Landing pages and websites built to turn clicks into calls.", href: "/web-design-bradford/", label: "Explore Bradford Web Design" },
+      { icon: "megaphone", title: "Meta Ads", text: "Facebook and Instagram adverts for local enquiries.", href: "/services/meta-ads/", label: "Explore Meta Ads" },
+    ],
+  },
+  cta: {
+    title: "Want Your Business at the Top of Google in Bradford?",
+    text: "Send your services, the areas you cover and your website. We will check the simplest starting point and confirm our fee in writing.",
+  },
+};
