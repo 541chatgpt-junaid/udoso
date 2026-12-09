@@ -1,6 +1,6 @@
 import { digitalMarketingBradford, seoBradford, webDesignBradford } from "./bradford";
 import type { LocalPage } from "./types";
-import { seoLeeds, webDesignHalifax, webDesignHuddersfield, webDesignLeeds, webDesignWestYorkshire } from "./westYorkshire";
+import { digitalMarketingLeeds, seoLeeds, webDesignHalifax, webDesignHuddersfield, webDesignLeeds, webDesignWestYorkshire } from "./westYorkshire";
 
 /**
  * Every local landing page, in the order they are linked. One keyword cluster per page:
@@ -13,6 +13,7 @@ export const localPages: LocalPage[] = [
   digitalMarketingBradford,
   webDesignLeeds,
   seoLeeds,
+  digitalMarketingLeeds,
   webDesignHuddersfield,
   webDesignHalifax,
   webDesignWestYorkshire,

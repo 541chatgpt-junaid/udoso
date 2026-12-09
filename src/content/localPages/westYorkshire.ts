@@ -187,6 +187,134 @@ export const seoLeeds: LocalPage = {
   },
 };
 
+/**
+ * Keyword cluster: digital marketing agency leeds, digital marketing leeds, digital marketing company leeds,
+ * online marketing leeds, small business marketing leeds. Must not target "seo leeds" or "web design leeds",
+ * which have their own pages: this page links to them instead.
+ */
+export const digitalMarketingLeeds: LocalPage = {
+  path: "/digital-marketing-agency-leeds/",
+  name: "Digital Marketing Leeds",
+  place: "Leeds",
+  basedHere: false,
+  serviceType: "Digital marketing",
+  meta: {
+    title: "Digital Marketing Agency Leeds | udoso Digital Marketing",
+    description:
+      "Digital marketing for Leeds small businesses: websites, SEO, Google Ads and Meta Ads in one plan, with written quotes and plain-English reports.",
+    ogTitle: "Digital Marketing Agency Leeds | udoso Digital Marketing",
+    ogDescription: "Websites, SEO, Google Ads and Meta Ads for Leeds small businesses, planned together and reported in plain English.",
+  },
+  hero: {
+    eyebrow: "Leeds, West Yorkshire",
+    h1: "Digital Marketing Agency for Leeds Businesses",
+    paragraphs: [
+      "udoso Digital Marketing helps small and growing Leeds businesses get more calls and enquiries online. We plan your website, Google visibility and Facebook and Google adverts together, so every pound has a job.",
+      "We are a West Yorkshire agency based in Bradford, a short drive from Leeds. You get one point of contact, a written plan and price, and monthly reports that show enquiries rather than jargon.",
+    ],
+    panelTitle: "Services for Leeds businesses",
+    panel: ["Web design and development", "SEO and local SEO", "Google Ads management", "Facebook and Instagram ads", "Tracking and monthly reports"],
+  },
+  intro: {
+    heading: "Big-City Competition Needs a Focused Plan",
+    paragraphs: [
+      "Leeds is West Yorkshire's largest city, and that shows online. For most services, Google and Facebook are crowded with national brands, directories and large agencies, and clicks cost more than in smaller towns. A small business that tries to do everything at once usually spreads its budget too thin.",
+      "We start by picking the one or two channels that can win you work soonest, aimed at the parts of Leeds you really serve. When those are working and measured, we add the next channel. That keeps your spend focused and makes it easy to see what pays.",
+    ],
+  },
+  who: {
+    heading: "Who We Work With in Leeds",
+    paragraphs: ["Our plans suit Leeds businesses that sell to local customers and want enquiries they can track, such as:"],
+    list: [
+      "Trades and home services covering parts of Leeds",
+      "Clinics, dentists, salons and beauty businesses",
+      "Garages, vehicle recovery and car services",
+      "Restaurants, takeaways and cafés",
+      "Professional services, consultants and start-ups",
+      "Small online shops based in Leeds",
+    ],
+  },
+  includes: {
+    heading: "Our Digital Marketing Services for Leeds",
+    intro: "Each service can be booked on its own or combined in one plan. Your quote lists exactly what is included.",
+    items: [
+      { icon: "code", title: "Web design", text: "Mobile-friendly websites with call and WhatsApp buttons, clear service pages and SEO basics built in." },
+      { icon: "search", title: "SEO and local SEO", text: "Technical fixes, Leeds keyword mapping, area pages, Google Business Profile and citations." },
+      { icon: "target", title: "Google Ads", text: "Search campaigns aimed at the Leeds postcodes and areas you cover, with call and form tracking." },
+      { icon: "megaphone", title: "Meta Ads", text: "Facebook and Instagram adverts for people in your part of Leeds, with lead forms or WhatsApp messages." },
+      { icon: "pin", title: "Google Business Profile", text: "Categories, services, photos and review requests to help you show in the map results." },
+      { icon: "chart", title: "Tracking and reports", text: "Calls, forms and WhatsApp clicks tracked in Google Analytics, so you can see which channel brings each enquiry." },
+    ],
+  },
+  local: {
+    heading: "How We Plan Marketing for Leeds",
+    paragraphs: [
+      "Leeds customers rarely search for just \"Leeds\". They search for their area, such as Headingley, Horsforth or Morley, or simply \"near me\". So we target adverts and pages by the LS postcodes and areas you actually serve, instead of paying to reach the whole city.",
+      "Google and Meta ad spend is paid directly by you to Google and Meta, separate from our fees, so you always see exactly what is spent. If one channel is not working, we tell you and move the budget to one that is.",
+    ],
+    link: { label: "SEO in Leeds", href: "/seo-leeds/" },
+  },
+  areas: {
+    heading: "Areas We Cover in Leeds",
+    text: "We work with businesses across Leeds and the surrounding towns, including:",
+    list: ["Leeds city centre", "Headingley", "Horsforth", "Pudsey", "Morley", "Kirkstall", "Roundhay", "Chapel Allerton", "Garforth", "Rothwell", "Wetherby", "Otley"],
+  },
+  showDemos: true,
+  how: {
+    heading: "How It Works",
+    steps: [
+      { title: "Tell us your goal", text: "More calls, bookings or online sales: tell us what matters, the areas you cover and your rough budget." },
+      { title: "Get a written plan", text: "We recommend the channels that fit and confirm the scope and price in writing." },
+      { title: "We set it up", text: "Website, tracking, campaigns and profiles are built and checked before anything goes live." },
+      { title: "Measure and improve", text: "Simple monthly reports show calls, leads and next steps, and the budget moves to what works." },
+    ],
+  },
+  pricing: {
+    heading: "How Much Does Digital Marketing Cost in Leeds?",
+    paragraphs: [
+      "It depends on which services you need, how competitive your market is in Leeds and how much work each service involves. Ads management fees are separate from your ad spend, which goes directly to Google or Meta.",
+      "Your quote lists every service, any monthly fee and what is included before work starts.",
+    ],
+    factors: ["Which services you need", "Competition for your services in Leeds", "Website size and condition", "Ad budget and number of campaigns", "Number of areas you cover", "One-off or monthly support"],
+  },
+  faqTitle: "Leeds Digital Marketing FAQs",
+  faqs: [
+    notInTownFaq("Leeds"),
+    {
+      question: "What does a digital marketing agency do for a small business?",
+      answer:
+        "It helps you win customers online. That usually means building or improving your website, helping it show on Google, running adverts on Google, Facebook and Instagram, and tracking which of these bring in calls and enquiries.",
+    },
+    {
+      question: "Which service should a Leeds business start with?",
+      answer:
+        "If you have no website or an old one, start there. If you need enquiries this month, Google Ads is usually quickest. SEO builds steady visibility over time, and Meta Ads suit visual or seasonal offers. We recommend the simplest starting point for your budget.",
+    },
+    {
+      question: "Is ad spend included in your fee?",
+      answer: "No. Ad spend is paid directly to Google or Meta and is separate from our management fee. Both are shown clearly in your quote.",
+    },
+    {
+      question: "Do I have to sign a long contract?",
+      answer: "Your quote explains the term, notice period and what happens if you stop. Accounts are set up in your name so you keep them.",
+    },
+    guaranteeFaq,
+  ],
+  related: {
+    heading: "Explore Our Leeds Services",
+    items: [
+      { icon: "code", title: "Web Design Leeds", text: "Mobile-friendly websites for Leeds businesses.", href: "/web-design-leeds/", label: "Explore Leeds Web Design" },
+      { icon: "search", title: "SEO Leeds", text: "Local SEO for the Leeds areas you really serve.", href: "/seo-leeds/", label: "Explore Leeds SEO" },
+      { icon: "target", title: "Google Ads", text: "Search adverts for people looking for your service now.", href: "/services/google-ads/", label: "Explore Google Ads" },
+      { icon: "megaphone", title: "Meta Ads", text: "Facebook and Instagram adverts for local enquiries.", href: "/services/meta-ads/", label: "Explore Meta Ads" },
+    ],
+  },
+  cta: {
+    title: "Grow Your Leeds Business Online",
+    text: "Tell us your services, the parts of Leeds you cover and your rough budget. We will reply with a simple plan and a written quote.",
+  },
+};
+
 /** Keyword cluster: web design huddersfield, website design huddersfield. */
 export const webDesignHuddersfield: LocalPage = {
   path: "/web-design-huddersfield/",
