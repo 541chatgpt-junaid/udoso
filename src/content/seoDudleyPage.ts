@@ -21,7 +21,7 @@ export const dudleyMeta = {
     "Technical SEO, local SEO and clear monthly reporting for businesses across the Dudley borough. No ranking guarantees, no fake results.",
   path: "/seo-agency-dudley/",
   /** Shown on the page and used as dateModified in schema. Update when the copy changes. */
-  updated: "2026-12-05",
+  updated: "2026-12-14",
   updatedLabel: "December 2026",
   /** Byline: matches a person in siteConfig.leadership. */
   authorId: "junaid-mazhar",
@@ -88,6 +88,42 @@ export const dudleyLocal = {
     "Amblecote",
   ],
   areasNote: "Not listed? We work with businesses across the West Midlands and the whole UK.",
+};
+
+/**
+ * Town-by-town section. Search Console (Dec 2026) shows searches such as "seo halesowen"
+ * alongside the Dudley terms, so each main town gets its own short, specific paragraph.
+ * Geography only: no claims of offices, clients or results in these towns.
+ */
+export const dudleyTowns = {
+  heading: "SEO for Halesowen, Stourbridge, Brierley Hill and the Rest of the Borough",
+  intro:
+    "Each town in the Dudley borough has its own high street, its own customers and its own Google searches. Here is how we approach SEO for the main ones.",
+  towns: [
+    {
+      name: "SEO in Halesowen",
+      text: "Halesowen sits on the edge of Birmingham, close to junction 3 of the M5, and uses B62 and B63 postcodes rather than DY. Many customers here search with “Halesowen” in the query, and Birmingham competitors often show up for the same terms. We make sure your pages and Google Business Profile name Halesowen clearly, so you are not hidden behind bigger Birmingham businesses.",
+    },
+    {
+      name: "SEO in Stourbridge",
+      text: "Stourbridge (DY8 and DY9) has a busy town centre and many established local trades, shops and clinics. Searches here are often very town-specific, such as “Stourbridge dentist” or “roofer Stourbridge”. We help Stourbridge businesses build clear service pages for the town and nearby Wollaston, Pedmore, Lye and Amblecote.",
+    },
+    {
+      name: "SEO in Brierley Hill",
+      text: "Brierley Hill (DY5) is home to Merry Hill and the Waterfront, so it draws shoppers and workers from across the Black Country. Businesses here compete with large retail and national brands for attention. We focus on local service searches, map results and pages that show exactly which areas you cover.",
+    },
+    {
+      name: "SEO in Sedgley, Gornal and Kingswinford",
+      text: "Sedgley, Gornal (DY3) and Kingswinford (DY6) are more residential, so most searches are for local trades and home services. Being listed correctly on Google Maps, with genuine reviews and clear service areas, often matters more here than anything else.",
+    },
+  ],
+  otherAreasTitle: "SEO in other areas",
+  otherAreas: [
+    { label: "SEO Bradford", href: "/seo-bradford/" },
+    { label: "SEO Leeds", href: "/seo-leeds/" },
+    { label: "Digital Marketing Agency Bradford", href: "/digital-marketing-agency-bradford/" },
+    { label: "SEO Services UK", href: "/services/seo/" },
+  ],
 };
 
 export const dudleyIncludes = {
@@ -280,6 +316,16 @@ export const dudleyFaqs: FAQ[] = [
     question: "What do you need from me to start?",
     answer:
       "Your website link, main services, the areas you serve and your goal. Access to your website, Google Search Console and Google Business Profile helps us apply fixes and measure progress.",
+  },
+  {
+    question: "Do you offer SEO in Halesowen?",
+    answer:
+      "Yes. Halesowen is part of the Dudley borough, though it uses B62 and B63 postcodes. We help Halesowen businesses show up for searches that include the town name, and compete with nearby Birmingham businesses for the same customers.",
+  },
+  {
+    question: "Is udoso a good choice if I am looking for an SEO company in Dudley?",
+    answer:
+      "If you want clear work and honest monthly reports, yes. We are based in Bradford, not Dudley, but SEO work happens on your website and Google accounts, so location does not change the quality. You can start with a free SEO check and decide after that.",
   },
   {
     question: "Should a Dudley business choose SEO or Google Ads?",

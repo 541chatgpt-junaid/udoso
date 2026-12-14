@@ -78,6 +78,16 @@ export const ukCities = [
   "Newcastle",
 ];
 
+/** Local landing pages linked from the homepage, so Google finds them from the strongest page. */
+export const localPageLinks = [
+  { label: "SEO Agency Dudley", href: "/seo-agency-dudley/" },
+  { label: "SEO Bradford", href: "/seo-bradford/" },
+  { label: "SEO Leeds", href: "/seo-leeds/" },
+  { label: "Digital Marketing Agency Bradford", href: "/digital-marketing-agency-bradford/" },
+  { label: "Digital Marketing Agency Leeds", href: "/digital-marketing-agency-leeds/" },
+  { label: "Web Design West Yorkshire", href: "/web-design-west-yorkshire/" },
+];
+
 /**
  * Real case studies only. TODO: add approved client projects here.
  * Each entry must be real, checkable and approved by the client.
