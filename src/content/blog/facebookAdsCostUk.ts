@@ -250,6 +250,7 @@ export const facebookAdsCostUk: BlogPost = {
     { label: "How much does Google Ads cost in the UK?", href: "/blog/google-ads-cost-uk/", text: "Cost per click, budgets and management fees for search ads." },
     { label: "How much does a website cost in the UK?", href: "/blog/how-much-does-a-website-cost-uk/", text: "Prices for websites and landing pages that turn clicks into enquiries." },
     { label: "How much does SEO cost in the UK?", href: "/blog/how-much-does-seo-cost-uk/", text: "Monthly SEO, local SEO and audit prices for small businesses." },
+    { label: "SEO agency for Dudley businesses", href: "/seo-agency-dudley/", text: "Local SEO for Dudley, Stourbridge, Halesowen and Brierley Hill." },
     { label: "Websites for Tradesmen", href: "/websites-for-trades/", text: "Websites built to get calls and quote requests." },
   ],
   cta: {

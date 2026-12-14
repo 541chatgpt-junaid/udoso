@@ -153,6 +153,7 @@ export const websiteCostUk: BlogPost = {
     { label: "Web Development services", href: "/services/web-development/" },
     { label: "Websites for Tradesmen", href: "/websites-for-trades/" },
     { label: "Web Design Bradford", href: "/web-design-bradford/" },
+    { label: "SEO agency for Dudley businesses", href: "/seo-agency-dudley/" },
     { label: "How much does Google Ads cost in the UK?", href: "/blog/google-ads-cost-uk/" },
     { label: "How much do Facebook ads cost in the UK?", href: "/blog/facebook-ads-cost-uk/" },
   ],

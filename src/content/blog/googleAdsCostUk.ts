@@ -140,6 +140,7 @@ export const googleAdsCostUk: BlogPost = {
   related: [
     { label: "Google Ads management", href: "/services/google-ads/" },
     { label: "Digital Marketing Agency Bradford", href: "/digital-marketing-agency-bradford/" },
+    { label: "SEO agency for Dudley businesses", href: "/seo-agency-dudley/" },
     { label: "Websites for Tradesmen", href: "/websites-for-trades/" },
     { label: "How much does a website cost in the UK?", href: "/blog/how-much-does-a-website-cost-uk/" },
     { label: "How much do Facebook ads cost in the UK?", href: "/blog/facebook-ads-cost-uk/" },
