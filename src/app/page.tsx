@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { MarketingDashboard } from "@/components/MarketingDashboard";
 import { CheckList, Container, CtaBand, Eyebrow, FeatureIcon, HeroGlow, SectionIntro } from "@/components/Sections";
 import { formatOfferEndDate, offerHref } from "@/config/site";
-import { homeFaqs, ukCities } from "@/content/home";
+import { homeFaqs, localPageLinks, ukCities } from "@/content/home";
 import { services } from "@/content/services";
 import { absoluteUrl, faqSchema, graph, orgId, organizationSchema, pageMetadata, websiteId } from "@/lib/seo";
 
@@ -380,6 +380,21 @@ export default function HomePage() {
                 >
                   <Icon name="pin" gradient width={16} height={16} />
                   {c}
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 flex items-center gap-2 text-xl font-bold">
+              <Icon name="search" gradient width={26} height={26} /> Local SEO and web design pages
+            </h3>
+            <ul className="mt-5 flex flex-wrap gap-2.5">
+              {localPageLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="flex items-center gap-1.5 rounded-full border border-brand/15 bg-mist px-4 py-2 text-[15px] font-medium text-ink underline-offset-4 hover:underline"
+                  >
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
