@@ -16,6 +16,7 @@ import {
   dudleyMeta,
   dudleyPricing,
   dudleyRelated,
+  dudleyTowns,
   dudleyTrust,
   dudleyWho,
 } from "@/content/seoDudleyPage";
@@ -249,8 +250,28 @@ export default function SeoDudleyPage() {
         </Container>
       </section>
 
+      {/* 3b. Town-by-town SEO (Halesowen, Stourbridge, Brierley Hill...) */}
+      <section aria-labelledby="dudley-towns-title" className="bg-white">
+        <Container className="py-14 sm:py-16">
+          <SectionIntro id="dudley-towns-title" title={dudleyTowns.heading} center>
+            <p>{dudleyTowns.intro}</p>
+          </SectionIntro>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {dudleyTowns.towns.map((t) => (
+              <article key={t.name} className="card p-6 sm:p-7">
+                <h3 className="flex items-center gap-2 text-xl font-bold">
+                  <Icon name="pin" gradient width={22} height={22} />
+                  {t.name}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed">{t.text}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* 4. What is included */}
-      <section aria-labelledby="dudley-includes-title" className="bg-white">
+      <section aria-labelledby="dudley-includes-title" className="bg-mist">
         <Container className="py-14 sm:py-16">
           <SectionIntro id="dudley-includes-title" title={dudleyIncludes.heading} center>
             <p>{dudleyIncludes.intro}</p>
@@ -268,7 +289,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 5. Who it is for */}
-      <section aria-labelledby="dudley-who-title" className="bg-mist">
+      <section aria-labelledby="dudley-who-title" className="bg-white">
         <Container className="py-14 sm:py-16">
           <div className="card mx-auto flex max-w-4xl gap-5 p-7 sm:p-10">
             <span className="hidden sm:block">
@@ -295,7 +316,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 6. Local SEO checklist (ordered list: featured snippet / HowTo target) */}
-      <section aria-labelledby="dudley-checklist-title" className="bg-white">
+      <section aria-labelledby="dudley-checklist-title" className="bg-mist">
         <Container className="py-14 sm:py-16">
           <SectionIntro id="dudley-checklist-title" title={dudleyChecklist.heading} center>
             <p>{dudleyChecklist.intro}</p>
@@ -317,7 +338,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 7. Pricing */}
-      <section aria-labelledby="dudley-pricing-title" className="bg-mist">
+      <section aria-labelledby="dudley-pricing-title" className="bg-white">
         <Container className="py-14 sm:py-16">
           <div className="card mx-auto grid max-w-5xl gap-8 p-7 sm:p-10 lg:grid-cols-[1.3fr_1fr]">
             <div>
@@ -348,7 +369,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 8. How it works */}
-      <section aria-labelledby="dudley-how-title" className="bg-white">
+      <section aria-labelledby="dudley-how-title" className="bg-mist">
         <Container className="py-14 sm:py-16">
           <SectionIntro id="dudley-how-title" title={dudleyHow.heading} center>
             <p>{dudleyHow.intro}</p>
@@ -367,7 +388,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 9. Trust (E-E-A-T) */}
-      <section aria-labelledby="dudley-trust-title" className="bg-mist">
+      <section aria-labelledby="dudley-trust-title" className="bg-white">
         <Container className="py-14 sm:py-16">
           <SectionIntro id="dudley-trust-title" title={dudleyTrust.heading} center />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -383,7 +404,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 10. FAQs (answers stay in the markup when collapsed; schema matches) */}
-      <section aria-labelledby="faq-title" className="bg-white">
+      <section aria-labelledby="faq-title" className="bg-mist">
         <Container className="py-14 sm:py-16">
           <SectionIntro id="faq-title" title="Dudley SEO FAQs" center />
           <div className="mx-auto mt-10 max-w-3xl">
@@ -393,7 +414,7 @@ export default function SeoDudleyPage() {
       </section>
 
       {/* 11. Related services */}
-      <section aria-labelledby="dudley-related-title" className="bg-mist">
+      <section aria-labelledby="dudley-related-title" className="bg-white">
         <Container className="py-14 sm:py-16">
           <SectionIntro id="dudley-related-title" title={dudleyRelated.heading} center />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -411,11 +432,25 @@ export default function SeoDudleyPage() {
               </article>
             ))}
           </div>
+          <nav aria-labelledby="dudley-other-areas-title" className="mx-auto mt-10 max-w-4xl text-center">
+            <h3 id="dudley-other-areas-title" className="text-lg font-bold">
+              {dudleyTowns.otherAreasTitle}
+            </h3>
+            <ul className="mt-4 flex flex-wrap justify-center gap-2.5">
+              {dudleyTowns.otherAreas.map((a) => (
+                <li key={a.href}>
+                  <Link href={a.href} className="badge badge-light hover:underline">
+                    {a.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Container>
       </section>
 
       {/* 12. Final CTA */}
-      <section aria-labelledby="dudley-final-title" className="bg-white">
+      <section aria-labelledby="dudley-final-title" className="bg-mist">
         <Container className="py-16 sm:py-20">
           <div className="bg-dark-gradient relative overflow-hidden rounded-2xl p-7 text-white/85 shadow-lift sm:p-10 lg:p-12">
             <HeroGlow sparks={false} />
