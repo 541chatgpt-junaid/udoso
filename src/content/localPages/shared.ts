@@ -92,7 +92,7 @@ export const relatedFromWeb: LocalPage["related"]["items"] = [
 export const relatedFromSeo: LocalPage["related"]["items"] = [
   { icon: "code", title: "Web Development", text: "Fast, mobile-friendly websites built with SEO basics from day one.", href: "/services/web-development/", label: "Explore Web Development" },
   { icon: "target", title: "Google Ads", text: "Get seen on Google straight away while your SEO builds.", href: "/services/google-ads/", label: "Explore Google Ads" },
-  { icon: "megaphone", title: "Meta Ads", text: "Reach local customers on Facebook and Instagram before they search.", href: "/services/meta-ads/", label: "Explore Meta Ads" },
+  { icon: "pin", title: "SEO in Dudley", text: "Local SEO for Dudley, Stourbridge, Halesowen and Brierley Hill businesses.", href: "/seo-agency-dudley/", label: "Explore Dudley SEO" },
   { icon: "search", title: "SEO Services UK", text: "How our SEO service works, what it includes and how we report.", href: "/services/seo/", label: "Explore SEO" },
 ];
 
